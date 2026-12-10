@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobScout Pro — R&D, Academia & Tech Mgmt Radar | Dr. Rafal Cieslak</title>
+  <title>JobScout Pro — Hardware, Optics, Photonics & Laser Radar | Dr. Rafal Cieslak</title>
   <style>
     :root {
       --navy: #0f2544;
@@ -67,7 +67,7 @@
       border-radius: 5px;
       padding: 4px 7px;
       font-size: 0.75rem;
-      width: 150px;
+      width: 145px;
     }
     .top-input::placeholder { color: #cbd5e1; }
     .top-input:focus { outline: none; border-color: #93c5fd; background: rgba(255,255,255,0.18); }
@@ -80,6 +80,19 @@
       font-size: 0.73rem;
     }
     .top-select option { color: var(--text); background: #fff; }
+    .top-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: #e2e8f0;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     /* Buttons */
     .btn {
@@ -492,10 +505,14 @@
         <input type="text" class="top-input" id="filterText" placeholder="Filter role, company, city..." />
         <select class="top-select" id="filterTrack" title="Filter by Career Track">
           <option value="all" selected>All Tracks</option>
-          <option value="rd">Industry R&amp;D</option>
+          <option value="rd">Hardware / Photonics R&amp;D</option>
           <option value="acad">Academia / Research</option>
-          <option value="mgmt">Tech Management</option>
+          <option value="mgmt">Hardware Tech Mgmt</option>
         </select>
+        <label class="top-toggle" title="Strictly exclude purely Software, Web, Cloud, Data & AI roles">
+          <input type="checkbox" id="strictHwOptics" checked />
+          <span>HW/Optics Only</span>
+        </label>
         <select class="top-select" id="maxAgeDays" title="Max Posting Age (controls both live backfill depth & table filter)">
           <option value="7">Age: ≤ 7 days</option>
           <option value="30" selected>Age: ≤ 30 days</option>
@@ -536,16 +553,16 @@
       <button class="btn btn-outline btn-xs" onclick="hideStatus()">✕</button>
     </div>
 
-    <!-- TABLE 1: LOCAL POLAND (POMORSKIE <= 50 KM TRICITY / STAROGARD GDANSKI) -->
+    <!-- TABLE 1: LOCAL POLAND (POMORSKIE <= 50 KM GDANSK, GDYNIA, SOPOT OR STAROGARD GDANSKI) -->
     <section class="table-card" id="secLocal">
       <div class="table-head">
         <div class="table-head-left">
           <span class="scope-tag tag-local">Local • PL</span>
-          <span class="table-title">Poland — Pomorskie (≤<span id="labelRadius">50</span> km Tricity / Starogard Gdański)</span>
+          <span class="table-title">Poland — Pomorskie (≤<span id="labelRadius">50</span> km of Gdańsk, Gdynia, Sopot or Starogard Gdański)</span>
           <span class="count-pill" id="localCountBadge">0</span>
           <span class="new-pill" id="localNewBadge" style="display:none;">0 new</span>
         </div>
-        <span style="font-size:0.7rem; color:var(--muted);">Industry R&amp;D • Defense/Electronics • Universities &amp; PAN • Tech Management</span>
+        <span style="font-size:0.7rem; color:var(--muted);">Hardware • Optics • Photonics • Lasers • Defense/Electronics • PG/UG/IMP PAN (Pure SW/AI Filtered Out)</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -575,11 +592,11 @@
       <div class="table-head">
         <div class="table-head-left">
           <span class="scope-tag tag-global">Global • Remote</span>
-          <span class="table-title">Global Remote — R&amp;D, Photonics, Academia &amp; Technical Management</span>
+          <span class="table-title">Global Remote — Hardware, Optics, Photonics, Lasers &amp; Physical R&amp;D</span>
           <span class="count-pill" id="globalCountBadge">0</span>
           <span class="new-pill" id="globalNewBadge" style="display:none;">0 new</span>
         </div>
-        <span style="font-size:0.7rem; color:var(--muted);">Worldwide / EMEA / EU / Poland Remote (US/UK-only excluded)</span>
+        <span style="font-size:0.7rem; color:var(--muted);">Worldwide / EMEA / EU Remote • Pure Software &amp; AI roles automatically excluded</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -610,13 +627,13 @@
       <!-- DRAWER 1: GITHUB ACTIONS 24/7 SCANNER & EMAIL -->
       <details class="drawer" id="drawerAutomation">
         <summary>
-          <span>GitHub Actions 24/7 Scanner (JobSpy + Multi-Page Backfill + SerpApi + JSearch + PL Academia) &amp; Email</span>
-          <span class="summary-hint">Syncs your Max Posting Age setting into daily-job-search.yml &amp; job_scanner.py</span>
+          <span>GitHub Actions 24/7 Scanner (Hardware/Optics/Laser Focused • Gdańsk/Gdynia/Sopot/Starogard + Global) &amp; Email</span>
+          <span class="summary-hint">Includes strict Software/AI filter + JobSpy + SerpApi + JSearch + PL Academia</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
             <div class="teal-box">
-              <strong>Lookback &amp; Pagination Synced:</strong> Downloading the files below bakes your selected <strong>Max Posting Age (<span id="cronAgeLabel">30 days</span>)</strong> into <code>daily-job-search.yml</code> and <code>scripts/job_scanner.py</code>—scaling <code>python-jobspy</code> (<code>hours_old</code> + <code>results_wanted</code>), <strong>SerpApi</strong> (<code>next_page_token</code> up to 3 pages), <strong>JSearch</strong> (<code>date_posted</code> + <code>num_pages</code>), <strong>Adzuna PL</strong> (<code>max_days_old</code> + pages 1–3), <strong>Jooble PL</strong>, and <strong>Arbeitnow EU+UK</strong> (pages 1–8).
+              <strong>Upgraded Precision Filtering:</strong> Both <code>index.html</code> and <code>scripts/job_scanner.py</code> now (1) drop ambiguous "Tricity" matching and require explicit Poland/Pomorskie cities (<strong>Gdańsk, Gdynia, Sopot, Starogard Gdański</strong> and surrounding ≤50 km towns, rejecting Netherlands/non-PL locations), and (2) automatically exclude purely Software, Web, Cloud, Data, and AI roles while prioritizing <strong>Hardware, Optics, Photonics, Lasers, LiDAR, Metrology &amp; Physical R&amp;D</strong> (Age: <strong id="cronAgeLabel">30 days</strong>).
             </div>
             <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
               <div class="field"><label for="alertEmail">Alert Email</label><input type="email" id="alertEmail" value="cieslak.rafal@gmail.com" /></div>
@@ -634,10 +651,9 @@
               <button class="btn btn-teal" id="btnDlScanner">Download job_scanner.py</button>
             </div>
             <div class="info-box">
-              <strong>GitHub Repo Secrets (Recommended for Public Repos):</strong><br />
+              <strong>GitHub Repo Secrets (Settings → Secrets and variables → Actions):</strong><br />
               • <em>Email alerts:</em> <code>SMTP_USER</code>, <code>SMTP_PASS</code> (Gmail App Password), <code>ALERT_EMAIL</code><br />
-              • <em>Optional Free API Keys:</em> <code>SERPAPI_KEY</code> (250/mo), <code>RAPIDAPI_KEY</code> (JSearch, 200/mo), <code>ADZUNA_APP_ID</code> + <code>ADZUNA_APP_KEY</code>, <code>JOOBLE_PL_KEY</code><br />
-              • <em>Zero-key engines (always ON):</em> <code>python-jobspy</code> (LinkedIn + Indeed PL + Google Jobs), Polish Academia (NCN, PG, UG/ICTQT, IMP PAN, Nauka.gov.pl, EURAXESS), SOLID.Jobs, JustJoin.it, RocketJobs.pl, NoFluffJobs, SmartRecruiters, Greenhouse, Ashby, Lever, Recruitee, Workable, Personio, Remotive, Himalayas, RemoteOK, Jobicy, Arbeitnow EU + UK.
+              • <em>Optional Free API Keys:</em> <code>SERPAPI_KEY</code> (250/mo), <code>RAPIDAPI_KEY</code> (JSearch, 200/mo), <code>ADZUNA_APP_ID</code> + <code>ADZUNA_APP_KEY</code>, <code>JOOBLE_PL_KEY</code>
             </div>
           </div>
           <div class="stack">
@@ -650,45 +666,45 @@
       <!-- DRAWER 2: SEARCH SOURCES & FREE API KEYS -->
       <details class="drawer" id="drawerSources">
         <summary>
-          <span>Search Sources &amp; Free API Keys (All Zero-Key APIs Active + 1-Click Free Key Setup)</span>
-          <span class="summary-hint">23+ live sources • Direct FREE_API_KEYS config block inside index.html</span>
+          <span>Search Sources (Photonics/Laser/Hardware ATS Boards + PL Engineering) &amp; Free API Keys</span>
+          <span class="summary-hint">Voyant Photonics • Ayosemi • CScale • Seyond • Huber+Suhner • Western Digital Optics • IonQ • PsiQuantum • Lightmatter • SOLID.Jobs Engineering</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
             <div class="field">
-              <label for="searchKeywords">Live Search Queries (EN + PL — R&amp;D, Photonics, NPI, Academia &amp; Tech Mgmt)</label>
+              <label for="searchKeywords">Live Search Queries (Hardware, Optics, Photonics, Lasers &amp; Physical R&amp;D)</label>
               <textarea id="searchKeywords" rows="2"></textarea>
             </div>
             <div class="field">
-              <label>Direct Company &amp; Research Lab ATS Feeds (Zero Key, Browser CORS OK)</label>
+              <label>Hardware, Optics, Photonics &amp; Lab ATS Feeds (Zero Key, Browser CORS OK)</label>
               <div class="checks-grid">
-                <label class="check-item"><input type="checkbox" id="srcSmartRecruiters" checked /> SmartRecruiters (PL+CERN)</label>
-                <label class="check-item"><input type="checkbox" id="srcGreenhouse" checked /> Greenhouse (R&amp;D/Photon)</label>
-                <label class="check-item"><input type="checkbox" id="srcAshby" checked /> Ashby (Deep-Tech R&amp;D)</label>
-                <label class="check-item"><input type="checkbox" id="srcLever" checked /> Lever (LiDAR/Quantum)</label>
-                <label class="check-item"><input type="checkbox" id="srcRecruitee" checked /> Recruitee (EU/PL Tech)</label>
-                <label class="check-item"><input type="checkbox" id="srcWorkable" checked /> Workable (R&amp;D Boards)</label>
+                <label class="check-item"><input type="checkbox" id="srcSmartRecruiters" checked /> SmartRecruiters (PL+Optics+CERN)</label>
+                <label class="check-item"><input type="checkbox" id="srcGreenhouse" checked /> Greenhouse (Photonics/LiDAR)</label>
+                <label class="check-item"><input type="checkbox" id="srcAshby" checked /> Ashby (Voyant/Lasers/HW)</label>
+                <label class="check-item"><input type="checkbox" id="srcLever" checked /> Lever (Aeva LiDAR/Quantum)</label>
+                <label class="check-item"><input type="checkbox" id="srcRecruitee" checked /> Recruitee (SatRev Space/Opt)</label>
+                <label class="check-item"><input type="checkbox" id="srcWorkable" checked /> Workable (Photonic Quantum)</label>
               </div>
             </div>
             <div class="field">
-              <label>Poland Local, Academic &amp; European Boards (Zero Key)</label>
+              <label>Poland Engineering, Academic &amp; European Boards (Zero Key)</label>
               <div class="checks-grid">
-                <label class="check-item"><input type="checkbox" id="srcSolidJobs" checked /> SOLID.Jobs (PL Eng/IT)</label>
-                <label class="check-item"><input type="checkbox" id="srcJustJoin" checked /> JustJoin.it (PL*)</label>
-                <label class="check-item"><input type="checkbox" id="srcRocketJobs" checked /> RocketJobs.pl (PL*)</label>
-                <label class="check-item"><input type="checkbox" id="srcNoFluff" checked /> NoFluffJobs (PL*)</label>
-                <label class="check-item"><input type="checkbox" id="srcTheMuse" checked /> The Muse (PL + Remote)</label>
+                <label class="check-item"><input type="checkbox" id="srcSolidJobs" checked /> SOLID.Jobs (PL Engineering)</label>
+                <label class="check-item"><input type="checkbox" id="srcJustJoin" checked /> JustJoin.it (Gdańsk HW*)</label>
+                <label class="check-item"><input type="checkbox" id="srcRocketJobs" checked /> RocketJobs.pl (Gdańsk Eng*)</label>
+                <label class="check-item"><input type="checkbox" id="srcNoFluff" checked /> NoFluffJobs (PL HW*)</label>
+                <label class="check-item"><input type="checkbox" id="srcTheMuse" checked /> The Muse (Science/Eng PL)</label>
                 <label class="check-item"><input type="checkbox" id="srcArbeitnow" checked /> Arbeitnow EU + UK</label>
-                <label class="check-item"><input type="checkbox" id="srcRssFeeds" checked /> Academic RSS (rss2json)</label>
+                <label class="check-item"><input type="checkbox" id="srcRssFeeds" checked /> Academic Physics/Eng RSS</label>
               </div>
             </div>
             <div class="field">
-              <label>Global Remote Tech &amp; R&amp;D Boards (Zero Key)</label>
+              <label>Global Remote Feeds (Strictly Filtered to Hardware/Optics/Photonics)</label>
               <div class="checks-grid">
                 <label class="check-item"><input type="checkbox" id="srcRemotive" checked /> Remotive</label>
                 <label class="check-item"><input type="checkbox" id="srcHimalayas" checked /> Himalayas Search</label>
                 <label class="check-item"><input type="checkbox" id="srcRemoteOK" checked /> RemoteOK</label>
-                <label class="check-item"><input type="checkbox" id="srcJobicy" checked /> Jobicy (EU + Eng)</label>
+                <label class="check-item"><input type="checkbox" id="srcJobicy" checked /> Jobicy (Engineering)</label>
                 <label class="check-item"><input type="checkbox" id="srcWfhAlert" checked /> WFH Alert</label>
               </div>
             </div>
@@ -696,45 +712,45 @@
 
           <div class="stack">
             <div class="field">
-              <label for="atsSmartSlugs">SmartRecruiters Slugs (PL/Pomorskie R&amp;D + CERN/Labs)</label>
+              <label for="atsSmartSlugs">SmartRecruiters Slugs (PL/Pomorskie + Optical/Laser/Industrial R&amp;D)</label>
               <input type="text" id="atsSmartSlugs" />
             </div>
             <div class="field">
-              <label for="atsGreenhouseSlugs">Greenhouse Slugs (Gdańsk Tech + Photonics/Quantum/LiDAR/Defense)</label>
+              <label for="atsGreenhouseSlugs">Greenhouse Slugs (Photonics, Laser, LiDAR, Quantum HW &amp; Space)</label>
               <input type="text" id="atsGreenhouseSlugs" />
             </div>
             <div class="field">
-              <label for="atsAshbySlugs">Ashby Slugs (Deep-Tech, Robotics, AI/Hardware R&amp;D)</label>
+              <label for="atsAshbySlugs">Ashby Slugs (Voyant Photonics, Ayosemi Lasers, Robotics/HW)</label>
               <input type="text" id="atsAshbySlugs" />
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <div class="field"><label for="atsLeverSlugs">Lever Slugs</label><input type="text" id="atsLeverSlugs" /></div>
-              <div class="field"><label for="atsRecruiteeSlugs">Recruitee Slugs (EU/PL)</label><input type="text" id="atsRecruiteeSlugs" /></div>
+              <div class="field"><label for="atsLeverSlugs">Lever Slugs (LiDAR/Quantum)</label><input type="text" id="atsLeverSlugs" /></div>
+              <div class="field"><label for="atsRecruiteeSlugs">Recruitee Slugs (Space/HW)</label><input type="text" id="atsRecruiteeSlugs" /></div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <div class="field"><label for="atsWorkableSlugs">Workable Slugs (R&amp;D)</label><input type="text" id="atsWorkableSlugs" /></div>
-              <div class="field"><label for="atsPersonioSlugs">Personio Slugs (EU — Cron)</label><input type="text" id="atsPersonioSlugs" /></div>
+              <div class="field"><label for="atsWorkableSlugs">Workable Slugs (Photonic HW)</label><input type="text" id="atsWorkableSlugs" /></div>
+              <div class="field"><label for="atsPersonioSlugs">Personio Slugs (EU Lasers — Cron)</label><input type="text" id="atsPersonioSlugs" /></div>
             </div>
             <div class="field">
               <label for="customRssUrls">Academic &amp; Photonics RSS URLs (one per line)</label>
               <textarea id="customRssUrls" rows="2"></textarea>
             </div>
             <div class="warn-box">
-              <strong>Free-Tier Personal API Keys:</strong> Sign up free (no credit card) at
+              <strong>Free-Tier Personal API Keys:</strong>
               <a href="https://developer.adzuna.com/" target="_blank" rel="noopener">Adzuna PL</a> •
               <a href="https://pl.jooble.org/api/about" target="_blank" rel="noopener">Jooble PL</a> •
               <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch" target="_blank" rel="noopener">JSearch RapidAPI</a> (200/mo) •
               <a href="https://serpapi.com/google-jobs-api" target="_blank" rel="noopener">SerpApi</a> (250/mo).
-              Paste keys below (stored safely in your browser only), OR paste them into <code>FREE_API_KEYS</code> at the top of <code>&lt;script&gt;</code> if your GitHub repo is <strong>Private</strong>. <em>Never commit personal keys to a Public GitHub repo.</em>
+              Paste below (saved in browser) or in <code>FREE_API_KEYS</code> in <code>index.html</code> (Private repos only).
             </div>
             <div class="grid-3">
-              <div class="field"><label for="rapidApiKey">JSearch RapidAPI Key</label><input type="password" id="rapidApiKey" placeholder="Free key (Browser+Cron)" /></div>
-              <div class="field"><label for="serpApiKey">SerpApi Key</label><input type="password" id="serpApiKey" placeholder="Free key (Cron secret)" /></div>
-              <div class="field"><label for="jooblePlKey">Jooble PL Key</label><input type="password" id="jooblePlKey" placeholder="Free key (Browser+Cron)" /></div>
+              <div class="field"><label for="rapidApiKey">JSearch RapidAPI Key</label><input type="password" id="rapidApiKey" placeholder="Optional" /></div>
+              <div class="field"><label for="serpApiKey">SerpApi Key</label><input type="password" id="serpApiKey" placeholder="Optional (Cron)" /></div>
+              <div class="field"><label for="jooblePlKey">Jooble PL Key</label><input type="password" id="jooblePlKey" placeholder="Optional" /></div>
             </div>
             <div class="grid-3">
-              <div class="field"><label for="adzunaAppId">Adzuna PL App ID</label><input type="text" id="adzunaAppId" placeholder="Free App ID" /></div>
-              <div class="field"><label for="adzunaAppKey">Adzuna PL App Key</label><input type="password" id="adzunaAppKey" placeholder="Free App Key" /></div>
+              <div class="field"><label for="adzunaAppId">Adzuna PL App ID</label><input type="text" id="adzunaAppId" placeholder="Optional" /></div>
+              <div class="field"><label for="adzunaAppKey">Adzuna PL App Key</label><input type="password" id="adzunaAppKey" placeholder="Optional" /></div>
               <div class="field">
                 <label for="autoInterval">Browser Auto-Refresh</label>
                 <select id="autoInterval">
@@ -752,11 +768,11 @@
         </div>
       </details>
 
-      <!-- DRAWER 3: POMORSKIE R&D / DEFENSE / ACADEMIA / PHOTONICS QUICK LAUNCHERS -->
+      <!-- DRAWER 3: GDANSK/GDYNIA/SOPOT/STAROGARD R&D, DEFENSE, UNIVERSITIES & PHOTONICS LAUNCHERS -->
       <details class="drawer">
         <summary>
-          <span>Pomorskie R&amp;D, Defense/Electronics Cluster, Universities &amp; Photonics Launchers</span>
-          <span class="summary-hint">PG • UG/ICTQT • IMP PAN • NCN • OBR CTM • APS • Radmor • DGT • WiRan • Huber+Suhner • SPIE/Optica</span>
+          <span>Gdańsk, Gdynia, Sopot &amp; Starogard Gd. Hardware/Optics Employers, Universities &amp; Photonics Boards</span>
+          <span class="summary-hint">PG • UG/ICTQT • IMP PAN • NCN • HUBER+SUHNER • 2Photons • OBR CTM • APS • Radmor • DGT • WiRan • SPIE • Optica</span>
         </summary>
         <div class="drawer-body stack">
           <div style="font-size:0.7rem; font-weight:700; color:var(--purple); text-transform:uppercase;">Pomorskie Universities, PAN &amp; Research Grant Portals</div>
@@ -770,14 +786,15 @@
             <a class="portal-chip acad" target="_blank" rel="noopener" href="https://bazaogloszen.nauka.gov.pl/">Nauka.gov.pl (MEiN) ↗</a>
             <a class="portal-chip acad" target="_blank" rel="noopener" href="https://lukasiewicz.gov.pl/kariera/">Sieć Łukasiewicz ↗</a>
             <a class="portal-chip acad" target="_blank" rel="noopener" href="https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A782">EURAXESS Poland ↗</a>
-            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www.jobs.ac.uk/search/?keywords=photonics+OR+laser+OR+optics+OR+research+manager">jobs.ac.uk ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www.jobs.ac.uk/search/?keywords=photonics+OR+laser+OR+optics">jobs.ac.uk (Optics/Photonics) ↗</a>
             <a class="portal-chip acad" target="_blank" rel="noopener" href="https://academicpositions.com/find-jobs?positions=researcher,professor,postdoc&fields=physics,engineering">AcademicPositions ↗</a>
             <a class="portal-chip acad" target="_blank" rel="noopener" href="https://careers.cern/">CERN Careers ↗</a>
           </div>
 
-          <div style="font-size:0.7rem; font-weight:700; color:var(--navy); text-transform:uppercase; margin-top:3px;">Pomorskie Direct Employers (Optics, Defense, Electronics &amp; Industrial R&amp;D)</div>
+          <div style="font-size:0.7rem; font-weight:700; color:var(--navy); text-transform:uppercase; margin-top:3px;">Gdańsk, Gdynia, Sopot, Tczew &amp; Starogard Gd. Hardware/Optics/Defense Employers</div>
           <div class="portal-links">
             <a class="portal-chip" target="_blank" rel="noopener" href="https://jobs.smartrecruiters.com/HuberSuhnerAG">HUBER+SUHNER (Swarożyn/Tczew/Gdańsk) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://2photons.com/">2Photons (Gdańsk) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.polpharma.pl/kariera/">Polpharma (Starogard Gd.) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://careers.flex.com/careers?location=Tczew">Flex (Tczew) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://ctm.gdynia.pl/kariera/">OBR CTM S.A. (Gdynia Defense) ↗</a>
@@ -788,23 +805,18 @@
             <a class="portal-chip" target="_blank" rel="noopener" href="https://wiran.pl/en/career/">WiRan RF/Space Lab (Gdynia) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://careers.thalesgroup.com/global/en/search-results?keywords=Gdynia+OR+Tczew">Thales DIS (Gdynia/Tczew) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://asselems.com/en/career">Assel EMS (Pruszcz Gd.) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://dac.digital/careers/">DAC.digital R&amp;D (Gdańsk) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://jobs.intel.com/en/search-jobs/Gdansk">Intel R&amp;D (Gdańsk) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://2photons.com/">2Photons (Gdańsk) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://jobs.intel.com/en/search-jobs/Gdansk">Intel Hardware R&amp;D (Gdańsk) ↗</a>
           </div>
 
-          <div style="font-size:0.7rem; font-weight:700; color:var(--teal); text-transform:uppercase; margin-top:3px;">Polish Boards &amp; Global Photonics Specialist Portals (incl. 60-day LinkedIn)</div>
+          <div style="font-size:0.7rem; font-weight:700; color:var(--teal); text-transform:uppercase; margin-top:3px;">Polish Boards (Gdańsk/Gdynia/Sopot/Starogard) &amp; Global Photonics Specialist Portals</div>
           <div class="portal-links">
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/pomorskie;r,11?rd=50&kw=R%26D%20OR%20program%20manager%20OR%20optyka%20OR%20laser">Pracuj.pl (Pomorskie 50 km) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/pomorskie;r,11?rd=50&kw=optyka%20OR%20laser%20OR%20R%26D%20OR%20hardware">Pracuj.pl (Pomorskie 50 km) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/starogard%20gda%C5%84ski;wp?rd=50">Pracuj.pl (Starogard Gd. 50 km) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://praca.trojmiasto.pl/oferty-pracy/inzynier,kierownik,manager/">Trojmiasto.pl Praca ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://solid.jobs/offers/engineering;cities=Tr%C3%B3jmiasto">SOLID.Jobs Engineering ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://rocketjobs.pl/oferty-pracy/trojmiasto">RocketJobs.pl ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://justjoin.it/job-offers/gdansk">JustJoin.it ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://nofluffjobs.com/pl/trojmiasto">NoFluffJobs ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://pl.indeed.com/jobs?q=R%26D+OR+manager+OR+in%C5%BCynier&l=Gda%C5%84sk&radius=50">Indeed PL (50 km) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=R%26D%20OR%20Photonics%20OR%20Program%20Manager&location=Pomeranian%2C%20Poland&f_TPR=r5184000">LinkedIn Pomorskie (60d) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Photonics%20OR%20Laser%20OR%20R%26D%20Program%20Manager&f_WT=2&f_TPR=r5184000">LinkedIn Remote (60d) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://praca.trojmiasto.pl/oferty-pracy/inzynier,elektronik,kierownik/">Trojmiasto.pl (Gdańsk/Gdynia/Sopot) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://solid.jobs/offers/engineering;cities=Gda%C5%84sk,Gdynia,Sopot">SOLID.Jobs Engineering (Gdańsk/Gdynia/Sopot) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://pl.indeed.com/jobs?q=optics+OR+laser+OR+photonics+OR+hardware+OR+R%26D&l=Gda%C5%84sk&radius=50">Indeed PL (Gdańsk 50 km) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Photonics%20OR%20Laser%20OR%20Optical%20OR%20Hardware%20R%26D&location=Gdansk%2C%20Poland&f_TPR=r5184000">LinkedIn Gdańsk (60d) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Photonics%20OR%20Laser%20OR%20Optical%20OR%20Hardware%20Program%20Manager&f_WT=2&f_TPR=r5184000">LinkedIn Remote Photonics (60d) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://spiecareercenter.org/jobs/">SPIE Career Center ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://workinoptics.com/jobs">Optica WorkInOptics ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.photonics.com/Careers.aspx">Photonics.com Careers ↗</a>
@@ -816,7 +828,7 @@
       <details class="drawer" id="drawerFilters">
         <summary>
           <span>Filters, Storage, Export &amp; Live Source Diagnostics</span>
-          <span class="summary-hint" id="diagSummaryHint">CSV / JSON • Per-source yield • Status filters</span>
+          <span class="summary-hint" id="diagSummaryHint">CSV / JSON • Per-source yield • Filtered SW/AI counts</span>
         </summary>
         <div class="drawer-body stack">
           <div class="grid-4">
@@ -863,8 +875,8 @@
       <!-- DRAWER 5: MY CV & MATCH ENGINE -->
       <details class="drawer">
         <summary>
-          <span>My CV Profile, Match % Keywords (R&amp;D + Academia + NPI + Tech Mgmt) &amp; Pomorskie Radius</span>
-          <span class="summary-hint">Dr. Rafal Cieslak • 50 km Tricity &amp; Starogard Gdański • EN + PL keywords</span>
+          <span>My CV Profile, Hardware/Optics/Photonics Match % Keywords &amp; Pomorskie Radius</span>
+          <span class="summary-hint">Dr. Rafal Cieslak • 50 km Gdańsk / Gdynia / Sopot / Starogard Gdański</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
@@ -890,19 +902,19 @@
           </div>
           <div class="stack">
             <div class="field">
-              <label for="kwDomain">1. Photonics, Physics, Optics, Defense/RF &amp; Deep-Tech Hardware (40%)</label>
+              <label for="kwDomain">1. Optics, Photonics, Lasers &amp; Physical Hardware (50%)</label>
               <textarea id="kwDomain" rows="2"></textarea>
             </div>
             <div class="field">
-              <label for="kwLeadership">2. R&amp;D, Academia, NPI &amp; Technical Management Roles (30%)</label>
+              <label for="kwLeadership">2. Hardware R&amp;D, Academia, NPI &amp; Technical Leadership (25%)</label>
               <textarea id="kwLeadership" rows="2"></textarea>
             </div>
             <div class="field">
-              <label for="kwExecution">3. Industrialization, Grants, IP &amp; Tech Transfer (20%)</label>
+              <label for="kwExecution">3. Industrialization, DFM, IP &amp; Research Grants (15%)</label>
               <textarea id="kwExecution" rows="2"></textarea>
             </div>
             <div class="field">
-              <label for="kwSeniority">4. Seniority, PhD &amp; Academic Credentials (10%)</label>
+              <label for="kwSeniority">4. Seniority, PhD &amp; Credentials (10%)</label>
               <textarea id="kwSeniority" rows="2"></textarea>
             </div>
             <div class="field">
@@ -924,11 +936,11 @@
         <button class="close-btn" id="btnCloseModal">&times;</button>
       </div>
       <div class="stack">
-        <div class="field"><label for="mRole">Role *</label><input type="text" id="mRole" placeholder="e.g., Adiunkt / Principal Photonics Scientist / R&D Program Manager" /></div>
-        <div class="field"><label for="mCompany">Company / University / Institute *</label><input type="text" id="mCompany" placeholder="e.g., Politechnika Gdańska / IMP PAN / Huber+Suhner / OBR CTM" /></div>
+        <div class="field"><label for="mRole">Role *</label><input type="text" id="mRole" placeholder="e.g., Principal Photonics Engineer / Laser R&D Program Manager / Adiunkt" /></div>
+        <div class="field"><label for="mCompany">Company / University / Institute *</label><input type="text" id="mCompany" placeholder="e.g., HUBER+SUHNER / Politechnika Gdańska / IMP PAN / 2Photons" /></div>
         <div class="field"><label for="mUrl">Direct Link *</label><input type="url" id="mUrl" placeholder="https://..." /></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div class="field"><label for="mSource">Source Portal</label><input type="text" id="mSource" placeholder="LinkedIn / NCN / PG BIP / Pracuj.pl" /></div>
+          <div class="field"><label for="mSource">Source Portal</label><input type="text" id="mSource" placeholder="LinkedIn / NCN / PG BIP / SPIE" /></div>
           <div class="field"><label for="mDate">Posting Date</label><input type="text" id="mDate" /></div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -939,9 +951,9 @@
               <option value="global">Global — Remote</option>
             </select>
           </div>
-          <div class="field"><label for="mLocation">Location</label><input type="text" id="mLocation" placeholder="Gdańsk / Gdynia / Tczew / Starogard Gd. / Remote" /></div>
+          <div class="field"><label for="mLocation">Location</label><input type="text" id="mLocation" placeholder="Gdańsk / Gdynia / Sopot / Starogard Gd. / Remote" /></div>
         </div>
-        <div class="field"><label for="mDesc">Key Requirements / Grant / Research Topic</label><textarea id="mDesc" rows="3" placeholder="Paste summary or requirements..."></textarea></div>
+        <div class="field"><label for="mDesc">Key Requirements / Optical/Hardware Topic</label><textarea id="mDesc" rows="3" placeholder="Paste summary or requirements..."></textarea></div>
         <div class="inline-actions" style="justify-content:flex-end;">
           <button class="btn btn-outline" id="btnCancelModal">Cancel</button>
           <button class="btn btn-primary" id="btnSaveManual">Score &amp; Add</button>
@@ -953,24 +965,23 @@
   <script>
     // =========================================================================
     // 0. OPTIONAL FREE-TIER API KEYS (Direct HTML Config Block)
-    //    NOTE: All 18+ zero-key public APIs run automatically with these empty.
-    //    Only paste your own free personal keys here if running locally or in a
-    //    PRIVATE GitHub repo. For PUBLIC repos, enter them in the UI drawer
-    //    (saved only in your browser) or in GitHub Actions Secrets!
+    //    NOTE: All zero-key public APIs run automatically with these empty.
+    //    Only paste personal keys here if running locally or in a PRIVATE repo.
+    //    For PUBLIC GitHub repos, enter keys in the UI drawer or GitHub Secrets!
     // =========================================================================
     const FREE_API_KEYS = {
       adzunaAppId:  "", // Free key: https://developer.adzuna.com/ (Poland PL)
       adzunaAppKey: "", // Free key: https://developer.adzuna.com/
       jooblePlKey:  "", // Free key: https://pl.jooble.org/api/about (100 req/day)
       rapidApiKey:  "", // Free key: https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch (200/mo)
-      serpApiKey:   "", // Free key: https://serpapi.com/google-jobs-api (250/mo, used by Cron)
-      emailjsService:  "", // Optional: https://www.emailjs.com/ (200 free emails/mo)
+      serpApiKey:   "", // Free key: https://serpapi.com/google-jobs-api (250/mo, Cron)
+      emailjsService:  "",
       emailjsTemplate: "",
       emailjsKey:      ""
     };
 
     // =========================================================================
-    // 1. DEFAULT PROFILE (Industry R&D + Academia + NPI + Tech Mgmt, EN + PL)
+    // 1. DEFAULT PROFILE (Hardware, Optics, Photonics & Lasers Focus)
     // =========================================================================
     const DEFAULT_PROFILE = {
       name: "Dr. Rafal Cieslak",
@@ -979,22 +990,23 @@
       radiusKm: 50,
       alertThreshold: 55,
       cvText: `Dr. Rafal Cieslak — PhD Optoelectronics (University of Southampton ORC), MSc Applied Physics/Optoelectronics (Warsaw University of Technology).
-15+ years across frontier photonics research (industry & academia), R&D program management, and systems architecture.
-Hilti Group (Oct 2015–Present): Technical Project Lead (Jun 2022–Present), Program Manager Pre-Development (Jan 2019–May 2022), System Architect Range Meter (Oct 2015–Dec 2018). Budgets €0.2M–€5M, teams 4–15, laser distance meters, optical positioning, technology scouting, applied research coordination, feasibility-to-TTM industrialization, NPI, DFM, global plants, Business Unit IP portfolio strategy, Laser Safety Officer.
+15+ years across frontier photonics research (industry & academia), laser hardware development, R&D program management, and optical systems architecture.
+Hilti Group (Oct 2015–Present): Technical Project Lead (Jun 2022–Present), Program Manager Pre-Development (Jan 2019–May 2022), System Architect Range Meter (Oct 2015–Dec 2018). Budgets €0.2M–€5M, teams 4–15, laser distance meters, optical positioning systems, technology scouting, applied research coordination, feasibility-to-TTM industrialization, NPI, DFM, global manufacturing plants, Business Unit IP portfolio strategy, Laser Safety Officer.
 Spectra-Physics / MKS Instruments / High Q Laser (Jun 2012–Sep 2015): R&D Laser Scientist & Project Leader, €4M 12-person program delivering OEM femtosecond fiber laser amplifier for ophthalmic surgery & micromachining.
 University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DPSS, ASE, nonlinear frequency conversion, patent US9627839B2 (licensed to Laser Quantum, 47 citations), EP4031901B1, 15 publications (108+ citations; Optics Letters, IEEE TIM, CLEO).`,
       keywords: {
-        domain: "photonics, laser, optics, optical, optoelectronics, fiber laser, fiber optic, ultrafast, femtosecond, metrology, lidar, radar, rf, sensor, sensing, imaging, range meter, rangefinder, positioning, laser safety, semiconductor, medtech, medical device, instrumentation, physics, physicist, electro-optics, hardware, mechatronics, embedded, electronics, quantum, spectroscopy, microscopy, plasma, photon, defense, space, satellite, autonomous, optyka, fotonika, fizyk, fizyka, elektronika, światłowod, pomiarow, automatyk, nanotechnologi, kwantow",
-        leadership: "r&d, b+r, research and development, research scientist, principal scientist, chief scientist, chief engineer, research engineer, research fellow, postdoc, post-doc, postdoctoral, adiunkt, assistant professor, associate professor, professor, profesor, principal investigator, group leader, lab manager, laboratory manager, kierownik laboratorium, kierownik działu b+r, kierownik b+r, kierownik r&d, dyrektor r&d, npi manager, hardware program manager, program manager, technical project lead, technical product manager, project leader, project manager, kierownik projektu, inżynier rozwoju produktu, pre-development, systems architect, system architect, architekt, systems engineer, engineering manager, head of, director, dyrektor, vp engineering, cto, principal, technical lead, product development, portfolio, technology scouting, innovation",
-        execution: "industrialization, industrializacja, npi, new product introduction, time-to-market, ttm, dfm, manufacturing, produkcja, wdrożeni, oem, prototyping, prototyp, feasibility, roadmap, roadmapping, pmp, prince2, requirements engineering, stakeholder, risk management, supplier, vendor, patent, intellectual property, ip strategy, technology transfer, transfer technologii, commercialization, komercjalizacja, grant, horizon europe, msca, erc, ncn, ncbr, opus, sonata, badawczo-rozwojow, badawcz, naukow, cross-functional, multidisciplinary, ramp-up",
-        seniority: "phd, doktorat, doktor, doctorate, habilitacja, senior, starszy, lead, staff, principal, budget, budżet, international, global, multidisciplinary, cross-functional, architecture, strategy, publications"
+        domain: "photonics, photonic, laser, optics, optical, optoelectronics, optoelectronic, fiber laser, fiber optic, silicon photonics, pic, ultrafast, femtosecond, picosecond, dpss, nonlinear optics, metrology, lidar, radar, rf, microwave, sensor, sensing, imaging, camera, spectroscopy, microscopy, interferometry, rangefinder, range meter, optical positioning, laser safety, semiconductor, wafer, epitaxy, mems, electro-optics, hardware, optomechanics, optomechanical, mechatronics, electronics, electrical engineering, embedded hardware, fpga, asic, pcb, medtech, medical device, instrumentation, physics, physicist, quantum hardware, plasma, vacuum, cleanroom, optyka, fotonika, optoelektronika, fizyk, fizyka, elektronika, światłowod, pomiarow, mechanika, mechatronika, automatyk",
+        leadership: "r&d, b+r, research and development, research scientist, principal scientist, chief scientist, chief engineer, research engineer, optical engineer, laser engineer, photonics engineer, hardware engineer, research fellow, postdoc, post-doc, postdoctoral, adiunkt, assistant professor, associate professor, professor, profesor, principal investigator, group leader, lab manager, laboratory manager, kierownik laboratorium, kierownik działu b+r, kierownik b+r, kierownik r&d, dyrektor r&d, npi manager, hardware program manager, program manager, technical project lead, project leader, project manager, kierownik projektu, inżynier rozwoju produktu, pre-development, systems architect, system architect, systems engineer, engineering manager, head of hardware, head of r&d, head of optics, head of photonics, director",
+        execution: "industrialization, industrializacja, npi, new product introduction, time-to-market, ttm, dfm, manufacturing, produkcja, wdrożeni, oem, prototyping, prototyp, feasibility, roadmap, roadmapping, pmp, requirements engineering, risk management, supplier, vendor, patent, intellectual property, ip strategy, technology transfer, transfer technologii, commercialization, komercjalizacja, grant, horizon europe, msca, erc, ncn, ncbr, opus, sonata, badawczo-rozwojow, badawcz, naukow, ramp-up",
+        seniority: "phd, doktorat, doktor, doctorate, habilitacja, senior, starszy, lead, staff, principal, budget, budżet, international, global, multidisciplinary, cross-functional, architecture, publications"
       }
     };
 
     const DEFAULT_CFG = {
       profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
-      searchKeywords: "R&D, research scientist, photonics, laser, optical, physics, quantum, hardware program manager, NPI manager, engineering manager, systems architect, technical project lead, postdoc, kierownik R&D, kierownik projektu",
-      maxAgeDays: 30, // 7, 30, 60, 90, or 0 (All active)
+      searchKeywords: "photonics, laser, optical, optics, optoelectronics, lidar, metrology, fiber optic, electro-optics, hardware R&D, hardware program manager, optomechanics, laser physics, optyka, fotonika, inżynier optyk",
+      maxAgeDays: 30,
+      strictHwOptics: true,
       enabledSources: {
         smartrecruiters: true,
         greenhouse: true,
@@ -1015,12 +1027,13 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
         jobicy: true,
         wfhalert: true
       },
-      atsSmartSlugs: "HuberSuhnerAG, CERN, BoschGroup, Siemens, ZF, Nokia, Aptiv, Jabil, Eurofins, ABB, Northvolt, Alstom, InPost, AlterSolutions",
-      atsGreenhouseSlugs: "graphcore, dynatrace, ionq, psiquantum, lightmatter, xanadu, quantinuum, luminar, ouster, star-catcher, spacex, anduril, anthropic, gitlab, canonical, speechify",
-      atsAshbySlugs: "shieldai, figureai, dustyrobotics, physicalintelligence, cohere, perplexity, linear, notion, deel",
-      atsLeverSlugs: "aeva, rigetti, zoox, palantir",
-      atsRecruiteeSlugs: "satrev, tooploox, netguru, stxnext, 10clouds",
-      atsWorkableSlugs: "cambridge-quantum, orca-computing, nu-quantum",
+      // Curated Hardware, Optics, Photonics, Laser, LiDAR, Quantum HW & Pomorskie R&D Slugs (Pure SW/AI companies removed!)
+      atsSmartSlugs: "HuberSuhnerAG, WesternDigital, CERN, BoschGroup, Siemens, ZF, Nokia, Aptiv, Jabil, ABB, Northvolt, Alstom",
+      atsGreenhouseSlugs: "ionq, psiquantum, lightmatter, xanadu, quantinuum, luminar, ouster, seyond, cscale, spacex, anduril, graphcore",
+      atsAshbySlugs: "voyant-photonics, ayosemi, shieldai, figureai, dustyrobotics",
+      atsLeverSlugs: "aeva, rigetti, zoox",
+      atsRecruiteeSlugs: "satrev",
+      atsWorkableSlugs: "orca-computing, nu-quantum, cambridge-quantum",
       atsPersonioSlugs: "toptica, menlosystems, attocube, nktphotonics, quanscient",
       customRssUrls: "https://www.jobs.ac.uk/jobs/physics/?format=rss\nhttps://www.jobs.ac.uk/jobs/engineering-and-technology/?format=rss",
       autoInterval: 0,
@@ -1035,6 +1048,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       lastRun: null
     };
 
+    // Anchors: Explicitly Gdańsk, Gdynia, Sopot & Starogard Gdański (NO "Tricity"!)
     const LOCAL_ANCHORS = [
       { name: "Gdańsk", lat: 54.3520, lon: 18.6466 },
       { name: "Gdynia", lat: 54.5189, lon: 18.5305 },
@@ -1042,11 +1056,12 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       { name: "Starogard Gdański", lat: 53.9675, lon: 18.5261 }
     ];
 
+    // Removed "tricity" and "tri-city" to prevent Netherlands / foreign false matches!
     const POLISH_CITIES = [
       { names: ["gdansk", "gdańsk", "danzig"], lat: 54.3520, lon: 18.6466 },
       { names: ["gdynia"], lat: 54.5189, lon: 18.5305 },
       { names: ["sopot"], lat: 54.4416, lon: 18.5601 },
-      { names: ["tricity", "trojmiasto", "trójmiasto", "tri-city"], lat: 54.4416, lon: 18.5601 },
+      { names: ["trojmiasto", "trójmiasto"], lat: 54.4416, lon: 18.5601 },
       { names: ["starogard gdanski", "starogard gdański", "starogard"], lat: 53.9675, lon: 18.5261 },
       { names: ["swarozyn", "swarożyn"], lat: 53.9983, lon: 18.6361 },
       { names: ["tczew"], lat: 54.0924, lon: 18.7779 },
@@ -1105,10 +1120,44 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     ];
 
     // =========================================================================
-    // 2. PERSISTENT STATE (merges FREE_API_KEYS if hardcoded in HTML)
+    // 2. STRICT HARDWARE / OPTICS / PHOTONICS / LASER FILTER (Blocks Pure SW & AI)
+    // =========================================================================
+    const HW_OPTICS_ANCHOR_RX = /\b(photonics?|lasers?|optics?|optical|optoelectronics?|optoelectronic|fiber[- ]?optics?|fiber[- ]?lasers?|silicon photonics|ultrafast|femtosecond|picosecond|dpss|metrology|lidar|radar|rf\b|microwave|antennas?|sensors?|sensing|imaging|cameras?|spectros\w*|microscop\w*|interferomet\w*|rangefinder|range[- ]?meter|semiconductors?|wafers?|epitax\w*|mems|asic|fpga|pcb|analog|mixed[- ]?signal|circuits?|electronics?|electrical engineer\w*|electro[- ]?optics?|electro[- ]?mechanical|optomechanic\w*|mechatronics?|mechanical engineer\w*|hardware|firmware|embedded|instrumentation|physics|physicists?|quantum|cryogenic|plasma|vacuum|cleanroom|laboratory|laboratorium|manufacturing|industrialization|dfm|npi|medtech|medical device|aerospace|defense|defence|satellite|spacecraft|thermal engineer|optyk\w*|fotonik\w*|optoelektronik\w*|fizyk\w*|elektronik\w*|swiatlowod\w*|pomiarow\w*|mechatronik\w*|mechanik\w*|produkcj\w*|adiunkt|profesor|postdoc|post-doc)\b/i;
+
+    const STRONG_OPTICS_LASER_RX = /\b(photonics?|lasers?|optics?|optical|optoelectronics?|fiber[- ]?optics?|lidar|metrology|electro[- ]?optics?|optomechanic\w*|spectros\w*|interferomet\w*|ultrafast|femtosecond|silicon photonics|optyk\w*|fotonik\w*|swiatlowod\w*)\b/i;
+
+    const PURE_SW_AI_TITLE_RX = /\b(software engineer\w*|software developer\w*|software architect|full[- ]?stack|front[- ]?end|back[- ]?end|web developer|mobile developer|ios engineer|ios developer|android engineer|android developer|react\b|angular\b|vue\b|node\.?js|typescript|javascript|php\b|ruby\b|rails\b|golang|java developer|\.net\b|c# developer|devops|sre\b|site reliability|cloud engineer|cloud architect|aws\b|azure\b|gcp\b|kubernetes|terraform|data scientist|data engineer|data analyst|analytics engineer|business intelligence|bi developer|machine learning|ml engineer|mlops|ai engineer|ai researcher|ai scientist|ai product|llm\b|generative ai|genai|prompt engineer|nlp\b|deep learning|chatbot|agentic|saas\b|crm\b|erp\b|sap consultant|salesforce|servicenow|cybersecurity|infosec|security engineer|soc analyst|penetration tester|qa engineer|qa automation|test automation|scrum master|agile coach|ui\/ux|ux designer|product designer|it support|helpdesk|sysadmin|database administrator|dba\b|blockchain|web3|crypto|fintech|e-?commerce|martech|adtech|programista|frontend|backend|fullstack|tester oprogramowania|administrator sieci|it project manager|software project manager|software program manager|ai program manager)\b/i;
+
+    const PURE_SW_AI_BODY_RX = /\b(react|next\.js|kubernetes|terraform|microservices|graphql|postgresql|mongodb|salesforce|hubspot|fine-tuning llm|large language models|generative ai|prompt engineering|rag pipelines|saas platform|b2b saas|ci\/cd pipelines|frontend|backend|full-stack|android|ios app)\b/i;
+
+    const NON_POLAND_COUNTRY_RX = /\b(netherlands|nederland|holland|amsterdam|rotterdam|eindhoven|utrecht|the hague|delft|enschede|groningen|maastricht|germany|deutschland|munich|münchen|berlin|hamburg|frankfurt|stuttgart|united states|usa|u\.s\.a\.|california|new york|texas|boston|seattle|united kingdom|england|london|scotland|france|paris|belgium|brussels|switzerland|zurich|zürich|austria|vienna|spain|madrid|italy|milan|sweden|stockholm|norway|denmark|finland|czech|prague|canada|toronto|india|bangalore|singapore|australia|sydney|japan|china|shanghai)\b/i;
+
+    function isPureSoftwareOrAI(job) {
+      const title = normalizeStr(job.title || "");
+      const body = normalizeStr(`${job.title || ""} ${job.company || ""} ${job.description || ""} ${(job.tags || []).join(" ")}`);
+      const hasStrongOptics = STRONG_OPTICS_LASER_RX.test(title) || STRONG_OPTICS_LASER_RX.test(body);
+      const hasHwAnchor = HW_OPTICS_ANCHOR_RX.test(title) || HW_OPTICS_ANCHOR_RX.test(body);
+
+      // Explicit Software / AI title is ALWAYS rejected unless the TITLE itself is Optics/Photonics/Laser/Hardware
+      if (PURE_SW_AI_TITLE_RX.test(title)) {
+        if (!STRONG_OPTICS_LASER_RX.test(title) && !/\b(hardware|embedded|firmware|fpga|asic|photonics?|laser|optical|lidar)\b/i.test(title)) {
+          return true;
+        }
+      }
+      // If strict HW/Optics mode is active, require at least one genuine Hardware/Optics/Photonics/Laser/Physics anchor
+      if (!hasHwAnchor) return true;
+      // Reject SaaS/Web/LLM-heavy postings that only incidentally mention a generic word like "lab" or "hardware"
+      if (!hasStrongOptics && PURE_SW_AI_BODY_RX.test(body) && !/\b(hardware|embedded|firmware|fpga|asic|pcb|optics|optical|laser|photonics|lidar|rf\b|radar|electronics|mechanical|mechatronics|semiconductor|physics|metrology)\b/i.test(title)) {
+        return true;
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // 3. PERSISTENT STATE (Purges NL false positives & Pure SW/AI clutter on upgrade)
     // =========================================================================
     const STORAGE_KEY_JOBS = "jobscout_rafal_jobs_v1";
-    const STORAGE_KEY_CFG = "jobscout_rafal_cfg_v5";
+    const STORAGE_KEY_CFG = "jobscout_rafal_cfg_v6";
 
     let state = { jobs: [], cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)) };
     let autoTimerHandle = null;
@@ -1117,25 +1166,46 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       try {
         const savedJobs = localStorage.getItem(STORAGE_KEY_JOBS);
         if (savedJobs) {
-          state.jobs = JSON.parse(savedJobs).filter(j =>
-            !j.isDemo && !/\(demo\)/i.test(j.company || "") && !/\(demo\)/i.test(j.source || "")
-          );
-          state.jobs.forEach(j => { if (!j.track) j.track = classifyTrack(j); });
+          state.jobs = JSON.parse(savedJobs).filter(j => {
+            if (j.isDemo || /\(demo\)/i.test(j.company || "") || /\(demo\)/i.test(j.source || "")) return false;
+            // Re-validate scope to purge old "Tricity / Netherlands" false local matches
+            const reScope = classifyJobScope(j);
+            if (!reScope) return false;
+            j.scope = reScope;
+            return true;
+          });
+          state.jobs.forEach(j => {
+            j.track = classifyTrack(j);
+            const r = scoreJobAgainstProfile(j);
+            j.matchScore = r.score;
+            j.breakdown = r.breakdown;
+            j.matchedTags = r.matchedTags;
+          });
         }
       } catch (e) { console.warn("jobs load err", e); }
 
       try {
-        const savedCfg = localStorage.getItem(STORAGE_KEY_CFG) || localStorage.getItem("jobscout_rafal_cfg_v4");
+        const savedCfg = localStorage.getItem(STORAGE_KEY_CFG);
         if (savedCfg) {
           const parsed = JSON.parse(savedCfg);
           state.cfg = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_CFG)), parsed);
           state.cfg.profile = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_PROFILE)), parsed.profile || {});
           state.cfg.profile.keywords = Object.assign({}, DEFAULT_PROFILE.keywords, (parsed.profile && parsed.profile.keywords) || {});
           state.cfg.enabledSources = Object.assign({}, DEFAULT_CFG.enabledSources, parsed.enabledSources || {});
+        } else {
+          // Carry over any user API keys/email from v5 while refreshing default ATS slugs & keywords to pure HW/Optics/Photonics
+          const oldCfgStr = localStorage.getItem("jobscout_rafal_cfg_v5") || localStorage.getItem("jobscout_rafal_cfg_v4");
+          if (oldCfgStr) {
+            const old = JSON.parse(oldCfgStr);
+            ["rapidApiKey", "serpApiKey", "adzunaAppId", "adzunaAppKey", "jooblePlKey", "emailjsService", "emailjsTemplate", "emailjsKey", "autoInterval", "maxAgeDays"].forEach(k => {
+              if (old[k]) state.cfg[k] = old[k];
+            });
+            if (old.profile && old.profile.email) state.cfg.profile.email = old.profile.email;
+            if (old.profile && old.profile.radiusKm) state.cfg.profile.radiusKm = old.profile.radiusKm;
+          }
         }
       } catch (e) { console.warn("cfg load err", e); }
 
-      // If keys were pasted directly into FREE_API_KEYS in HTML, apply them when localStorage field is empty
       for (const k of Object.keys(FREE_API_KEYS)) {
         if (!state.cfg[k] && FREE_API_KEYS[k]) state.cfg[k] = FREE_API_KEYS[k];
       }
@@ -1148,7 +1218,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 3. GEOGRAPHIC, AGE & CAREER TRACK CLASSIFIERS
+    // 4. GEOGRAPHIC, AGE & CAREER TRACK CLASSIFIERS
     // =========================================================================
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371, toRad = d => (d * Math.PI) / 180;
@@ -1182,7 +1252,6 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     function getBackfillDepth() {
-      // Scales pagination automatically with the selected Max Posting Age dropdown
       const maxAge = getSelectedMaxAge();
       if (maxAge === 7)  return { pages: 1, arbeitPages: 3, jsearchDate: "week",  adzunaPerPage: 25 };
       if (maxAge === 30) return { pages: 2, arbeitPages: 5, jsearchDate: "month", adzunaPerPage: 50 };
@@ -1192,45 +1261,53 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
     function classifyTrack(job) {
       const hay = normalizeStr(`${job.title || ""} ${job.company || ""} ${job.source || ""} ${(job.tags || []).join(" ")} ${(job.description || "").slice(0, 400)}`);
-      const acadRx = /\b(postdoc|post-doc|postdoctoral|adiunkt|asystent badawczy|professor|profesor|lecturer|research fellow|principal investigator|university|uniwersytet|politechnika|instytut|institute|pan\b|ncn\b|euraxess|jobs\.ac\.uk|nauka\.gov|ictqt|gumed|cern|academic|faculty|wydzial|katedra|opus|sonata|msca|erc\b|stypendysta|doktorant)\b/i;
-      const rdRx = /\b(r&d|b\+r|research|scientist|naukowiec|badawcz|photonics|fotonik|laser|optic|optyk|physics|fizyk|quantum|kwant|lidar|radar|rf\b|sensor|semiconductor|hardware|embedded|metrology|spectros|microscop|mechatronic|robotics|algorithm|prototype|pre-development|laboratory|laboratorium|electro-optic|fiber optic|swiatlowod)\b/i;
-      const mgmtRx = /\b(program manager|project manager|project lead|npi|kierownik|engineering manager|head of|director|dyrektor|vp |cto|chief|architect|architekt|principal|portfolio|product manager|delivery manager|team lead|tech lead)\b/i;
+      const acadRx = /\b(postdoc|post-doc|postdoctoral|adiunkt|asystent badawczy|professor|profesor|lecturer|research fellow|principal investigator|university|uniwersytet|politechnika|instytut|institute|pan\b|ncn\b|euraxess|jobs\.ac\.uk|nauka\.gov|ictqt|gumed|cern|academic|faculty|wydzial|katedra|opus|sonata|msca|erc\b|stypendysta)\b/i;
+      const mgmtRx = /\b(program manager|project manager|project lead|npi manager|kierownik|engineering manager|head of|director|dyrektor|vp |cto|chief engineer|systems architect|system architect|portfolio)\b/i;
+      const rdRx = /\b(r&d|b\+r|research|scientist|naukowiec|badawcz|photonics|fotonik|laser|optic|optyk|physics|fizyk|quantum|kwant|lidar|radar|rf\b|sensor|semiconductor|hardware|embedded|metrology|spectros|microscop|mechatronic|robotics|prototype|pre-development|laboratory|laboratorium|electro-optic|fiber optic|swiatlowod)\b/i;
 
       if (acadRx.test(hay)) return "acad";
+      if (mgmtRx.test(normalizeStr(job.title || ""))) return "mgmt";
       if (rdRx.test(hay)) return "rd";
-      if (mgmtRx.test(hay)) return "mgmt";
-      return "rd";
+      return "mgmt";
     }
 
     function classifyJobScope(job) {
       const radiusKm = Number(state.cfg.profile.radiusKm) || 50;
+      const locOnly = normalizeStr(job.location || "");
       const locRaw = `${job.location || ""} ${job.title || ""} ${job.company || ""}`;
       const locNorm = normalizeStr(locRaw);
       const isExplicitRemote = Boolean(job.remote) ||
         /\b(remote|worldwide|work from anywhere|anywhere|flexible \/ remote|global remote|emea remote|eu remote|europe remote|zdalnie|praca zdalna|fully remote)\b/i.test(locRaw);
 
-      if (typeof job.lat === "number" && typeof job.lon === "number" && !isNaN(job.lat) && !isNaN(job.lon)) {
-        const dist = minDistanceToLocalAnchors(job.lat, job.lon);
-        if (dist.km <= radiusKm) {
-          job.distanceNote = dist.km < 3 ? dist.anchor : `${Math.round(dist.km)}km ${dist.anchor}`;
+      // Guard: if location explicitly names a non-Poland country (e.g., Netherlands, Germany, USA) without Poland, NEVER classify as Local PL
+      const hasForeignCountry = NON_POLAND_COUNTRY_RX.test(locOnly) && !/\b(poland|polska|pomorskie|gdansk|gdynia|sopot|starogard|tczew)\b/i.test(locOnly);
+
+      if (!hasForeignCountry) {
+        if (typeof job.lat === "number" && typeof job.lon === "number" && !isNaN(job.lat) && !isNaN(job.lon)) {
+          const dist = minDistanceToLocalAnchors(job.lat, job.lon);
+          if (dist.km <= radiusKm) {
+            job.distanceNote = dist.km < 3 ? dist.anchor : `${Math.round(dist.km)}km ${dist.anchor}`;
+            return "local";
+          }
+        }
+
+        if (/\b(politechnika gdanska|gdansk tech|gdansk university|uniwersytet gdanski|imp pan|io pan|gumed|ictqt|polpharma|obr ctm|radmor|wiran|2photons)\b/i.test(locNorm)) {
+          job.distanceNote = "Pomorskie";
           return "local";
         }
-      }
 
-      if (/\b(politechnika gdanska|gdansk tech|gdansk university|uniwersytet gdanski|imp pan|io pan|gumed|ictqt|polpharma|obr ctm|radmor|wiran|2photons)\b/i.test(locNorm)) {
-        job.distanceNote = "Pomorskie";
-        return "local";
-      }
-
-      for (const city of POLISH_CITIES) {
-        for (const alias of city.names) {
-          if (locNorm.includes(normalizeStr(alias))) {
-            const dist = minDistanceToLocalAnchors(city.lat, city.lon);
-            if (dist.km <= radiusKm) {
-              job.distanceNote = dist.km < 3 ? dist.anchor : `${Math.round(dist.km)}km`;
-              return "local";
-            } else if (!isExplicitRemote) {
-              return null;
+        // Strict word-boundary match on Polish cities (avoids accidental foreign substring hits!)
+        for (const city of POLISH_CITIES) {
+          for (const alias of city.names) {
+            const rx = new RegExp(`\\b${escapeRegex(normalizeStr(alias))}\\b`, "i");
+            if (rx.test(locNorm)) {
+              const dist = minDistanceToLocalAnchors(city.lat, city.lon);
+              if (dist.km <= radiusKm) {
+                job.distanceNote = dist.km < 3 ? dist.anchor : `${Math.round(dist.km)}km`;
+                return "local";
+              } else if (!isExplicitRemote) {
+                return null;
+              }
             }
           }
         }
@@ -1245,7 +1322,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 4. CV MATCH % SCORING ENGINE
+    // 5. CV MATCH % SCORING ENGINE (50% Weight on Optics/Photonics/Lasers/HW)
     // =========================================================================
     function parseKwList(str) {
       return (str || "").split(/[,;\n]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
@@ -1279,30 +1356,34 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       const execHits = matchKeywordsInText(bodyLower, execList);
       const senHits = matchKeywordsInText(bodyLower, senList);
 
-      const domainScore = Math.min(40, Math.round(40 * (1 - Math.exp(-domainHits.length / 2.5))));
-      const leadScore = Math.min(30, Math.round(30 * (1 - Math.exp(-leadHits.length / 2.1))));
-      const execScore = Math.min(20, Math.round(20 * (1 - Math.exp(-execHits.length / 2.4))));
+      const domainScore = Math.min(50, Math.round(50 * (1 - Math.exp(-domainHits.length / 2.6))));
+      const leadScore = Math.min(25, Math.round(25 * (1 - Math.exp(-leadHits.length / 2.0))));
+      const execScore = Math.min(15, Math.round(15 * (1 - Math.exp(-execHits.length / 2.3))));
       const senScore = Math.min(10, Math.round(10 * (1 - Math.exp(-senHits.length / 1.8))));
 
       let titleBoost = 0;
       const titleDomainHits = matchKeywordsInText(titleLower, domainList);
       const titleLeadHits = matchKeywordsInText(titleLower, leadList);
-      if (titleDomainHits.length > 0) titleBoost += 9;
-      if (titleLeadHits.length > 0) titleBoost += 7;
-      titleBoost = Math.min(15, titleBoost);
+      if (STRONG_OPTICS_LASER_RX.test(titleLower)) titleBoost += 12;
+      else if (titleDomainHits.length > 0) titleBoost += 8;
+      if (titleLeadHits.length > 0) titleBoost += 5;
+      titleBoost = Math.min(16, titleBoost);
 
       let penalty = 0;
       if (/\b(intern|internship|staż|praktyk|student|doktorant|phd student|junior|młodszy|entry[- ]level|account executive|sales representative|przedstawiciel handlowy|customer support|social media|recruiter|rekruter|copywriter|bookkeeper|księgow|graphic designer|sdr|bdr|nurse|cashier|kasjer|magazynier|sprzedawca|kierowca)\b/i.test(titleLower)) {
-        penalty = 24;
+        penalty += 26;
+      }
+      if (PURE_SW_AI_TITLE_RX.test(titleLower) && !STRONG_OPTICS_LASER_RX.test(titleLower)) {
+        penalty += 35;
       }
 
       const total = Math.max(5, Math.min(98, Math.round(domainScore + leadScore + execScore + senScore + titleBoost - penalty)));
       return {
         score: total,
         breakdown: {
-          domain: { score: domainScore, max: 40, hits: domainHits },
-          leadership: { score: leadScore, max: 30, hits: leadHits },
-          execution: { score: execScore, max: 20, hits: execHits },
+          domain: { score: domainScore, max: 50, hits: domainHits },
+          leadership: { score: leadScore, max: 25, hits: leadHits },
+          execution: { score: execScore, max: 15, hits: execHits },
           seniority: { score: senScore, max: 10, hits: senHits },
           titleBoost, penalty
         },
@@ -1311,7 +1392,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 5. LIVE SEARCH CONNECTORS (Multi-Page & Age-Aware Backfill)
+    // 6. LIVE SEARCH CONNECTORS (Hardware, Optics, Photonics & Lasers Focused)
     // =========================================================================
     function makeJobId(job) {
       const key = `${normalizeStr(job.url || "")}|${normalizeStr(job.company)}|${normalizeStr(job.title)}`;
@@ -1332,7 +1413,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
     function getUserQueries(maxN = 7) {
       const list = parseKwList(state.cfg.searchKeywords);
-      return (list.length ? list : ["R&D", "research scientist", "photonics", "laser", "program manager", "hardware", "engineering manager"]).slice(0, maxN);
+      return (list.length ? list : ["photonics", "laser", "optical", "optics", "lidar", "metrology", "hardware"]).slice(0, maxN);
     }
 
     async function fetchWithTimeout(url, opts = {}, ms = 12000) {
@@ -1342,7 +1423,6 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       finally { clearTimeout(timer); }
     }
 
-    // 1. Repo ./jobs.json (populated by GitHub Actions)
     async function fetchRepoJobsJson() {
       const res = await fetchWithTimeout("./jobs.json?ts=" + Date.now(), {}, 5000);
       if (!res.ok) throw new Error("No jobs.json");
@@ -1364,16 +1444,16 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       }));
     }
 
-    // 2. JSearch RapidAPI (Age-Aware date_posted + Multi-Page num_pages)
+    // JSearch RapidAPI (Strictly Hardware / Optics / Photonics / Laser queries around Gdańsk/Gdynia/Sopot/Starogard)
     async function fetchJSearch() {
       const key = (state.cfg.rapidApiKey || "").trim();
       if (!key) return null;
       const depth = getBackfillDepth();
       const radius = Number(state.cfg.profile.radiusKm) || 50;
       const queries = [
-        { q: "R&D OR Program Manager OR Photonics OR Optics in Gdansk, Poland", country: "pl", remote: false },
-        { q: "Kierownik R&D OR Kierownik Projektu OR Inzynier in Pomorskie, Poland", country: "pl", remote: false },
-        { q: "Photonics OR Laser OR Optical OR R&D Program Manager remote", country: "pl", remote: true }
+        { q: "Photonics OR Laser OR Optical OR Optics OR Hardware R&D in Gdansk, Poland", country: "pl", remote: false },
+        { q: "Optyka OR Fotonika OR Inzynier Hardware OR Kierownik R&D in Gdansk OR Gdynia OR Starogard Gdanski, Poland", country: "pl", remote: false },
+        { q: "Photonics OR Laser OR Optical OR LiDAR OR Metrology remote", country: "pl", remote: true }
       ];
       const results = [], seen = new Set();
       for (const cfg of queries) {
@@ -1390,34 +1470,34 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
             seen.add(link);
             const loc = [j.job_city, j.job_state, j.job_country].filter(Boolean).join(", ");
             results.push({
-              title: j.job_title,
-              company: j.employer_name || "Unknown",
-              url: link,
+              title: j.job_title, company: j.employer_name || "Unknown", url: link,
               source: `JSearch (${j.job_publisher || "Google"})`,
               datePosted: formatDateISO(j.job_posted_at_datetime_utc || Date.now()),
               location: loc || (j.job_is_remote ? "Remote" : "Poland"),
               lat: typeof j.job_latitude === "number" ? j.job_latitude : undefined,
               lon: typeof j.job_longitude === "number" ? j.job_longitude : undefined,
               remote: Boolean(j.job_is_remote) || cfg.remote,
-              description: stripHtml(j.job_description || ""),
-              tags: []
+              description: stripHtml(j.job_description || ""), tags: []
             });
           }
-        } catch { /* continue */ }
+        } catch { /* skip */ }
       }
       return results;
     }
 
-    // 3. Direct ATS Boards (Already return ALL active postings regardless of age)
     async function fetchSmartRecruiters() {
       const slugs = parseKwList(state.cfg.atsSmartSlugs);
       const results = [], seen = new Set();
       await Promise.allSettled(slugs.map(async slug => {
-        const urls = slug.toLowerCase() === "cern"
-          ? [`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?limit=100`]
+        const urls = (slug.toLowerCase() === "cern" || slug.toLowerCase() === "westerndigital")
+          ? [
+              `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?q=Optical&limit=50`,
+              `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?q=Photonics&limit=50`,
+              `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?q=Laser&limit=50`
+            ]
           : [
               `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?country=pl&limit=100`,
-              `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?q=Remote&limit=40`
+              `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?q=Optics&limit=40`
             ];
         for (const u of urls) {
           try {
@@ -1556,41 +1636,35 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 4. SOLID.Jobs Poland Public API
+    // SOLID.Jobs Poland — Engineering division ONLY (drops pure IT software roles!)
     async function fetchSolidJobs() {
+      const res = await fetchWithTimeout("https://solid.jobs/public-api/offers/Engineering?campaign=jobscout&pageSize=100", { headers: { "Accept": "application/json" } });
+      if (!res.ok) throw new Error("Unavailable");
+      const data = await res.json();
+      const items = Array.isArray(data) ? data : (data.offers || data.data || data.items || []);
       const results = [], seen = new Set();
-      let okAny = false;
-      await Promise.allSettled(["Engineering", "IT", "Other"].map(async div => {
-        const res = await fetchWithTimeout(`https://solid.jobs/public-api/offers/${div}?campaign=jobscout&pageSize=100`, { headers: { "Accept": "application/json" } });
-        if (!res.ok) return;
-        okAny = true;
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (data.offers || data.data || data.items || []);
-        for (const j of items) {
-          const id = j.id || j.offerUrl || j.url || (j.companyName + j.jobTitle);
-          if (seen.has(id)) continue;
-          seen.add(id);
-          const cities = Array.isArray(j.cities) ? j.cities.join(", ") : (j.companyCity || j.city || j.location || "");
-          const isRem = Boolean(j.remotePossible) || Boolean(j.isRemote) || /zdaln|remote/i.test(`${cities} ${j.workMode || ""}`);
-          const skills = Array.isArray(j.requiredSkills) ? j.requiredSkills.map(s => s.name || s).join(", ") : "";
-          let link = j.offerUrl || j.url || "";
-          if (link && !/^https?:\/\//i.test(link)) link = "https://solid.jobs" + (link.startsWith("/") ? "" : "/") + link;
-          if (!link && j.id) link = `https://solid.jobs/offer/${j.id}`;
-          results.push({
-            title: j.jobTitle || j.title || "Untitled", company: j.companyName || "Unknown",
-            url: link || "https://solid.jobs/offers/engineering", source: `SOLID.Jobs (${div})`,
-            datePosted: formatDateISO(j.validFrom || j.publishedAt || Date.now()),
-            location: `${cities}${isRem && !/remote|zdaln/i.test(cities) ? " (Remote)" : ""}`.trim() || "Poland",
-            remote: isRem, description: stripHtml(`${div} ${j.mainCategory || ""} ${skills} ${j.description || ""}`),
-            tags: skills ? skills.split(", ").slice(0, 5) : [div]
-          });
-        }
-      }));
-      if (!okAny) throw new Error("Unavailable");
+      for (const j of items) {
+        const id = j.id || j.offerUrl || j.url || (j.companyName + j.jobTitle);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const cities = Array.isArray(j.cities) ? j.cities.join(", ") : (j.companyCity || j.city || j.location || "");
+        const isRem = Boolean(j.remotePossible) || Boolean(j.isRemote) || /zdaln|remote/i.test(`${cities} ${j.workMode || ""}`);
+        const skills = Array.isArray(j.requiredSkills) ? j.requiredSkills.map(s => s.name || s).join(", ") : "";
+        let link = j.offerUrl || j.url || "";
+        if (link && !/^https?:\/\//i.test(link)) link = "https://solid.jobs" + (link.startsWith("/") ? "" : "/") + link;
+        if (!link && j.id) link = `https://solid.jobs/offer/${j.id}`;
+        results.push({
+          title: j.jobTitle || j.title || "Untitled", company: j.companyName || "Unknown",
+          url: link || "https://solid.jobs/offers/engineering", source: "SOLID.Jobs (Eng)",
+          datePosted: formatDateISO(j.validFrom || j.publishedAt || Date.now()),
+          location: `${cities}${isRem && !/remote|zdaln/i.test(cities) ? " (Remote)" : ""}`.trim() || "Poland",
+          remote: isRem, description: stripHtml(`Engineering ${j.mainCategory || ""} ${skills} ${j.description || ""}`),
+          tags: skills ? skills.split(", ").slice(0, 5) : ["Engineering"]
+        });
+      }
       return results;
     }
 
-    // 5. Academic RSS via rss2json
     async function fetchAcademicRss() {
       const urls = (state.cfg.customRssUrls || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
       if (!urls.length) return [];
@@ -1616,36 +1690,38 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 6. JustJoin.it, RocketJobs.pl, NoFluffJobs (Multi-Page for Older Active Offers)
+    // JustJoin.it & RocketJobs.pl — Explicitly Gdańsk / Gdynia / Sopot (NO "tricity"!)
     async function fetchJustJoinIt() {
       const depth = getBackfillDepth();
       const results = [], seen = new Set();
       let ok = false;
-      for (let page = 1; page <= depth.pages; page++) {
-        try {
-          const res = await fetchWithTimeout(`https://justjoin.it/api/candidate-api/offers?city=gdansk&page=${page}&itemsCount=100`);
-          if (!res.ok) break;
-          ok = true;
-          const data = await res.json();
-          const items = Array.isArray(data) ? data : (data.data || data.offers || []);
-          if (!items.length) break;
-          for (const j of items) {
-            const slug = j.slug || j.id;
-            if (seen.has(slug)) continue;
-            seen.add(slug);
-            results.push({
-              title: j.title, company: j.companyName || j.company_name || "Unknown",
-              url: `https://justjoin.it/job-offer/${slug}`, source: "JustJoin.it",
-              datePosted: formatDateISO(j.publishedAt || j.published_at),
-              location: `${j.city || ""} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
-              lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
-              lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
-              remote: j.workplaceType === "remote" || Boolean(j.remote),
-              description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
-              tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
-            });
-          }
-        } catch { break; }
+      for (const city of ["gdansk", "gdynia", "sopot"]) {
+        for (let page = 1; page <= depth.pages; page++) {
+          try {
+            const res = await fetchWithTimeout(`https://justjoin.it/api/candidate-api/offers?city=${city}&page=${page}&itemsCount=100`);
+            if (!res.ok) break;
+            ok = true;
+            const data = await res.json();
+            const items = Array.isArray(data) ? data : (data.data || data.offers || []);
+            if (!items.length) break;
+            for (const j of items) {
+              const slug = j.slug || j.id;
+              if (seen.has(slug)) continue;
+              seen.add(slug);
+              results.push({
+                title: j.title, company: j.companyName || j.company_name || "Unknown",
+                url: `https://justjoin.it/job-offer/${slug}`, source: "JustJoin.it",
+                datePosted: formatDateISO(j.publishedAt || j.published_at),
+                location: `${j.city || city} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
+                lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
+                lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
+                remote: j.workplaceType === "remote" || Boolean(j.remote),
+                description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
+                tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
+              });
+            }
+          } catch { break; }
+        }
       }
       if (!ok) throw new Error("CORS");
       return results;
@@ -1655,31 +1731,33 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       const depth = getBackfillDepth();
       const results = [], seen = new Set();
       let ok = false;
-      for (let page = 1; page <= depth.pages; page++) {
-        try {
-          const res = await fetchWithTimeout(`https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page=${page}&itemsCount=100`);
-          if (!res.ok) break;
-          ok = true;
-          const data = await res.json();
-          const items = Array.isArray(data) ? data : (data.data || data.offers || []);
-          if (!items.length) break;
-          for (const j of items) {
-            const slug = j.slug || j.id;
-            if (seen.has(slug)) continue;
-            seen.add(slug);
-            results.push({
-              title: j.title, company: j.companyName || j.company_name || "Unknown",
-              url: `https://rocketjobs.pl/oferta-pracy/${slug}`, source: "RocketJobs.pl",
-              datePosted: formatDateISO(j.publishedAt || j.published_at),
-              location: `${j.city || "Trójmiasto"} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
-              lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
-              lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
-              remote: j.workplaceType === "remote" || Boolean(j.remote),
-              description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
-              tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
-            });
-          }
-        } catch { break; }
+      for (const city of ["gdansk", "gdynia", "sopot"]) {
+        for (let page = 1; page <= depth.pages; page++) {
+          try {
+            const res = await fetchWithTimeout(`https://rocketjobs.pl/api/candidate-api/offers?city=${city}&page=${page}&itemsCount=100`);
+            if (!res.ok) break;
+            ok = true;
+            const data = await res.json();
+            const items = Array.isArray(data) ? data : (data.data || data.offers || []);
+            if (!items.length) break;
+            for (const j of items) {
+              const slug = j.slug || j.id;
+              if (seen.has(slug)) continue;
+              seen.add(slug);
+              results.push({
+                title: j.title, company: j.companyName || j.company_name || "Unknown",
+                url: `https://rocketjobs.pl/oferta-pracy/${slug}`, source: "RocketJobs.pl",
+                datePosted: formatDateISO(j.publishedAt || j.published_at),
+                location: `${j.city || city} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
+                lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
+                lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
+                remote: j.workplaceType === "remote" || Boolean(j.remote),
+                description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
+                tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
+              });
+            }
+          } catch { break; }
+        }
       }
       if (!ok) throw new Error("CORS");
       return results;
@@ -1688,7 +1766,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     async function fetchNoFluffJobs() {
       const results = [], seen = new Set();
       let ok = false;
-      for (const q of ["manager", "architect", "hardware", "research", "project"]) {
+      for (const q of ["hardware", "embedded", "electronics", "optics", "laser", "fpga"]) {
         const res = await fetchWithTimeout("https://nofluffjobs.com/api/search/posting?sort=newest", {
           method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({ criteria: q, region: "pl" })
@@ -1714,19 +1792,15 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 7. The Muse (Multi-Page Backfill)
     async function fetchTheMuse() {
       const depth = getBackfillDepth();
       const baseUrls = [
         "https://www.themuse.com/api/public/jobs?location=Gdansk%2C%20Poland",
-        "https://www.themuse.com/api/public/jobs?location=Poland",
-        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Science%20and%20Engineering",
-        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Project%20Management"
+        "https://www.themuse.com/api/public/jobs?location=Poland&category=Science%20and%20Engineering",
+        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Science%20and%20Engineering"
       ];
       const urls = [];
-      for (const b of baseUrls) {
-        for (let p = 1; p <= depth.pages; p++) urls.push(`${b}&page=${p}`);
-      }
+      for (const b of baseUrls) { for (let p = 1; p <= depth.pages; p++) urls.push(`${b}&page=${p}`); }
       const results = [], seen = new Set();
       await Promise.allSettled(urls.map(async u => {
         const res = await fetchWithTimeout(u);
@@ -1748,17 +1822,12 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 8. Arbeitnow EU + Arbeitnow UK (Zero Key, Multi-Page Depth up to 8 pages for older postings)
     async function fetchArbeitnow() {
       const depth = getBackfillDepth();
       const results = [], seen = new Set();
       const reqs = [];
-      for (let p = 1; p <= depth.arbeitPages; p++) {
-        reqs.push({ url: `https://www.arbeitnow.com/api/job-board-api?page=${p}`, label: "Arbeitnow EU" });
-      }
-      for (let p = 1; p <= Math.min(3, depth.pages); p++) {
-        reqs.push({ url: `https://www.arbeitnow.co.uk/api/job-board-api?page=${p}`, label: "Arbeitnow UK" });
-      }
+      for (let p = 1; p <= depth.arbeitPages; p++) reqs.push({ url: `https://www.arbeitnow.com/api/job-board-api?page=${p}`, label: "Arbeitnow EU" });
+      for (let p = 1; p <= Math.min(3, depth.pages); p++) reqs.push({ url: `https://www.arbeitnow.co.uk/api/job-board-api?page=${p}`, label: "Arbeitnow UK" });
       await Promise.allSettled(reqs.map(async r => {
         const res = await fetchWithTimeout(r.url);
         if (!res.ok) return;
@@ -1777,7 +1846,6 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 9. Remotive, Himalayas (Multi-Page), RemoteOK, Jobicy, WFH Alert
     async function fetchRemotive() {
       const results = [], seen = new Set();
       const lim = getSelectedMaxAge() === 7 ? 30 : 60;
@@ -1802,9 +1870,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       const depth = getBackfillDepth();
       const results = [], seen = new Set();
       const reqs = [];
-      for (const q of getUserQueries(6)) {
-        for (let p = 1; p <= depth.pages; p++) reqs.push({ q, p });
-      }
+      for (const q of getUserQueries(6)) { for (let p = 1; p <= depth.pages; p++) reqs.push({ q, p }); }
       await Promise.allSettled(reqs.map(async ({ q, p }) => {
         const res = await fetchWithTimeout(`https://himalayas.app/jobs/api/search?q=${encodeURIComponent(q)}&page=${p}`);
         if (!res.ok) return;
@@ -1840,9 +1906,9 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
     async function fetchJobicy() {
       const urls = [
-        "https://jobicy.com/api/v2/remote-jobs?count=100",
-        "https://jobicy.com/api/v2/remote-jobs?count=50&geo=europe",
         "https://jobicy.com/api/v2/remote-jobs?count=50&industry=engineering",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=hardware",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=optics",
         "https://jobicy.com/api/v2/remote-jobs?count=50&tag=research"
       ];
       const results = [], seen = new Set();
@@ -1865,7 +1931,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
     async function fetchWfhAlert() {
       const results = [], seen = new Set();
-      await Promise.allSettled(["research", "program manager", "engineering manager", "architect", "hardware"].map(async q => {
+      await Promise.allSettled(["photonics", "optics", "laser", "hardware", "embedded", "metrology"].map(async q => {
         const res = await fetchWithTimeout(`https://www.wfhalert.com/api/v1/jobs?q=${encodeURIComponent(q)}&limit=50`);
         if (!res.ok) return;
         const data = await res.json();
@@ -1885,17 +1951,14 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 10. Optional Adzuna PL (Multi-Page + max_days_old Backfill)
     async function fetchAdzunaPoland() {
       const appId = (state.cfg.adzunaAppId || "").trim(), appKey = (state.cfg.adzunaAppKey || "").trim();
       if (!appId || !appKey) return null;
-      const depth = getBackfillDepth();
-      const maxAge = getSelectedMaxAge();
-      const radius = Number(state.cfg.profile.radiusKm) || 50;
+      const depth = getBackfillDepth(), maxAge = getSelectedMaxAge(), radius = Number(state.cfg.profile.radiusKm) || 50;
       const ageParam = maxAge > 0 ? `&max_days_old=${maxAge}` : "";
-      const terms = ["R&D", "badawczo", "program manager", "kierownik projektu", "NPI", "adiunkt", "inżynier", "laser optics"];
+      const terms = ["photonics", "laser", "optics", "optyka", "hardware R&D", "elektronika R&D", "kierownik B+R", "NPI"];
       const results = [], seen = new Set();
-      for (const where of ["Gdansk", "Starogard Gdanski"]) {
+      for (const where of ["Gdansk", "Gdynia", "Starogard Gdanski"]) {
         for (const what of terms) {
           for (let page = 1; page <= depth.pages; page++) {
             try {
@@ -1923,15 +1986,13 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 11. Optional Jooble PL (Multi-Page Backfill)
     async function fetchJooblePoland() {
       const key = (state.cfg.jooblePlKey || "").trim();
       if (!key) return null;
-      const depth = getBackfillDepth();
-      const jRadius = (Number(state.cfg.profile.radiusKm) || 50) <= 40 ? "40" : "80";
-      const terms = ["R&D", "badawczo-rozwojowy", "kierownik projektu", "NPI manager", "program manager", "adiunkt", "inżynier optyk"];
+      const depth = getBackfillDepth(), jRadius = (Number(state.cfg.profile.radiusKm) || 50) <= 40 ? "40" : "80";
+      const terms = ["optyka", "laser", "fotonika", "hardware R&D", "elektronika R&D", "kierownik B+R", "adiunkt fizyka"];
       const results = [], seen = new Set();
-      for (const loc of ["Gdańsk", "Starogard Gdański"]) {
+      for (const loc of ["Gdańsk", "Gdynia", "Starogard Gdański"]) {
         for (const kw of terms) {
           for (let page = 1; page <= depth.pages; page++) {
             try {
@@ -1963,14 +2024,20 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
     function ingestRawJobs(rawList) {
       const existingById = new Map(state.jobs.map(j => [j.id, j]));
-      let addedCount = 0, updatedCount = 0, localAdded = 0, globalAdded = 0;
+      let addedCount = 0, updatedCount = 0, localAdded = 0, globalAdded = 0, swSkipped = 0;
       const newHighMatches = [];
       const threshold = Number(state.cfg.profile.alertThreshold) || 55;
+      const strictHw = Boolean(state.cfg.strictHwOptics);
 
       for (const raw of rawList) {
         if (!raw || !raw.title || !raw.url) continue;
         const scope = raw.scopeOverride || classifyJobScope(raw);
         if (!scope) continue;
+
+        if (strictHw && !raw.manualEntry && isPureSoftwareOrAI(raw)) {
+          swSkipped++;
+          continue;
+        }
 
         const evalRes = scoreJobAgainstProfile(raw);
         const track = raw.trackOverride || classifyTrack(raw);
@@ -2010,7 +2077,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
         }
       }
       saveState();
-      return { addedCount, updatedCount, localAdded, globalAdded, newHighMatches };
+      return { addedCount, updatedCount, localAdded, globalAdded, swSkipped, newHighMatches };
     }
 
     async function runLiveSearch() {
@@ -2020,20 +2087,19 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       spinner.style.display = "inline-block";
 
       const maxAge = getSelectedMaxAge();
-      const depth = getBackfillDepth();
       const ageLabel = maxAge > 0 ? `≤${maxAge}d` : "All active";
 
       const en = state.cfg.enabledSources;
       const tasks = [
         { name: "Repo jobs.json", fn: fetchRepoJobsJson, enabled: true, optional: true },
         { name: "JSearch Google Jobs", fn: fetchJSearch, enabled: Boolean(state.cfg.rapidApiKey), keyNeeded: true },
-        { name: "SmartRecruiters PL/Lab", fn: fetchSmartRecruiters, enabled: en.smartrecruiters },
-        { name: "Greenhouse R&D", fn: fetchGreenhouse, enabled: en.greenhouse },
-        { name: "Ashby Deep-Tech", fn: fetchAshby, enabled: en.ashby },
-        { name: "Lever", fn: fetchLever, enabled: en.lever },
-        { name: "Recruitee EU/PL", fn: fetchRecruitee, enabled: en.recruitee },
-        { name: "Workable R&D", fn: fetchWorkable, enabled: en.workable },
-        { name: "SOLID.Jobs PL", fn: fetchSolidJobs, enabled: en.solidjobs },
+        { name: "SmartRecruiters PL/Optics", fn: fetchSmartRecruiters, enabled: en.smartrecruiters },
+        { name: "Greenhouse Photonics", fn: fetchGreenhouse, enabled: en.greenhouse },
+        { name: "Ashby Optics/HW", fn: fetchAshby, enabled: en.ashby },
+        { name: "Lever LiDAR/Quantum", fn: fetchLever, enabled: en.lever },
+        { name: "Recruitee Space", fn: fetchRecruitee, enabled: en.recruitee },
+        { name: "Workable Photonic", fn: fetchWorkable, enabled: en.workable },
+        { name: "SOLID.Jobs PL Eng", fn: fetchSolidJobs, enabled: en.solidjobs },
         { name: "Academic RSS", fn: fetchAcademicRss, enabled: en.rssfeeds },
         { name: "JustJoin.it", fn: fetchJustJoinIt, enabled: en.justjoin, corsHint: true },
         { name: "RocketJobs.pl", fn: fetchRocketJobs, enabled: en.rocketjobs, corsHint: true },
@@ -2050,7 +2116,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       ];
 
       const activeTasks = tasks.filter(t => t.enabled);
-      showStatus(`Scanning ${activeTasks.length} live sources (${ageLabel}, up to ${depth.pages} pages / ${depth.arbeitPages}p EU)...`);
+      showStatus(`Scanning ${activeTasks.length} Hardware/Optics/Photonics sources (${ageLabel})...`);
 
       const settled = await Promise.allSettled(activeTasks.map(t => t.fn()));
       const rawAll = [], pills = [];
@@ -2065,21 +2131,21 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
         }
       });
       tasks.filter(t => !t.enabled && t.keyNeeded).forEach(t => pills.push({ label: `${t.name}: add free key`, cls: "src-off" }));
-      pills.push({ label: `JobSpy (LinkedIn/Indeed PL/Google, ${ageLabel}): GitHub Cron`, cls: "src-off" });
 
-      const { addedCount, updatedCount, localAdded, globalAdded, newHighMatches } = ingestRawJobs(rawAll);
+      const { addedCount, updatedCount, localAdded, globalAdded, swSkipped, newHighMatches } = ingestRawJobs(rawAll);
       state.cfg.lastRun = new Date().toISOString();
       saveState();
 
+      pills.push({ label: `Filtered out (Pure SW/AI): ${swSkipped}`, cls: "src-off" });
       document.getElementById("sourcePillsBar").innerHTML =
         pills.map(p => `<span class="src-pill ${p.cls}">${escapeHtml(p.label)}</span>`).join("");
-      document.getElementById("diagSummaryHint").textContent = `${rawAll.length} scanned (${ageLabel}) • ${pills.filter(p => p.cls === "src-ok").length} active sources`;
+      document.getElementById("diagSummaryHint").textContent = `${rawAll.length} scanned • ${swSkipped} pure SW/AI hidden`;
 
       renderAll();
       btn.disabled = false;
       spinner.style.display = "none";
 
-      showStatus(`Scan complete (${ageLabel}, ${rawAll.length} evaluated): +${addedCount} new (${localAdded} Local PL, ${globalAdded} Global Remote), ${updatedCount} updated.`);
+      showStatus(`Scan complete (${ageLabel}, ${rawAll.length} raw): +${addedCount} new HW/Optics (${localAdded} Local PL, ${globalAdded} Global Remote), ${swSkipped} pure Software/AI roles filtered out.`);
 
       if (newHighMatches.length > 0 && state.cfg.emailjsService && state.cfg.emailjsTemplate && state.cfg.emailjsKey) {
         await sendEmailViaEmailJS(newHighMatches);
@@ -2087,7 +2153,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 6. HIGH-DENSITY TABLE RENDERING (Age-Filtered)
+    // 7. HIGH-DENSITY TABLE RENDERING (With Live HW/Optics Filter)
     // =========================================================================
     function renderAll() {
       updateSourceDropdown();
@@ -2099,14 +2165,13 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       const globalRows = renderTable("global", "tbodyGlobal", "globalCountBadge", "globalNewBadge");
 
       const maxAge = getSelectedMaxAge();
-      const ageLabel = maxAge > 0 ? `${maxAge} days` : "All active";
-      document.getElementById("cronAgeLabel").textContent = ageLabel;
+      document.getElementById("cronAgeLabel").textContent = maxAge > 0 ? `${maxAge} days` : "All active";
 
       const lastStr = state.cfg.lastRun
         ? new Date(state.cfg.lastRun).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
         : "—";
       document.getElementById("topStats").textContent =
-        `Local PL: ${localRows} • Remote: ${globalRows} • Stored: ${state.jobs.length} • Last: ${lastStr}`;
+        `Local PL: ${localRows} • Remote: ${globalRows} • Last: ${lastStr}`;
       document.getElementById("labelRadius").textContent = state.cfg.profile.radiusKm;
       document.getElementById("previewWorkflow").textContent = generateWorkflowYaml();
     }
@@ -2125,6 +2190,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     function getFilteredSorted(scope) {
       const q = normalizeStr(document.getElementById("filterText").value);
       const trackF = document.getElementById("filterTrack").value;
+      const strictHw = document.getElementById("strictHwOptics").checked;
       const maxAge = getSelectedMaxAge();
       const minMatch = Number(document.getElementById("filterMinMatch").value) || 0;
       const statusF = document.getElementById("filterStatus").value;
@@ -2132,6 +2198,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       const sortBy = document.getElementById("sortBy").value;
 
       let list = state.jobs.filter(j => j.scope === scope);
+      if (strictHw) list = list.filter(j => !isPureSoftwareOrAI(j));
       if (trackF !== "all") list = list.filter(j => (j.track || "rd") === trackF);
       if (maxAge > 0) list = list.filter(j => getAgeDays(j.datePosted) <= maxAge);
       if (statusF === "active") list = list.filter(j => j.status !== "Dismissed");
@@ -2165,8 +2232,8 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
       if (list.length === 0) {
         const msg = scope === "local"
-          ? `No Pomorskie offers match your current filters. Try setting <strong>Age: All active</strong> and clicking <strong>Search</strong>, or open <strong>Options ↓</strong> to configure free API keys / download the GitHub Actions scanner.`
-          : `No Global Remote offers match your current filters. Try raising the <strong>Age</strong> dropdown, lowering <strong>%</strong>, and clicking <strong>Search</strong>.`;
+          ? `No Hardware/Optics/Photonics offers in Gdańsk, Gdynia, Sopot or Starogard Gdański (≤${state.cfg.profile.radiusKm} km) match your current filters yet. Try <strong>Age: All active</strong>, add free Adzuna PL / Jooble PL / JSearch keys in <strong>Options ↓</strong>, or enable the GitHub Actions scanner (LinkedIn/Indeed PL/Google Jobs + PG/UG/IMP PAN/NCN).`
+          : `No Global Remote Hardware/Optics/Photonics/Laser offers match your current filters. Try raising <strong>Age</strong>, lowering <strong>%</strong>, and clicking <strong>Search</strong>.`;
         tbody.innerHTML = `<tr class="empty-row"><td colspan="9">${msg}</td></tr>`;
         return 0;
       }
@@ -2178,7 +2245,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
         const tm = trackMeta[j.track] || trackMeta.rd;
         const b = j.breakdown || {};
         const whyText = b.domain
-          ? `<strong>Domain:</strong> ${b.domain.score}/40 (${escapeHtml(b.domain.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>R&amp;D/Acad/Mgmt:</strong> ${b.leadership.score}/30 (${escapeHtml(b.leadership.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Exec/IP/Grants:</strong> ${b.execution.score}/20 (${escapeHtml(b.execution.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Seniority:</strong> ${b.seniority.score}/10${b.titleBoost ? ` &nbsp;|&nbsp; <strong>Title +${b.titleBoost}</strong>` : ""}${b.penalty ? ` &nbsp;|&nbsp; <strong>Penalty -${b.penalty}</strong>` : ""}`
+          ? `<strong>Optics/Laser/HW:</strong> ${b.domain.score}/${b.domain.max} (${escapeHtml(b.domain.hits.slice(0,6).join(", ") || "—")}) &nbsp;|&nbsp; <strong>R&amp;D/Acad/Mgmt:</strong> ${b.leadership.score}/${b.leadership.max} (${escapeHtml(b.leadership.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Exec/IP/Grants:</strong> ${b.execution.score}/${b.execution.max} (${escapeHtml(b.execution.hits.slice(0,4).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Seniority:</strong> ${b.seniority.score}/${b.seniority.max}${b.titleBoost ? ` &nbsp;|&nbsp; <strong>Title +${b.titleBoost}</strong>` : ""}${b.penalty ? ` &nbsp;|&nbsp; <strong>Penalty -${b.penalty}</strong>` : ""}`
           : "Scored against active CV profile.";
         const locDisp = j.distanceNote && !normalizeStr(j.location).includes(normalizeStr(j.distanceNote))
           ? `${j.location} (${j.distanceNote})`
@@ -2215,18 +2282,18 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     window.updateJobStatus = function(id, val) { const j = state.jobs.find(x => x.id === id); if (j) { j.status = val; saveState(); renderAll(); } };
 
     // =========================================================================
-    // 7. EMAIL DIGEST & EXPORTS
+    // 8. EMAIL DIGEST & EXPORTS
     // =========================================================================
     function buildDigestText(matches) {
       const local = matches.filter(m => m.scope === "local"), global = matches.filter(m => m.scope === "global");
-      let lines = [`JobScout Pro Digest — ${state.cfg.profile.name} (${new Date().toLocaleDateString()})`, ""];
+      let lines = [`JobScout Pro Hardware/Optics/Photonics Digest — ${state.cfg.profile.name} (${new Date().toLocaleDateString()})`, ""];
       if (local.length) {
-        lines.push(`=== LOCAL POLAND (Pomorskie <= ${state.cfg.profile.radiusKm} km) ===`);
+        lines.push(`=== LOCAL POLAND (≤${state.cfg.profile.radiusKm} km Gdańsk/Gdynia/Sopot/Starogard Gd.) ===`);
         local.forEach(m => lines.push(`[${m.matchScore}% | ${(m.track||"rd").toUpperCase()}] ${m.title} — ${m.company} (${m.location}) | ${m.source} | ${m.datePosted}\n${m.url}`));
         lines.push("");
       }
       if (global.length) {
-        lines.push("=== GLOBAL REMOTE ===");
+        lines.push("=== GLOBAL REMOTE (Hardware / Optics / Photonics / Lasers) ===");
         global.forEach(m => lines.push(`[${m.matchScore}% | ${(m.track||"rd").toUpperCase()}] ${m.title} — ${m.company} (${m.location}) | ${m.source} | ${m.datePosted}\n${m.url}`));
       }
       return lines.join("\n");
@@ -2238,7 +2305,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             service_id: state.cfg.emailjsService, template_id: state.cfg.emailjsTemplate, user_id: state.cfg.emailjsKey,
-            template_params: { to_email: state.cfg.profile.email, subject: `JobScout: ${matches.length} new R&D/Academia match(es)`, message: buildDigestText(matches) }
+            template_params: { to_email: state.cfg.profile.email, subject: `JobScout: ${matches.length} new Hardware/Optics/Photonics match(es)`, message: buildDigestText(matches) }
           })
         });
         if (res.ok) { showStatus(`Email sent via EmailJS to ${state.cfg.profile.email}.`); return true; }
@@ -2248,13 +2315,15 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
     async function triggerEmailDigest() {
       const th = Number(state.cfg.profile.alertThreshold) || 55;
-      let list = state.jobs.filter(j => j.status === "New" && j.matchScore >= th);
-      if (!list.length) list = state.jobs.filter(j => j.status !== "Dismissed").sort((a,b) => b.matchScore - a.matchScore).slice(0, 8);
-      if (!list.length) { showStatus("No offers to email yet. Run Search first."); return; }
+      const strictHw = document.getElementById("strictHwOptics").checked;
+      let base = state.jobs.filter(j => (!strictHw || !isPureSoftwareOrAI(j)));
+      let list = base.filter(j => j.status === "New" && j.matchScore >= th);
+      if (!list.length) list = base.filter(j => j.status !== "Dismissed").sort((a,b) => b.matchScore - a.matchScore).slice(0, 8);
+      if (!list.length) { showStatus("No matching Hardware/Optics offers to email yet. Run Search first."); return; }
       if (state.cfg.emailjsService && state.cfg.emailjsTemplate && state.cfg.emailjsKey) {
         if (await sendEmailViaEmailJS(list)) return;
       }
-      window.location.href = `mailto:${encodeURIComponent(state.cfg.profile.email)}?subject=${encodeURIComponent("JobScout Matches (" + list.length + ")")}&body=${encodeURIComponent(buildDigestText(list))}`;
+      window.location.href = `mailto:${encodeURIComponent(state.cfg.profile.email)}?subject=${encodeURIComponent("JobScout HW/Optics Matches (" + list.length + ")")}&body=${encodeURIComponent(buildDigestText(list))}`;
       showStatus(`Opened email draft for ${state.cfg.profile.email}.`);
     }
 
@@ -2267,8 +2336,10 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     function exportCSV() {
+      const strictHw = document.getElementById("strictHwOptics").checked;
+      const rowsSrc = state.jobs.filter(j => !strictHw || !isPureSoftwareOrAI(j));
       const headers = ["Scope", "Track", "Match %", "Role", "Company", "Location", "Source", "Date", "Status", "Direct Link"];
-      const rows = state.jobs.map(j => [
+      const rows = rowsSrc.map(j => [
         j.scope === "local" ? "Local (Pomorskie)" : "Global Remote",
         (j.track || "rd").toUpperCase(), j.matchScore + "%", j.title, j.company, j.location, j.source, j.datePosted, j.status, j.url
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
@@ -2276,15 +2347,17 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     function exportJSON() {
-      downloadTextFile("jobs.json", JSON.stringify({ updatedAt: new Date().toISOString(), jobs: state.jobs }, null, 2), "application/json");
+      const strictHw = document.getElementById("strictHwOptics").checked;
+      const outJobs = state.jobs.filter(j => !strictHw || !isPureSoftwareOrAI(j));
+      downloadTextFile("jobs.json", JSON.stringify({ updatedAt: new Date().toISOString(), jobs: outJobs }, null, 2), "application/json");
     }
 
     // =========================================================================
-    // 8. UPGRADED GITHUB ACTIONS WORKFLOW + AGE-AWARE MULTI-PAGE PYTHON SCANNER
+    // 9. GITHUB ACTIONS WORKFLOW + PYTHON SCANNER (NO TRICITY • STRICT HW/OPTICS)
     // =========================================================================
     function generateWorkflowYaml() {
       const maxAge = getSelectedMaxAge();
-      return `name: Daily JobScout Pro (JobSpy + Backfill + SerpApi + JSearch + PL Academia)
+      return `name: Daily JobScout Pro (Hardware, Optics, Photonics & Lasers)
 
 on:
   schedule:
@@ -2309,7 +2382,7 @@ jobs:
           python-version: '3.11'
       - name: Install JobSpy, Requests & BeautifulSoup
         run: pip install -U python-jobspy requests beautifulsoup4
-      - name: Run JobScout Pro Scanner & Send Email Alerts
+      - name: Run JobScout Pro Scanner (HW/Optics/Photonics/Lasers Only)
         env:
           ALERT_EMAIL: \${{ secrets.ALERT_EMAIL || '${state.cfg.profile.email}' }}
           SMTP_USER: \${{ secrets.SMTP_USER }}
@@ -2329,7 +2402,7 @@ jobs:
           git config user.name "JobScout Bot"
           git config user.email "actions@github.com"
           git add jobs.json
-          git diff --staged --quiet || git commit -m "chore: update jobs.json (Age <= \${{ github.event.inputs.max_posting_age_days || '${maxAge}' }}d)"
+          git diff --staged --quiet || git commit -m "chore: update jobs.json (HW/Optics/Photonics)"
           git push`;
     }
 
@@ -2348,14 +2421,10 @@ jobs:
 
       return `#!/usr/bin/env python3
 """
-JobScout Pro Automated Scanner (Age-Aware & Multi-Page Backfill)
-Supports MAX_POSTING_AGE_DAYS = 7, 30, 60, 90, or 0 (All Active):
-  1. python-jobspy (Zero API Key): LinkedIn, Indeed Poland, Google Jobs (scales hours_old & results_wanted)
-  2. SerpApi Google Jobs (optional SERPAPI_KEY): follows next_page_token up to 3 pages
-  3. JSearch RapidAPI (optional RAPIDAPI_KEY): maps date_posted=week/month/all + num_pages=1..3
-  4. Polish Academia & Research: NCN, PG BIP, UG/ICTQT BIP, IMP PAN Gdansk, Nauka.gov.pl, EURAXESS PL, Academic RSS
-  5. Direct Industry R&D ATS: SmartRecruiters, Greenhouse, Ashby, Lever, Recruitee, Workable, Personio XML
-  6. Polish & Global Boards: SOLID.Jobs PL, JustJoin.it, RocketJobs.pl, NoFluffJobs, Adzuna PL (pages 1..3 + max_days_old), Jooble PL (pages 1..3), Remotive, Himalayas (pages 1..3), RemoteOK, Jobicy, Arbeitnow EU + UK (pages 1..8)
+JobScout Pro Automated Scanner — Hardware, Optics, Photonics & Lasers Focus
+- Strictly targets Gdansk, Gdynia, Sopot & Starogard Gdanski (<= ${state.cfg.profile.radiusKm} km, NO ambiguous 'Tricity', blocks non-Poland countries for local list)
+- Strictly excludes pure Software, Web, Cloud, Data & AI roles (requires physical hardware/optics/photonics/laser/physics relevance)
+- Integrates python-jobspy (LinkedIn, Indeed PL, Google Jobs), SerpApi, JSearch, Polish Academia (NCN, PG, UG/ICTQT, IMP PAN, Nauka.gov.pl, EURAXESS), Photonics/Laser ATS boards, SOLID.Jobs Engineering, and EU/Global feeds.
 """
 import os, json, math, re, time, smtplib, unicodedata
 import xml.etree.ElementTree as ET
@@ -2375,11 +2444,10 @@ JOBS_FILE = "jobs.json"
 RADIUS_KM = float(os.getenv("LOCAL_RADIUS_KM", "${state.cfg.profile.radiusKm}"))
 RADIUS_MILES = max(10, int(round(RADIUS_KM * 0.621371)))
 MIN_ALERT_SCORE = int(os.getenv("MIN_ALERT_SCORE", "${state.cfg.profile.alertThreshold}"))
-MAX_AGE_DAYS = int(os.getenv("MAX_POSTING_AGE_DAYS", "${maxAge}")) # 0 = All active
+MAX_AGE_DAYS = int(os.getenv("MAX_POSTING_AGE_DAYS", "${maxAge}"))
 ENABLE_JOBSPY = os.getenv("ENABLE_JOBSPY", "true").lower() == "true"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; JobScout-Pro-Radar/5.1)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; JobScout-Pro-Optics/6.0)"}
 
-# Dynamic pagination & lookback settings derived from MAX_AGE_DAYS
 PAGES = 1 if MAX_AGE_DAYS == 7 else (2 if MAX_AGE_DAYS == 30 else 3)
 ARBEIT_PAGES = 3 if MAX_AGE_DAYS == 7 else (5 if MAX_AGE_DAYS == 30 else 8)
 JOBSPY_WANTED = 20 if MAX_AGE_DAYS == 7 else (40 if MAX_AGE_DAYS == 30 else 55)
@@ -2402,9 +2470,10 @@ EXEC_KW   = [x.strip() for x in """${k.execution}""".lower().split(",") if x.str
 SEN_KW    = [x.strip() for x in """${k.seniority}""".lower().split(",") if x.strip()]
 
 ANCHORS = [("Gdansk", 54.3520, 18.6466), ("Gdynia", 54.5189, 18.5305), ("Sopot", 54.4416, 18.5601), ("Starogard Gdanski", 53.9675, 18.5261)]
+# Explicit Polish cities only — 'tricity' intentionally removed to avoid Netherlands false matches!
 PL_CITIES = {
     "gdansk": (54.3520, 18.6466), "gdynia": (54.5189, 18.5305), "sopot": (54.4416, 18.5601),
-    "tricity": (54.4416, 18.5601), "trojmiasto": (54.4416, 18.5601), "starogard": (53.9675, 18.5261),
+    "trojmiasto": (54.4416, 18.5601), "starogard": (53.9675, 18.5261),
     "swarozyn": (53.9983, 18.6361), "tczew": (54.0924, 18.7779), "pruszcz": (54.2623, 18.6365),
     "straszyn": (54.2683, 18.5677), "rumia": (54.5707, 18.3879), "reda": (54.6053, 18.3472),
     "wejherowo": (54.6057, 18.2356), "zukowo": (54.3457, 18.3612), "kartuzy": (54.3340, 18.2007),
@@ -2415,6 +2484,21 @@ PL_CITIES = {
     "wroclaw": (51.1079, 17.0385), "poznan": (52.4064, 16.9252), "katowice": (50.2649, 19.0238),
     "lodz": (51.7592, 19.4560), "lublin": (51.2465, 22.5684), "gliwice": (50.2945, 18.6714),
 }
+
+HW_OPTICS_ANCHOR_RX = re.compile(
+    r"\\b(photonics?|lasers?|optics?|optical|optoelectronics?|optoelectronic|fiber[- ]?optics?|fiber[- ]?lasers?|silicon photonics|ultrafast|femtosecond|picosecond|dpss|metrology|lidar|radar|rf|microwave|antennas?|sensors?|sensing|imaging|cameras?|spectros\\w*|microscop\\w*|interferomet\\w*|rangefinder|range[- ]?meter|semiconductors?|wafers?|epitax\\w*|mems|asic|fpga|pcb|analog|mixed[- ]?signal|circuits?|electronics?|electrical engineer\\w*|electro[- ]?optics?|electro[- ]?mechanical|optomechanic\\w*|mechatronics?|mechanical engineer\\w*|hardware|firmware|embedded|instrumentation|physics|physicists?|quantum|cryogenic|plasma|vacuum|cleanroom|laboratory|laboratorium|manufacturing|industrialization|dfm|npi|medtech|medical device|aerospace|defense|defence|satellite|spacecraft|thermal engineer|optyk\\w*|fotonik\\w*|optoelektronik\\w*|fizyk\\w*|elektronik\\w*|swiatlowod\\w*|pomiarow\\w*|mechatronik\\w*|mechanik\\w*|produkcj\\w*|adiunkt|profesor|postdoc|post-doc)\\b", re.I)
+
+STRONG_OPTICS_RX = re.compile(
+    r"\\b(photonics?|lasers?|optics?|optical|optoelectronics?|fiber[- ]?optics?|lidar|metrology|electro[- ]?optics?|optomechanic\\w*|spectros\\w*|interferomet\\w*|ultrafast|femtosecond|silicon photonics|optyk\\w*|fotonik\\w*|swiatlowod\\w*)\\b", re.I)
+
+PURE_SW_AI_TITLE_RX = re.compile(
+    r"\\b(software engineer\\w*|software developer\\w*|software architect|full[- ]?stack|front[- ]?end|back[- ]?end|web developer|mobile developer|ios engineer|ios developer|android engineer|android developer|react|angular|vue|node\\.?js|typescript|javascript|php|ruby|rails|golang|java developer|\\.net|c# developer|devops|sre|site reliability|cloud engineer|cloud architect|aws|azure|gcp|kubernetes|terraform|data scientist|data engineer|data analyst|analytics engineer|business intelligence|bi developer|machine learning|ml engineer|mlops|ai engineer|ai researcher|ai scientist|ai product|llm|generative ai|genai|prompt engineer|nlp|deep learning|chatbot|agentic|saas|crm|erp|sap consultant|salesforce|servicenow|cybersecurity|infosec|security engineer|soc analyst|penetration tester|qa engineer|qa automation|test automation|scrum master|agile coach|ui/ux|ux designer|product designer|it support|helpdesk|sysadmin|database administrator|dba|blockchain|web3|crypto|fintech|e-?commerce|martech|adtech|programista|frontend|backend|fullstack|tester oprogramowania|administrator sieci|it project manager|software project manager|software program manager|ai program manager)\\b", re.I)
+
+PURE_SW_AI_BODY_RX = re.compile(
+    r"\\b(react|next\\.js|kubernetes|terraform|microservices|graphql|postgresql|mongodb|salesforce|hubspot|fine-tuning llm|large language models|generative ai|prompt engineering|rag pipelines|saas platform|b2b saas|ci/cd pipelines|frontend|backend|full-stack|android|ios app)\\b", re.I)
+
+NON_PL_COUNTRY_RX = re.compile(
+    r"\\b(netherlands|nederland|holland|amsterdam|rotterdam|eindhoven|utrecht|the hague|delft|enschede|groningen|maastricht|germany|deutschland|munich|berlin|hamburg|frankfurt|stuttgart|united states|usa|california|new york|texas|boston|seattle|united kingdom|england|london|scotland|france|paris|belgium|brussels|switzerland|zurich|austria|vienna|spain|madrid|italy|milan|sweden|stockholm|norway|denmark|finland|czech|prague|canada|toronto|india|bangalore|singapore|australia|sydney|japan|china|shanghai)\\b", re.I)
 
 def norm(s):
     s = unicodedata.normalize("NFD", (s or "").lower())
@@ -2434,30 +2518,50 @@ def haversine(lat1, lon1, lat2, lon2):
     a = math.sin(dlat/2)**2 + math.cos(math.radians(lat1))*math.cos(math.radians(lat2))*math.sin(dlon/2)**2
     return 2 * R * math.asin(math.sqrt(a))
 
+def is_pure_software_or_ai(job):
+    title = norm(job.get("title", ""))
+    body = norm(f"{job.get('title','')} {job.get('company','')} {job.get('description','')}")
+    has_strong_optics = bool(STRONG_OPTICS_RX.search(title) or STRONG_OPTICS_RX.search(body))
+    has_hw_anchor = bool(HW_OPTICS_ANCHOR_RX.search(title) or HW_OPTICS_ANCHOR_RX.search(body))
+
+    if PURE_SW_AI_TITLE_RX.search(title):
+        if not STRONG_OPTICS_RX.search(title) and not re.search(r"\\b(hardware|embedded|firmware|fpga|asic|photonics?|laser|optical|lidar)\\b", title, re.I):
+            return True
+    if not has_hw_anchor:
+        return True
+    if not has_strong_optics and PURE_SW_AI_BODY_RX.search(body) and not re.search(r"\\b(hardware|embedded|firmware|fpga|asic|pcb|optics|optical|laser|photonics|lidar|rf|radar|electronics|mechanical|mechatronics|semiconductor|physics|metrology)\\b", title, re.I):
+        return True
+    return False
+
 def classify_track(job):
     if job.get("track"): return job["track"]
     hay = norm(f"{job.get('title','')} {job.get('company','')} {job.get('source','')} {job.get('description','')[:400]}")
     if re.search(r"\\b(postdoc|post-doc|adiunkt|professor|profesor|lecturer|research fellow|principal investigator|university|uniwersytet|politechnika|instytut|pan|ncn|euraxess|nauka\\.gov|ictqt|gumed|cern|academic|faculty|katedra)\\b", hay):
         return "acad"
-    if re.search(r"\\b(r&d|b\\+r|research|scientist|badawcz|photonics|fotonik|laser|optic|optyk|physics|fizyk|quantum|lidar|radar|rf|sensor|semiconductor|hardware|embedded|metrology|robotics|laboratory)\\b", hay):
-        return "rd"
-    return "mgmt"
+    if re.search(r"\\b(program manager|project manager|project lead|npi manager|kierownik|engineering manager|head of|director|dyrektor|vp |cto|chief engineer|systems architect|system architect)\\b", norm(job.get("title",""))):
+        return "mgmt"
+    return "rd"
 
 def classify_scope(job):
     if job.get("scope"): return job["scope"]
+    loc_only = norm(job.get("location", ""))
     loc = norm(f"{job.get('location','')} {job.get('title','')} {job.get('company','')}")
     is_remote = bool(job.get("remote")) or bool(re.search(r"\\b(remote|worldwide|anywhere|emea remote|eu remote|flexible / remote|zdalnie)\\b", loc))
-    if job.get("lat") and job.get("lon"):
-        try:
-            if min(haversine(float(job["lat"]), float(job["lon"]), a[1], a[2]) for a in ANCHORS) <= RADIUS_KM:
-                return "local"
-        except Exception: pass
-    if re.search(r"\\b(politechnika gdanska|gdansk tech|uniwersytet gdanski|imp pan|io pan|gumed|ictqt|polpharma|obr ctm|radmor|wiran|2photons)\\b", loc):
-        return "local"
-    for city, (lat, lon) in PL_CITIES.items():
-        if city in loc:
-            if min(haversine(lat, lon, a[1], a[2]) for a in ANCHORS) <= RADIUS_KM: return "local"
-            elif not is_remote: return None
+
+    has_foreign = bool(NON_PL_COUNTRY_RX.search(loc_only)) and not bool(re.search(r"\\b(poland|polska|pomorskie|gdansk|gdynia|sopot|starogard|tczew)\\b", loc_only))
+
+    if not has_foreign:
+        if job.get("lat") and job.get("lon"):
+            try:
+                if min(haversine(float(job["lat"]), float(job["lon"]), a[1], a[2]) for a in ANCHORS) <= RADIUS_KM:
+                    return "local"
+            except Exception: pass
+        if re.search(r"\\b(politechnika gdanska|gdansk tech|uniwersytet gdanski|imp pan|io pan|gumed|ictqt|polpharma|obr ctm|radmor|wiran|2photons)\\b", loc):
+            return "local"
+        for city, (lat, lon) in PL_CITIES.items():
+            if re.search(rf"\\b{re.escape(city)}\\b", loc):
+                if min(haversine(lat, lon, a[1], a[2]) for a in ANCHORS) <= RADIUS_KM: return "local"
+                elif not is_remote: return None
     if is_remote and not re.search(r"\\b(us only|usa only|united states only|uk only|canada only|latam only|australia only)\\b", loc):
         return "global"
     return None
@@ -2467,26 +2571,27 @@ def score_job(job):
     text = f"{title} {job.get('company','')} {job.get('description','')}".lower()
     hits = lambda kws: [k for k in kws if (re.search(rf"\\b{re.escape(k)}\\b", text) if len(k)<=3 else k in text)]
     d, l, e, s = hits(DOMAIN_KW), hits(LEAD_KW), hits(EXEC_KW), hits(SEN_KW)
-    sc = (min(40, round(40*(1-math.exp(-len(d)/2.5)))) +
-          min(30, round(30*(1-math.exp(-len(l)/2.1)))) +
-          min(20, round(20*(1-math.exp(-len(e)/2.4)))) +
+    sc = (min(50, round(50*(1-math.exp(-len(d)/2.6)))) +
+          min(25, round(25*(1-math.exp(-len(l)/2.0)))) +
+          min(15, round(15*(1-math.exp(-len(e)/2.3)))) +
           min(10, round(10*(1-math.exp(-len(s)/1.8)))))
-    if any(k in title for k in DOMAIN_KW): sc += 9
-    if any(k in title for k in LEAD_KW): sc += 7
-    if re.search(r"\\b(intern|junior|student|doktorant|phd student|młodszy|staż|sales representative|recruiter|customer support|sprzedawca|kierowca|magazynier)\\b", title): sc -= 24
+    if STRONG_OPTICS_RX.search(title): sc += 12
+    elif any(k in title for k in DOMAIN_KW): sc += 8
+    if any(k in title for k in LEAD_KW): sc += 5
+    if re.search(r"\\b(intern|junior|student|doktorant|phd student|młodszy|staż|sales representative|recruiter|customer support|sprzedawca|kierowca|magazynier)\\b", title): sc -= 26
     return max(5, min(98, sc))
 
-# 1. python-jobspy (Age-aware hours_old + results_wanted; avoids Indeed hours_old+is_remote conflict)
+# 1. python-jobspy (Explicit Gdansk / Gdynia / Starogard Gdanski + Hardware/Optics/Photonics/Lasers)
 def fetch_jobspy():
     if not (HAS_JOBSPY and ENABLE_JOBSPY): return []
     out = []
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     local_specs = [
-        ("R&D OR Photonics OR Optical OR Laser", "Gdansk, Poland", "R&D photonics laser jobs near Gdansk Poland"),
-        ("Program Manager OR Hardware Manager OR NPI", "Gdansk, Poland", "R&D Program Manager NPI jobs near Gdansk Poland"),
-        ("Kierownik R&D OR Kierownik Projektu OR Inzynier", "Gdansk, Poland", "Kierownik R&D B+R oferty pracy Pomorskie"),
-        ("Engineering Manager OR Systems Architect", "Starogard Gdanski, Poland", "Engineering manager R&D jobs near Starogard Gdanski Poland"),
+        ("Photonics OR Laser OR Optical OR Optics", "Gdansk, Poland", "Photonics laser optical engineer jobs near Gdansk Gdynia Sopot Poland"),
+        ("Hardware R&D OR Electronics R&D OR NPI Manager", "Gdansk, Poland", "Hardware R&D electronics program manager jobs near Gdansk Gdynia Poland"),
+        ("Optyka OR Fotonika OR Inzynier Hardware OR Kierownik B+R", "Gdansk, Poland", "Optyka fotonika R&D inzynier oferty pracy Gdansk Gdynia"),
+        ("Hardware Engineering OR R&D Manager OR Metrology", "Starogard Gdanski, Poland", "Hardware R&D engineering jobs near Starogard Gdanski Tczew Poland"),
     ]
     for term, loc, g_term in local_specs:
         try:
@@ -2509,13 +2614,12 @@ def fetch_jobspy():
         except Exception as ex: print(f"JobSpy local err ({term}):", ex)
 
     remote_specs = [
-        ("Photonics OR Laser OR Optical Engineer OR Scientist", "European Union", "Photonics laser optical remote jobs Europe"),
-        ("R&D Program Manager OR Hardware Program Manager", "European Union", "R&D Program Manager remote Europe"),
-        ("Systems Architect OR Principal Scientist Photonics", "Poland", "Systems Architect R&D remote Poland Europe"),
+        ("Photonics OR Laser OR Optical Engineer OR Optical Designer", "European Union", "Photonics laser optical remote jobs Europe"),
+        ("LiDAR OR Metrology OR Optomechanics OR Fiber Optic", "European Union", "LiDAR metrology fiber optic remote jobs Europe"),
+        ("Hardware Program Manager OR Hardware R&D Manager Photonics", "Poland", "Hardware Program Manager optics photonics remote Europe"),
     ]
     for term, loc, g_term in remote_specs:
         try:
-            # Omit hours_old on remote Indeed searches to avoid Indeed filter conflict and include older active postings
             df = scrape_jobs(site_name=["linkedin", "indeed"], search_term=term, google_search_term=g_term,
                              location=loc, is_remote=True, results_wanted=JOBSPY_WANTED,
                              country_indeed="Poland", fetch_description=True, verbose=0)
@@ -2530,10 +2634,8 @@ def fetch_jobspy():
                             "description": strip_html(safe_str(row.get("description")))[:1200]})
             time.sleep(2)
         except Exception as ex: print(f"JobSpy remote err ({term}):", ex)
-    print(f"JobSpy fetched {len(out)} raw offers (MAX_AGE_DAYS={MAX_AGE_DAYS}).")
     return out
 
-# 2. SerpApi Google Jobs (Follows next_page_token up to PAGES + date_posted chips)
 def fetch_serpapi():
     api_key = os.getenv("SERPAPI_KEY", "").strip()
     if not api_key: return []
@@ -2541,10 +2643,10 @@ def fetch_serpapi():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     chips = "date_posted:week" if MAX_AGE_DAYS == 7 else ("date_posted:month" if MAX_AGE_DAYS == 30 else None)
     queries = [
-        {"q": "R&D OR Photonics OR Optical OR Laser OR Program Manager", "location": "Gdansk, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
-        {"q": "Kierownik R&D OR Kierownik Projektu OR Adiunkt OR NPI", "location": "Gdansk, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
-        {"q": "R&D OR Inzynier OR Kierownik Projektu", "location": "Starogard Gdanski, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
-        {"q": "Photonics OR Laser OR Optical R&D Program Manager remote", "location": "Poland", "lrad": None, "remote": True},
+        {"q": "Photonics OR Laser OR Optical OR Optics OR Hardware R&D", "location": "Gdansk, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
+        {"q": "Optyka OR Fotonika OR Kierownik B+R OR Inzynier Elektronik OR NPI", "location": "Gdansk, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
+        {"q": "Hardware OR R&D OR Optics OR Inzynier", "location": "Starogard Gdanski, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
+        {"q": "Photonics OR Laser OR Optical Design OR LiDAR remote", "location": "Poland", "lrad": None, "remote": True},
     ]
     for cfg in queries:
         next_token = None
@@ -2566,21 +2668,18 @@ def fetch_serpapi():
                                 "remote": bool(ext.get("work_from_home")) or cfg["remote"], "description": strip_html(j.get("description",""))[:1200]})
                 next_token = (r.get("serpapi_pagination") or {}).get("next_page_token")
                 if not next_token: break
-            except Exception as ex:
-                print("SerpApi err:", ex)
-                break
+            except Exception: break
     return out
 
-# 3. JSearch RapidAPI (Age-Aware date_posted + Multi-Page num_pages)
 def fetch_jsearch():
     api_key = os.getenv("RAPIDAPI_KEY", "").strip()
     if not api_key: return []
     out = []
     hdrs = {"X-RapidAPI-Key": api_key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"}
     queries = [
-        {"query": "R&D OR Program Manager OR Photonics OR Optics in Gdansk, Poland", "country": "pl", "remote_jobs_only": "false"},
-        {"query": "Kierownik R&D OR Kierownik Projektu OR Adiunkt in Pomorskie, Poland", "country": "pl", "remote_jobs_only": "false"},
-        {"query": "Photonics OR Laser OR Optical R&D Manager remote", "country": "pl", "remote_jobs_only": "true"},
+        {"query": "Photonics OR Laser OR Optical OR Hardware R&D in Gdansk, Poland", "country": "pl", "remote_jobs_only": "false"},
+        {"query": "Optyka OR Fotonika OR Elektronika R&D OR Adiunkt in Gdansk OR Gdynia, Poland", "country": "pl", "remote_jobs_only": "false"},
+        {"query": "Photonics OR Laser OR Optical OR LiDAR remote", "country": "pl", "remote_jobs_only": "true"},
     ]
     for p in queries:
         try:
@@ -2598,7 +2697,7 @@ def fetch_jsearch():
                             "lat": j.get("job_latitude"), "lon": j.get("job_longitude"),
                             "remote": bool(j.get("job_is_remote")) or p["remote_jobs_only"] == "true",
                             "description": strip_html(j.get("job_description",""))[:1200]})
-        except Exception as ex: print("JSearch err:", ex)
+        except Exception: pass
     return out
 
 def scrape_polish_academia():
@@ -2606,74 +2705,60 @@ def scrape_polish_academia():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     try:
-        html = requests.get("https://www2.ncn.gov.pl/baza-ofert/", headers=HEADERS, timeout=20).text
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(requests.get("https://www2.ncn.gov.pl/baza-ofert/", headers=HEADERS, timeout=20).text, "html.parser")
         for a in soup.select("a[href*='oferta']"):
-            block = a.find_parent(["li", "div", "tr"]) or a
-            txt = " ".join(block.get_text(" ", strip=True).split())
+            txt = " ".join((a.find_parent(["li", "div", "tr"]) or a).get_text(" ", strip=True).split())
             if len(txt) < 12: continue
-            href = urljoin("https://www2.ncn.gov.pl/baza-ofert/", a.get("href", ""))
             m_date = re.search(r"202\\d-\\d{2}-\\d{2}", txt)
             out.append({"title": a.get_text(" ", strip=True) or txt[:90], "company": "NCN Research Project",
-                        "url": href, "source": "NCN Baza Ofert", "datePosted": m_date.group(0) if m_date else today,
-                        "location": txt[:140], "remote": False, "track": "acad", "description": txt})
+                        "url": urljoin("https://www2.ncn.gov.pl/baza-ofert/", a.get("href","")), "source": "NCN Baza Ofert",
+                        "datePosted": m_date.group(0) if m_date else today, "location": txt[:140], "remote": False, "track": "acad", "description": txt})
     except Exception: pass
 
     try:
-        html = requests.get("https://pg.edu.pl/bip/oferty-pracy", headers=HEADERS, timeout=20).text
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(requests.get("https://pg.edu.pl/bip/oferty-pracy", headers=HEADERS, timeout=20).text, "html.parser")
         for a in soup.select("a[href]"):
             title = a.get_text(" ", strip=True)
-            href = urljoin("https://pg.edu.pl/bip/oferty-pracy", a.get("href", ""))
-            if any(w in norm(title) for w in ("adiunkt", "profesor", "asystent", "post-doc", "postdoc", "badawcz", "kierownik", "inzynier", "specjalista", "konkurs")):
-                out.append({"title": title[:140], "company": "Politechnika Gdańska", "url": href,
-                            "source": "PG BIP", "datePosted": today, "location": "Gdańsk, Pomorskie",
-                            "scope": "local", "track": "acad", "remote": False, "description": title})
+            if any(w in norm(title) for w in ("adiunkt", "profesor", "asystent", "post-doc", "postdoc", "badawcz", "kierownik", "inzynier", "konkurs")):
+                out.append({"title": title[:140], "company": "Politechnika Gdańska", "url": urljoin("https://pg.edu.pl/bip/oferty-pracy", a.get("href","")),
+                            "source": "PG BIP", "datePosted": today, "location": "Gdańsk, Pomorskie", "scope": "local", "track": "acad", "remote": False, "description": title})
     except Exception: pass
 
     try:
-        html = requests.get("https://bip.ug.edu.pl/ogloszenia_i_komunikaty/praca_na_ug", headers=HEADERS, timeout=20).text
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(requests.get("https://bip.ug.edu.pl/ogloszenia_i_komunikaty/praca_na_ug", headers=HEADERS, timeout=20).text, "html.parser")
         for a in soup.select("a[href*='ogloszenia']"):
             title = a.get_text(" ", strip=True)
-            if len(title) < 10: continue
-            out.append({"title": title[:140], "company": "Uniwersytet Gdański / ICTQT", "url": urljoin("https://bip.ug.edu.pl", a.get("href","")),
-                        "source": "UG BIP", "datePosted": today, "location": "Gdańsk / Sopot, Pomorskie",
-                        "scope": "local", "track": "acad", "remote": False, "description": title})
+            if len(title) >= 10:
+                out.append({"title": title[:140], "company": "Uniwersytet Gdański / ICTQT", "url": urljoin("https://bip.ug.edu.pl", a.get("href","")),
+                            "source": "UG BIP", "datePosted": today, "location": "Gdańsk / Sopot, Pomorskie", "scope": "local", "track": "acad", "remote": False, "description": title})
     except Exception: pass
 
     try:
-        html = requests.get("https://www.imp.gda.pl/pl/ogloszenia/oferty-pracy", headers=HEADERS, timeout=20).text
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(requests.get("https://www.imp.gda.pl/pl/ogloszenia/oferty-pracy", headers=HEADERS, timeout=20).text, "html.parser")
         for a in soup.select("a[href]"):
             parent_txt = " ".join((a.find_parent(["li", "p", "div"]) or a).get_text(" ", strip=True).split())
             if re.search(r"202[5-7]", parent_txt) and any(w in norm(parent_txt) for w in ("adiunkt", "profesor", "post-doc", "badawcz", "laser", "fotonic", "konkurs")):
                 out.append({"title": parent_txt[:130], "company": "IMP PAN Gdańsk", "url": urljoin("https://www.imp.gda.pl", a.get("href","")),
-                            "source": "IMP PAN", "datePosted": today, "location": "Gdańsk, Pomorskie",
-                            "scope": "local", "track": "acad", "remote": False, "description": parent_txt})
+                            "source": "IMP PAN", "datePosted": today, "location": "Gdańsk, Pomorskie", "scope": "local", "track": "acad", "remote": False, "description": parent_txt})
     except Exception: pass
 
     try:
-        html = requests.get("https://bazaogloszen.nauka.gov.pl/", headers=HEADERS, timeout=20).text
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(requests.get("https://bazaogloszen.nauka.gov.pl/", headers=HEADERS, timeout=20).text, "html.parser")
         for a in soup.select("a[href*='/oferta/']"):
-            block = a.find_parent(["article", "div", "li"]) or a
-            txt = " ".join(block.get_text(" ", strip=True).split())
+            txt = " ".join((a.find_parent(["article", "div", "li"]) or a).get_text(" ", strip=True).split())
             out.append({"title": a.get_text(" ", strip=True) or txt[:100], "company": "Polish Academic Institution",
                         "url": urljoin("https://bazaogloszen.nauka.gov.pl/", a.get("href","")), "source": "Nauka.gov.pl",
                         "datePosted": today, "location": txt[:140], "remote": False, "track": "acad", "description": txt})
     except Exception: pass
 
     try:
-        html = requests.get("https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A782", headers=HEADERS, timeout=20).text
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(requests.get("https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A782", headers=HEADERS, timeout=20).text, "html.parser")
         for a in soup.select("a[href*='/jobs/']"):
             title, href = a.get_text(" ", strip=True), urljoin("https://euraxess.ec.europa.eu", a.get("href",""))
             if not re.search(r"/jobs/\\d+", href) or len(title) < 8: continue
             txt = " ".join((a.find_parent(["article", "li", "div"]) or a).get_text(" ", strip=True).split())
-            out.append({"title": title[:140], "company": "EURAXESS Institution", "url": href,
-                        "source": "EURAXESS", "datePosted": today, "location": txt[:140],
-                        "remote": "remote" in txt.lower(), "track": "acad", "description": txt})
+            out.append({"title": title[:140], "company": "EURAXESS Institution", "url": href, "source": "EURAXESS",
+                        "datePosted": today, "location": txt[:140], "remote": "remote" in txt.lower(), "track": "acad", "description": txt})
     except Exception: pass
 
     for rss_url in RSS_URLS:
@@ -2697,24 +2782,24 @@ def fetch_all():
     raw.extend(fetch_jsearch())
     raw.extend(scrape_polish_academia())
 
-    for div in ("Engineering", "IT", "Other"):
-        try:
-            r = requests.get(f"https://solid.jobs/public-api/offers/{div}?campaign=jobscout&pageSize=100", headers=HEADERS, timeout=20).json()
-            items = r if isinstance(r, list) else (r.get("offers") or r.get("data") or r.get("items") or [])
-            for j in items:
-                cities = ", ".join(j.get("cities")) if isinstance(j.get("cities"), list) else (j.get("companyCity") or j.get("city") or "")
-                is_rem = bool(j.get("remotePossible") or j.get("isRemote")) or ("zdaln" in cities.lower() or "remote" in cities.lower())
-                link = j.get("offerUrl") or j.get("url") or (f"https://solid.jobs/offer/{j['id']}" if j.get("id") else "")
-                if link and not link.startswith("http"): link = "https://solid.jobs" + link
-                raw.append({"title": j.get("jobTitle") or j.get("title",""), "company": j.get("companyName",""),
-                            "url": link, "source": f"SOLID.Jobs ({div})", "datePosted": str(j.get("validFrom") or "")[:10],
-                            "location": cities or "Poland", "remote": is_rem, "description": strip_html(str(j.get("requiredSkills","")))[:1200]})
-        except Exception: pass
+    # SOLID.Jobs Engineering ONLY
+    try:
+        r = requests.get("https://solid.jobs/public-api/offers/Engineering?campaign=jobscout&pageSize=100", headers=HEADERS, timeout=20).json()
+        items = r if isinstance(r, list) else (r.get("offers") or r.get("data") or r.get("items") or [])
+        for j in items:
+            cities = ", ".join(j.get("cities")) if isinstance(j.get("cities"), list) else (j.get("companyCity") or j.get("city") or "")
+            is_rem = bool(j.get("remotePossible") or j.get("isRemote")) or ("zdaln" in cities.lower() or "remote" in cities.lower())
+            link = j.get("offerUrl") or j.get("url") or (f"https://solid.jobs/offer/{j['id']}" if j.get("id") else "")
+            if link and not link.startswith("http"): link = "https://solid.jobs" + link
+            raw.append({"title": j.get("jobTitle") or j.get("title",""), "company": j.get("companyName",""), "url": link,
+                        "source": "SOLID.Jobs (Eng)", "datePosted": str(j.get("validFrom") or "")[:10],
+                        "location": cities or "Poland", "remote": is_rem, "description": strip_html(str(j.get("requiredSkills","")))[:1200]})
+    except Exception: pass
 
     for slug in SR_SLUGS:
-        urls = [f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100"] if slug.lower()=="cern" else [
+        urls = [f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?q={q}&limit=50" for q in ("Optical", "Photonics", "Laser")] if slug.lower() in ("cern", "westerndigital") else [
             f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?country=pl&limit=100",
-            f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?q=Remote&limit=40"
+            f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?q=Optics&limit=40"
         ]
         for u in urls:
             try:
@@ -2787,25 +2872,26 @@ def fetch_all():
                                 "datePosted": str(pos.findtext("createdAt") or "")[:10], "location": loc, "remote": is_rem, "description": d[:1200]})
         except Exception: pass
 
-    for name, tmpl, base in [
-        ("JustJoin.it", "https://justjoin.it/api/candidate-api/offers?city=gdansk&page={p}&itemsCount=100", "https://justjoin.it/job-offer/"),
-        ("RocketJobs.pl", "https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page={p}&itemsCount=100", "https://rocketjobs.pl/oferta-pracy/"),
-    ]:
-        for p in range(1, PAGES + 1):
-            try:
-                r = requests.get(tmpl.format(p=p), headers=HEADERS, timeout=20).json()
-                items = r if isinstance(r, list) else (r.get("data") or r.get("offers") or [])
-                if not items: break
-                for j in items:
-                    raw.append({"title": j.get("title",""), "company": j.get("companyName") or j.get("company_name",""),
-                                "url": base + str(j.get("slug") or j.get("id")), "source": name,
-                                "datePosted": str(j.get("publishedAt") or "")[:10], "location": j.get("city",""),
-                                "lat": j.get("latitude"), "lon": j.get("longitude"),
-                                "remote": j.get("workplaceType")=="remote" or bool(j.get("remote")),
-                                "description": ", ".join((s.get("name","") if isinstance(s,dict) else str(s)) for s in (j.get("requiredSkills") or j.get("skills") or []))})
-            except Exception: break
+    for city in ("gdansk", "gdynia", "sopot"):
+        for name, tmpl, base in [
+            ("JustJoin.it", f"https://justjoin.it/api/candidate-api/offers?city={city}&page={{p}}&itemsCount=100", "https://justjoin.it/job-offer/"),
+            ("RocketJobs.pl", f"https://rocketjobs.pl/api/candidate-api/offers?city={city}&page={{p}}&itemsCount=100", "https://rocketjobs.pl/oferta-pracy/"),
+        ]:
+            for p in range(1, PAGES + 1):
+                try:
+                    r = requests.get(tmpl.format(p=p), headers=HEADERS, timeout=20).json()
+                    items = r if isinstance(r, list) else (r.get("data") or r.get("offers") or [])
+                    if not items: break
+                    for j in items:
+                        raw.append({"title": j.get("title",""), "company": j.get("companyName") or j.get("company_name",""),
+                                    "url": base + str(j.get("slug") or j.get("id")), "source": name,
+                                    "datePosted": str(j.get("publishedAt") or "")[:10], "location": j.get("city", city),
+                                    "lat": j.get("latitude"), "lon": j.get("longitude"),
+                                    "remote": j.get("workplaceType")=="remote" or bool(j.get("remote")),
+                                    "description": ", ".join((s.get("name","") if isinstance(s,dict) else str(s)) for s in (j.get("requiredSkills") or j.get("skills") or []))})
+                except Exception: break
 
-    for q in ("manager", "architect", "hardware", "research", "project"):
+    for q in ("hardware", "embedded", "electronics", "optics", "laser", "fpga"):
         try:
             r = requests.post("https://nofluffjobs.com/api/search/posting?sort=newest", json={"criteria": q, "region": "pl"}, headers=HEADERS, timeout=20).json()
             for p in r.get("postings", []):
@@ -2833,21 +2919,6 @@ def fetch_all():
                                 "location": ", ".join(j.get("locationRestrictions") or []) or "Worldwide Remote", "remote": True, "description": strip_html(j.get("excerpt",""))[:1200]})
             except Exception: break
 
-    try:
-        r = requests.get("https://remoteok.com/api", headers=HEADERS, timeout=20).json()
-        for j in (r[1:] if isinstance(r, list) else []):
-            if isinstance(j, dict) and j.get("position"):
-                raw.append({"title": j["position"], "company": j.get("company",""), "url": j.get("apply_url") or j.get("url",""), "source": "RemoteOK",
-                            "datePosted": str(j.get("date",""))[:10], "location": j.get("location") or "Worldwide Remote", "remote": True, "description": strip_html(j.get("description",""))[:1200]})
-    except Exception: pass
-
-    for u in ("https://jobicy.com/api/v2/remote-jobs?count=100", "https://jobicy.com/api/v2/remote-jobs?count=50&geo=europe", "https://jobicy.com/api/v2/remote-jobs?count=50&industry=engineering"):
-        try:
-            for j in requests.get(u, headers=HEADERS, timeout=20).json().get("jobs", []):
-                raw.append({"title": j["jobTitle"], "company": j["companyName"], "url": j["url"], "source": "Jobicy",
-                            "datePosted": str(j.get("pubDate",""))[:10], "location": j.get("jobGeo") or "Global Remote", "remote": True, "description": strip_html(j.get("jobExcerpt",""))[:1200]})
-        except Exception: pass
-
     for host, lbl, max_p in (("https://www.arbeitnow.com", "Arbeitnow EU", ARBEIT_PAGES), ("https://www.arbeitnow.co.uk", "Arbeitnow UK", PAGES)):
         for page in range(1, max_p + 1):
             try:
@@ -2862,8 +2933,8 @@ def fetch_all():
     app_id, app_key = os.getenv("ADZUNA_APP_ID",""), os.getenv("ADZUNA_APP_KEY","")
     if app_id and app_key:
         age_q = f"&max_days_old={MAX_AGE_DAYS}" if MAX_AGE_DAYS > 0 else ""
-        for where in ("Gdansk", "Starogard Gdanski"):
-            for what in ("R&D", "badawczo", "program manager", "kierownik projektu", "NPI", "adiunkt", "laser optics"):
+        for where in ("Gdansk", "Gdynia", "Starogard Gdanski"):
+            for what in ("photonics", "laser", "optics", "optyka", "hardware R&D", "elektronika R&D", "kierownik B+R", "NPI"):
                 for p in range(1, PAGES + 1):
                     try:
                         r = requests.get(f"https://api.adzuna.com/v1/api/jobs/pl/search/{p}?app_id={app_id}&app_key={app_key}&results_per_page=50&what={what}&where={where}&distance={int(RADIUS_KM)}{age_q}", timeout=20).json()
@@ -2879,8 +2950,8 @@ def fetch_all():
     jkey = os.getenv("JOOBLE_PL_KEY","")
     if jkey:
         jrad = "40" if RADIUS_KM <= 40 else "80"
-        for loc in ("Gdańsk", "Starogard Gdański"):
-            for kw in ("R&D", "badawczo-rozwojowy", "kierownik projektu", "NPI", "adiunkt", "program manager"):
+        for loc in ("Gdańsk", "Gdynia", "Starogard Gdański"):
+            for kw in ("optyka", "laser", "fotonika", "hardware R&D", "elektronika R&D", "kierownik B+R", "adiunkt fizyka"):
                 for p in range(1, PAGES + 1):
                     try:
                         r = requests.post(f"https://pl.jooble.org/api/{jkey}", json={"keywords": kw, "location": loc, "radius": jrad, "page": str(p)}, timeout=20).json()
@@ -2895,14 +2966,12 @@ def fetch_all():
 
 def send_email(new_matches):
     user, pwd, to_addr = os.getenv("SMTP_USER"), os.getenv("SMTP_PASS"), os.getenv("ALERT_EMAIL")
-    if not (user and pwd and to_addr):
-        print("SMTP secrets not configured; skipping email.")
-        return
+    if not (user and pwd and to_addr): return
     msg = EmailMessage()
-    msg["Subject"] = f"JobScout Pro: {len(new_matches)} New R&D / Academia / Mgmt Match(es)"
+    msg["Subject"] = f"JobScout Pro: {len(new_matches)} New Hardware / Optics / Photonics Match(es)"
     msg["From"], msg["To"] = user, to_addr
-    lines = ["New live job offers matching your CV:\\n"]
-    for scope_lbl, sc_key in (("LOCAL POMORSKIE", "local"), ("GLOBAL REMOTE", "global")):
+    lines = ["New live Hardware / Optics / Photonics / Laser offers matching your CV:\\n"]
+    for scope_lbl, sc_key in (("LOCAL POMORSKIE (Gdansk/Gdynia/Sopot/Starogard Gd.)", "local"), ("GLOBAL REMOTE", "global")):
         sub = sorted([m for m in new_matches if m["scope"] == sc_key], key=lambda x: x["matchScore"], reverse=True)
         if sub:
             lines.append(f"=== {scope_lbl} ({len(sub)}) ===")
@@ -2912,7 +2981,6 @@ def send_email(new_matches):
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(user, pwd)
         s.send_message(msg)
-    print(f"Email alert sent to {to_addr}.")
 
 def main():
     existing = {}
@@ -2920,13 +2988,20 @@ def main():
         with open(JOBS_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
             for j in (data.get("jobs", []) if isinstance(data, dict) else data):
-                if j.get("url"): existing[j["url"]] = j
+                if j.get("url") and not is_pure_software_or_ai(j):
+                    sc_check = classify_scope(j)
+                    if sc_check:
+                        j["scope"] = sc_check
+                        existing[j["url"]] = j
 
-    new_high = []
+    new_high, skipped_sw = [], 0
     for raw in fetch_all():
         if not raw.get("title") or not raw.get("url"): continue
         scope = classify_scope(raw)
         if not scope: continue
+        if is_pure_software_or_ai(raw):
+            skipped_sw += 1
+            continue
         track = classify_track(raw)
         sc = score_job(raw)
         if raw["url"] not in existing:
@@ -2936,7 +3011,7 @@ def main():
 
     with open(JOBS_FILE, "w", encoding="utf-8") as f:
         json.dump({"updatedAt": datetime.now(timezone.utc).isoformat(), "jobs": list(existing.values())}, f, indent=2, ensure_ascii=False)
-    print(f"Saved {len(existing)} total jobs; {len(new_high)} new >= {MIN_ALERT_SCORE}%.")
+    print(f"Saved {len(existing)} HW/Optics jobs; {len(new_high)} new >= {MIN_ALERT_SCORE}%; {skipped_sw} pure SW/AI filtered out.")
     if new_high: send_email(new_high)
 
 if __name__ == "__main__":
@@ -2945,7 +3020,7 @@ if __name__ == "__main__":
     }
 
     // =========================================================================
-    // 9. UI WIRING & BOOTSTRAP
+    // 10. UI WIRING & BOOTSTRAP
     // =========================================================================
     function showStatus(msg) {
       document.getElementById("statusText").textContent = msg;
@@ -2956,6 +3031,7 @@ if __name__ == "__main__":
     function populateFormsFromState() {
       const p = state.cfg.profile, en = state.cfg.enabledSources;
       document.getElementById("maxAgeDays").value = String(state.cfg.maxAgeDays ?? 30);
+      document.getElementById("strictHwOptics").checked = state.cfg.strictHwOptics !== false;
       document.getElementById("cvFileLink").value = p.cvFileLink || "Dr_Rafal_Cieslak_CV.docx";
       document.getElementById("btnOpenRepoCV").href = "./" + (p.cvFileLink || "Dr_Rafal_Cieslak_CV.docx");
       document.getElementById("cvText").value = p.cvText;
@@ -3028,6 +3104,12 @@ if __name__ == "__main__":
         renderAll();
       });
 
+      document.getElementById("strictHwOptics").addEventListener("change", e => {
+        state.cfg.strictHwOptics = e.target.checked;
+        saveState();
+        renderAll();
+      });
+
       ["filterText", "filterTrack", "filterMinMatch", "filterView", "filterStatus", "filterSource", "sortBy"].forEach(id => {
         document.getElementById(id).addEventListener("input", renderAll);
       });
@@ -3037,8 +3119,8 @@ if __name__ == "__main__":
       document.getElementById("btnSyncRepoJson").addEventListener("click", async () => {
         try {
           const list = await fetchRepoJobsJson();
-          const { addedCount, updatedCount } = ingestRawJobs(list);
-          renderAll(); showStatus(`Synced ./jobs.json: +${addedCount} new, ${updatedCount} updated.`);
+          const { addedCount, updatedCount, swSkipped } = ingestRawJobs(list);
+          renderAll(); showStatus(`Synced ./jobs.json: +${addedCount} new, ${updatedCount} updated (${swSkipped} pure SW/AI filtered).`);
         } catch { showStatus("No ./jobs.json found in this repository yet."); }
       });
       document.getElementById("btnMarkAllSeen").addEventListener("click", () => {
@@ -3055,8 +3137,8 @@ if __name__ == "__main__":
         r.onload = ev => {
           try {
             const p = JSON.parse(ev.target.result);
-            const { addedCount, updatedCount } = ingestRawJobs(Array.isArray(p) ? p : (p.jobs || []));
-            renderAll(); showStatus(`Imported ${f.name}: +${addedCount} new, ${updatedCount} updated.`);
+            const { addedCount, updatedCount, swSkipped } = ingestRawJobs(Array.isArray(p) ? p : (p.jobs || []));
+            renderAll(); showStatus(`Imported ${f.name}: +${addedCount} new, ${updatedCount} updated (${swSkipped} pure SW/AI filtered).`);
           } catch { showStatus("Invalid JSON file."); }
         };
         r.readAsText(f);
@@ -3162,7 +3244,7 @@ if __name__ == "__main__":
           source: document.getElementById("mSource").value.trim() || "Manual",
           datePosted: document.getElementById("mDate").value.trim() || new Date().toISOString().slice(0,10),
           location: document.getElementById("mLocation").value.trim() || (scope === "local" ? "Gdańsk, PL" : "Global Remote"),
-          remote: scope === "global", scopeOverride: scope,
+          remote: scope === "global", scopeOverride: scope, manualEntry: true,
           description: document.getElementById("mDesc").value.trim()
         }]);
         renderAll(); closeM(); showStatus(`Added "${title}".`);
