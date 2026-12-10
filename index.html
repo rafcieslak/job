@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobScout — Pomorskie & Global Remote Radar | Dr. Rafal Cieslak</title>
+  <title>JobScout — R&D, Academia & Tech Mgmt Radar | Dr. Rafal Cieslak</title>
   <style>
     :root {
       --navy: #0f2544;
       --accent: #2563eb;
       --accent-h: #1d4ed8;
       --teal: #0d9488;
-      --bg: #f4f6fa;
+      --bg: #f3f6fa;
       --surface: #ffffff;
       --alt: #f8fafc;
       --border: #dce3ee;
@@ -22,6 +22,10 @@
       --amber-bg: #fef3c7;
       --red: #b91c1c;
       --red-bg: #fee2e2;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --cyan: #0e7490;
+      --cyan-bg: #cffafe;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,54 +33,41 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 13px;
-      line-height: 1.3;
+      font-size: 12.5px;
+      line-height: 1.28;
     }
 
     /* Compact Single-Row Top Bar */
     header {
       background: var(--navy);
       color: #fff;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-bottom: 2px solid var(--accent);
       position: sticky;
       top: 0;
       z-index: 60;
     }
     .topbar {
-      max-width: 1560px;
+      max-width: 1600px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand strong { font-size: 0.96rem; letter-spacing: -0.01em; }
-    .top-stats {
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 6px;
     }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand strong { font-size: 0.94rem; letter-spacing: -0.01em; }
+    .top-stats { font-size: 0.73rem; color: #cbd5e1; white-space: nowrap; }
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .top-input {
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.22);
       color: #fff;
       border-radius: 5px;
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      width: 185px;
+      padding: 4px 7px;
+      font-size: 0.76rem;
+      width: 165px;
     }
     .top-input::placeholder { color: #cbd5e1; }
     .top-input:focus { outline: none; border-color: #93c5fd; background: rgba(255,255,255,0.18); }
@@ -85,19 +76,19 @@
       border: 1px solid rgba(255,255,255,0.22);
       color: #fff;
       border-radius: 5px;
-      padding: 4px 6px;
-      font-size: 0.76rem;
+      padding: 4px 5px;
+      font-size: 0.74rem;
     }
     .top-select option { color: var(--text); background: #fff; }
 
-    /* Compact Buttons */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 4px 9px;
       border-radius: 5px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
@@ -116,13 +107,9 @@
     .btn-outline:hover:not(:disabled) { background: var(--alt); }
     .btn-danger { background: var(--surface); color: var(--red); border-color: #fecaca; }
     .btn-danger:hover:not(:disabled) { background: var(--red-bg); }
-    .btn-xs { padding: 2px 7px; font-size: 0.72rem; }
+    .btn-xs { padding: 2px 6px; font-size: 0.7rem; }
 
-    main {
-      max-width: 1560px;
-      margin: 0 auto;
-      padding: 8px 12px 36px;
-    }
+    main { max-width: 1600px; margin: 0 auto; padding: 7px 10px 36px; }
 
     /* Thin Status Strip */
     .status-bar {
@@ -133,19 +120,19 @@
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       color: #1e3a8a;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.77rem;
-      margin-bottom: 8px;
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      margin-bottom: 7px;
     }
     .status-bar.visible { display: flex; }
 
-    /* High-Density Table Sections */
+    /* High-Density Table Cards */
     .table-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      margin-bottom: 10px;
+      border-radius: 6px;
+      margin-bottom: 9px;
       overflow: hidden;
     }
     .table-head {
@@ -154,18 +141,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 4px 9px;
       background: #eef2f7;
       border-bottom: 1px solid var(--border);
     }
-    .table-head-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .table-head-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .scope-tag {
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -173,10 +155,10 @@
       border-radius: 4px;
     }
     .tag-local { background: #e0f2fe; color: #0369a1; }
-    .tag-global { background: #ede9fe; color: #6d28d9; }
-    .table-title { font-size: 0.84rem; font-weight: 700; color: var(--navy); }
+    .tag-global { background: var(--purple-bg); color: var(--purple); }
+    .table-title { font-size: 0.82rem; font-weight: 700; color: var(--navy); }
     .count-pill {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: var(--muted);
       background: #fff;
@@ -185,7 +167,7 @@
       border-radius: 999px;
     }
     .new-pill {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--green);
       background: var(--green-bg);
@@ -198,23 +180,24 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      font-size: 12.2px;
+      font-size: 12px;
     }
-    col.c-match  { width: 64px; }
-    col.c-role   { width: 34%; }
-    col.c-comp   { width: 17%; }
-    col.c-loc    { width: 15%; }
-    col.c-src    { width: 11%; }
-    col.c-date   { width: 84px; }
-    col.c-link   { width: 62px; }
-    col.c-status { width: 82px; }
+    col.c-match  { width: 56px; }
+    col.c-track  { width: 64px; }
+    col.c-role   { width: 32%; }
+    col.c-comp   { width: 16%; }
+    col.c-loc    { width: 14%; }
+    col.c-src    { width: 12%; }
+    col.c-date   { width: 78px; }
+    col.c-link   { width: 54px; }
+    col.c-status { width: 78px; }
 
     thead th {
       text-align: left;
-      padding: 4px 7px;
+      padding: 3px 6px;
       background: #f8fafc;
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -226,13 +209,13 @@
     thead th:hover { color: var(--navy); background: #f1f5f9; }
 
     tbody tr.job-row td {
-      padding: 3px 7px;
+      padding: 2px 6px;
       border-bottom: 1px solid #edf2f7;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       vertical-align: middle;
-      height: 27px;
+      height: 25px;
     }
     tbody tr.job-row:hover { background: #f1f7ff; }
     tbody tr.job-row.is-new { background: #f3fdf6; }
@@ -240,21 +223,21 @@
 
     .new-dot {
       display: inline-block;
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #16a34a;
-      margin-right: 5px;
+      margin-right: 4px;
       vertical-align: middle;
     }
     .role-text { font-weight: 600; color: var(--navy); }
     .comp-text { color: var(--text); }
-    .loc-text  { color: var(--muted); font-size: 11.5px; }
+    .loc-text  { color: var(--muted); font-size: 11.2px; }
     .src-badge {
       display: inline-block;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 10.8px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 10.5px;
       background: #f1f5f9;
       color: #334155;
       border: 1px solid #dbe3ee;
@@ -263,17 +246,31 @@
       text-overflow: ellipsis;
       vertical-align: middle;
     }
-    .date-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.2px; color: var(--muted); }
+    .date-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); }
+
+    /* Track Micro-Badges */
+    .trk {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .trk-rd   { background: var(--cyan-bg); color: var(--cyan); }
+    .trk-acad { background: var(--purple-bg); color: var(--purple); }
+    .trk-mgmt { background: #dbeafe; color: #1d4ed8; }
 
     .match-btn {
       display: inline-block;
-      width: 48px;
+      width: 44px;
       text-align: center;
-      padding: 1px 4px;
-      border-radius: 4px;
+      padding: 1px 3px;
+      border-radius: 3px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-weight: 800;
-      font-size: 11.5px;
+      font-size: 11.2px;
       border: none;
       cursor: pointer;
     }
@@ -281,59 +278,48 @@
     .m-med { background: var(--amber-bg); color: var(--amber); }
     .m-lo  { background: #eef2f7; color: var(--muted); }
 
-    .open-link {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 11.5px;
-    }
+    .open-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 11.2px; }
     .open-link:hover { text-decoration: underline; }
 
     .st-sel {
       width: 100%;
-      padding: 1px 3px;
-      font-size: 11.2px;
+      padding: 1px 2px;
+      font-size: 11px;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 3px;
       background: #fff;
       color: var(--text);
     }
 
-    /* Expandable Match Breakdown Row */
     tr.why-row { display: none; background: #f8fafc; }
     tr.why-row.open { display: table-row; }
     tr.why-row td {
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 11.2px;
       color: var(--text);
       white-space: normal;
     }
 
     .empty-row td {
-      padding: 14px 10px;
+      padding: 12px 10px;
       text-align: center;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.8px;
       white-space: normal;
     }
 
-    /* Bottom Collapsible Options Area (Hidden Until Opened) */
-    .bottom-options {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    /* Bottom Collapsible Options Drawers */
+    .bottom-options { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
     details.drawer {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 6px;
       overflow: hidden;
     }
     details.drawer > summary {
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      padding: 7px 11px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--navy);
       background: var(--alt);
@@ -345,23 +331,18 @@
       user-select: none;
     }
     details.drawer > summary::-webkit-details-marker { display: none; }
-    details.drawer > summary::before {
-      content: "▸ ";
-      color: var(--accent);
-      margin-right: 4px;
-    }
+    details.drawer > summary::before { content: "▸ "; color: var(--accent); margin-right: 4px; }
     details.drawer[open] > summary::before { content: "▾ "; }
     details.drawer[open] > summary { border-bottom: 1px solid var(--border); }
-    .drawer-body { padding: 12px 14px; }
-    .summary-hint { font-weight: 500; font-size: 0.74rem; color: var(--muted); }
+    .drawer-body { padding: 11px 13px; }
+    .summary-hint { font-weight: 500; font-size: 0.72rem; color: var(--muted); }
 
-    /* Form Controls Inside Bottom Drawers */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    .stack { display: flex; flex-direction: column; gap: 9px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 9px; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
     .field { display: flex; flex-direction: column; gap: 3px; }
     .field label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -369,10 +350,10 @@
     }
     input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 6px 8px;
+      padding: 5px 7px;
       border: 1px solid var(--border);
       border-radius: 5px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-family: inherit;
       color: var(--text);
       background: #fff;
@@ -382,41 +363,36 @@
     .checks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 6px;
-      padding: 8px;
+      gap: 5px;
+      padding: 7px;
       background: var(--alt);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 5px;
     }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .check-item { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
 
-    .portal-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .portal-links { display: flex; flex-wrap: wrap; gap: 5px; }
     .portal-chip {
       display: inline-flex;
       align-items: center;
-      padding: 4px 8px;
-      border-radius: 5px;
+      padding: 3px 7px;
+      border-radius: 4px;
       background: var(--alt);
       border: 1px solid var(--border);
       color: var(--navy);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       text-decoration: none;
     }
     .portal-chip:hover { border-color: var(--accent); background: #eff6ff; color: var(--accent); }
+    .portal-chip.acad { border-color: #ddd6fe; background: #faf5ff; color: #5b21b6; }
+    .portal-chip.acad:hover { border-color: var(--purple); background: var(--purple-bg); }
 
-    .diag-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .diag-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .src-pill {
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--alt);
@@ -428,16 +404,16 @@
     .info-box {
       background: #f8fafc;
       border-left: 3px solid var(--accent);
-      padding: 7px 10px;
+      padding: 6px 9px;
       border-radius: 4px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
     pre.code-block {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 10px;
-      border-radius: 6px;
-      font-size: 0.73rem;
+      padding: 9px;
+      border-radius: 5px;
+      font-size: 0.71rem;
       overflow-x: auto;
       max-height: 220px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -458,16 +434,16 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface);
-      border-radius: 9px;
+      border-radius: 8px;
       width: 100%;
       max-width: 520px;
-      padding: 16px 18px;
+      padding: 15px 17px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
       max-height: 92vh;
       overflow-y: auto;
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .modal-head h3 { font-size: 0.95rem; color: var(--navy); }
+    .modal-head h3 { font-size: 0.94rem; color: var(--navy); }
     .close-btn { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--muted); }
 
     .spinner {
@@ -481,14 +457,14 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       table { table-layout: auto; }
-      .top-input { width: 135px; }
+      .top-input { width: 125px; }
     }
   </style>
 </head>
 <body>
-  <!-- COMPACT SINGLE-ROW HEADER -->
+  <!-- COMPACT SINGLE-ROW TOP BAR -->
   <header>
     <div class="topbar">
       <div class="brand">
@@ -497,6 +473,12 @@
       </div>
       <div class="top-controls">
         <input type="text" class="top-input" id="filterText" placeholder="Filter role, company, city..." />
+        <select class="top-select" id="filterTrack" title="Filter by Career Track">
+          <option value="all" selected>All Tracks</option>
+          <option value="rd">Industry R&amp;D</option>
+          <option value="acad">Academia / Research</option>
+          <option value="mgmt">Tech Management</option>
+        </select>
         <select class="top-select" id="filterMinMatch" title="Minimum CV Match %">
           <option value="0">≥ 0%</option>
           <option value="15">≥ 15%</option>
@@ -507,7 +489,7 @@
           <option value="60">≥ 60%</option>
           <option value="70">≥ 70%</option>
         </select>
-        <select class="top-select" id="filterView" title="Show Tables">
+        <select class="top-select" id="filterView" title="Tables Visible">
           <option value="both" selected>Local + Remote</option>
           <option value="local">Local PL Only</option>
           <option value="global">Global Remote Only</option>
@@ -539,21 +521,22 @@
           <span class="count-pill" id="localCountBadge">0</span>
           <span class="new-pill" id="localNewBadge" style="display:none;">0 new</span>
         </div>
-        <span style="font-size:0.72rem; color:var(--muted);">Gdańsk • Gdynia • Sopot • Starogard Gd. • Tczew • Swarożyn • Pruszcz Gd. • Rumia • Wejherowo • Kartuzy • Kościerzyna • Malbork</span>
+        <span style="font-size:0.7rem; color:var(--muted);">Industry R&amp;D • Universities &amp; PAN (PG, UG, IMP PAN, GUMed, IO PAN) • Tech Management</span>
       </div>
       <div class="table-wrap">
         <table>
           <colgroup>
-            <col class="c-match" /><col class="c-role" /><col class="c-comp" /><col class="c-loc" /><col class="c-src" /><col class="c-date" /><col class="c-link" /><col class="c-status" />
+            <col class="c-match" /><col class="c-track" /><col class="c-role" /><col class="c-comp" /><col class="c-loc" /><col class="c-src" /><col class="c-date" /><col class="c-link" /><col class="c-status" />
           </colgroup>
           <thead>
             <tr>
-              <th onclick="setSort('match_desc')" title="Click to sort by Match %">Match</th>
-              <th onclick="setSort('role_asc')" title="Click to sort by Role">Role</th>
-              <th onclick="setSort('company_asc')" title="Click to sort by Company">Company</th>
+              <th onclick="setSort('match_desc')" title="Sort by Match %">Match</th>
+              <th>Track</th>
+              <th onclick="setSort('role_asc')" title="Sort by Role">Role</th>
+              <th onclick="setSort('company_asc')" title="Sort by Company/Institution">Company / Inst.</th>
               <th>Location</th>
               <th>Source</th>
-              <th onclick="setSort('date_desc')" title="Click to sort by Posting Date">Date</th>
+              <th onclick="setSort('date_desc')" title="Sort by Date">Date</th>
               <th>Link</th>
               <th>Status</th>
             </tr>
@@ -568,25 +551,26 @@
       <div class="table-head">
         <div class="table-head-left">
           <span class="scope-tag tag-global">Global • Remote</span>
-          <span class="table-title">Global Remote Opportunities</span>
+          <span class="table-title">Global Remote — R&amp;D, Photonics, Academia &amp; Technical Management</span>
           <span class="count-pill" id="globalCountBadge">0</span>
           <span class="new-pill" id="globalNewBadge" style="display:none;">0 new</span>
         </div>
-        <span style="font-size:0.72rem; color:var(--muted);">Worldwide / EMEA / EU / Poland Remote</span>
+        <span style="font-size:0.7rem; color:var(--muted);">Worldwide / EMEA / EU / Poland Remote (US/UK-only excluded)</span>
       </div>
       <div class="table-wrap">
         <table>
           <colgroup>
-            <col class="c-match" /><col class="c-role" /><col class="c-comp" /><col class="c-loc" /><col class="c-src" /><col class="c-date" /><col class="c-link" /><col class="c-status" />
+            <col class="c-match" /><col class="c-track" /><col class="c-role" /><col class="c-comp" /><col class="c-loc" /><col class="c-src" /><col class="c-date" /><col class="c-link" /><col class="c-status" />
           </colgroup>
           <thead>
             <tr>
-              <th onclick="setSort('match_desc')" title="Click to sort by Match %">Match</th>
-              <th onclick="setSort('role_asc')" title="Click to sort by Role">Role</th>
-              <th onclick="setSort('company_asc')" title="Click to sort by Company">Company</th>
+              <th onclick="setSort('match_desc')" title="Sort by Match %">Match</th>
+              <th>Track</th>
+              <th onclick="setSort('role_asc')" title="Sort by Role">Role</th>
+              <th onclick="setSort('company_asc')" title="Sort by Company/Institution">Company / Inst.</th>
               <th>Work Mode / Geo</th>
               <th>Source</th>
-              <th onclick="setSort('date_desc')" title="Click to sort by Posting Date">Date</th>
+              <th onclick="setSort('date_desc')" title="Sort by Date">Date</th>
               <th>Link</th>
               <th>Status</th>
             </tr>
@@ -596,46 +580,63 @@
       </div>
     </section>
 
-    <!-- ALL OPTIONS HIDDEN IN COLLAPSIBLE DRAWERS AT THE BOTTOM -->
+    <!-- COLLAPSIBLE BOTTOM OPTIONS DRAWERS -->
     <section class="bottom-options" id="optionsAnchor">
 
-      <!-- DRAWER 1: POLISH & PHOTONICS QUICK PORTAL LAUNCHERS -->
+      <!-- DRAWER 1: ACADEMIA, RESEARCH INSTITUTES & POLISH R&D LAUNCHERS -->
       <details class="drawer">
         <summary>
-          <span>Polish Local &amp; Photonics Portals (Quick Search Launchers)</span>
-          <span class="summary-hint">Pracuj.pl • Trojmiasto.pl • SOLID.Jobs • RocketJobs • CBOP • OLX • SPIE • Optica</span>
+          <span>Academia, Research Institutes &amp; Polish R&amp;D Launchers</span>
+          <span class="summary-hint">PG • UG/ICTQT • IMP PAN • NCN • Nauka.gov.pl • EURAXESS • Intel/SK hynix/Huber+Suhner • SPIE/Optica</span>
         </summary>
         <div class="drawer-body stack">
-          <div style="font-size:0.74rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Poland — Pomorskie (Tricity &amp; Starogard Gdański)</div>
+          <div style="font-size:0.7rem; font-weight:700; color:var(--purple); text-transform:uppercase;">Pomorskie Universities, PAN Institutes &amp; Polish Science Portals</div>
           <div class="portal-links">
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/pomorskie;r,11?rd=50&kw=program%20manager%20R%26D%20optics%20laser">Pracuj.pl (Pomorskie 50 km) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://pg.edu.pl/bip/oferty-pracy">Politechnika Gdańska (BIP) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://bip.ug.edu.pl/ogloszenia_i_komunikaty/praca_na_ug">Uniwersytet Gdański &amp; ICTQT (BIP) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www.imp.gda.pl/pl/ogloszenia/oferty-pracy">IMP PAN Gdańsk (Lasers/Optics/Plasma) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www.iopan.pl/praca.html">IO PAN Sopot (Oceanology/Optics) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://bip.gumed.edu.pl/76610.html">GUMed Gdańsk (MedTech/Research) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www2.ncn.gov.pl/baza-ofert/">NCN Baza Ofert (OPUS/SONATA/Postdoc) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://bazaogloszen.nauka.gov.pl/">Baza Ogłoszeń Nauka.gov.pl (MEiN) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://lukasiewicz.gov.pl/kariera/">Sieć Badawcza Łukasiewicz ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A782">EURAXESS Poland (R2–R4) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www.fnp.org.pl/oferta-pracy/">FNP (Fundacja na rzecz Nauki Polskiej) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www.jobs.ac.uk/search/?keywords=photonics+OR+laser+OR+optics+OR+research+manager">jobs.ac.uk (UK/Remote Academia) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://academicpositions.com/find-jobs?positions=researcher,professor,postdoc&fields=physics,engineering">AcademicPositions.com ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://www.nature.com/naturecareers/jobs/physics/">Nature Careers (Physics/Optics) ↗</a>
+            <a class="portal-chip acad" target="_blank" rel="noopener" href="https://careers.cern/">CERN Careers ↗</a>
+          </div>
+
+          <div style="font-size:0.7rem; font-weight:700; color:var(--navy); text-transform:uppercase; margin-top:4px;">Pomorskie Industrial R&amp;D Hubs &amp; Polish Job Portals</div>
+          <div class="portal-links">
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/pomorskie;r,11?rd=50&kw=R%26D%20OR%20program%20manager%20OR%20optyka%20OR%20laser">Pracuj.pl (Pomorskie 50 km) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/starogard%20gda%C5%84ski;wp?rd=50">Pracuj.pl (Starogard Gd. 50 km) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://praca.trojmiasto.pl/oferty-pracy/inzynier,kierownik,manager/">Trojmiasto.pl Praca ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://solid.jobs/offers/engineering;cities=Tr%C3%B3jmiasto">SOLID.Jobs Engineering (Trójmiasto) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://solid.jobs/offers/it;cities=Tr%C3%B3jmiasto">SOLID.Jobs IT (Trójmiasto) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://solid.jobs/offers/engineering;cities=Tr%C3%B3jmiasto">SOLID.Jobs Engineering ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://rocketjobs.pl/oferty-pracy/trojmiasto">RocketJobs.pl (Trójmiasto) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://justjoin.it/job-offers/gdansk">JustJoin.it (Gdańsk) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://nofluffjobs.com/pl/trojmiasto">NoFluffJobs (Trójmiasto) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://theprotocol.it/praca/gdansk;wp">theprotocol.it (Gdańsk) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://bulldogjob.pl/companies/jobs/s/city,Gda%C5%84sk">Bulldogjob (Gdańsk) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://oferty.praca.gov.pl/portal/lista-ofert">CBOP Praca.gov.pl (PL) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://oferty.praca.gov.pl/portal/lista-ofert">CBOP Praca.gov.pl ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.olx.pl/praca/pomorskie/">OLX Praca (Pomorskie) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.aplikuj.pl/praca/pomorskie">Aplikuj.pl (Pomorskie) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.praca.pl/oferty-pracy_pomorskie.html">Praca.pl (Pomorskie) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.infopraca.pl/praca?lc=pomorskie">InfoPraca (Pomorskie) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.gowork.pl/praca/pomorskie;l">GoWork (Pomorskie) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://pl.indeed.com/jobs?q=manager+OR+R%26D+OR+in%C5%BCynier&l=Gda%C5%84sk&radius=50">Indeed PL (Gdańsk 50 km) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=R%26D%20Program%20Manager%20OR%20Photonics%20OR%20Systems%20Architect&location=Pomeranian%2C%20Poland">LinkedIn (Pomorskie) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://jobs.smartrecruiters.com/HuberSuhnerAG">Huber+Suhner (Tczew/Swarożyn/Gdańsk) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://euraxess.ec.europa.eu/jobs/search?keywords=photonics+OR+laser&country=Poland">EURAXESS Poland ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://pl.indeed.com/jobs?q=R%26D+OR+manager+OR+in%C5%BCynier&l=Gda%C5%84sk&radius=50">Indeed PL (Gdańsk 50 km) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=R%26D%20OR%20Photonics%20OR%20Program%20Manager%20OR%20Systems%20Architect&location=Pomeranian%2C%20Poland">LinkedIn (Pomorskie) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://jobs.smartrecruiters.com/HuberSuhnerAG">Huber+Suhner (Swarożyn/Tczew/Gdańsk) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://jobs.intel.com/en/search-jobs/Gdansk">Intel R&amp;D Gdańsk ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=SK%20hynix&location=Gda%C5%84sk">SK hynix R&amp;D Gdańsk ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://careers.flex.com/careers?location=Tczew">Flex (Tczew) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.polpharma.pl/kariera/">Polpharma (Starogard Gd.) ↗</a>
           </div>
-          <div style="font-size:0.74rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-top:4px;">Global Remote &amp; Photonics Specialist</div>
+
+          <div style="font-size:0.7rem; font-weight:700; color:var(--teal); text-transform:uppercase; margin-top:4px;">Global Photonics, Laser &amp; Remote R&amp;D Specialist Boards</div>
           <div class="portal-links">
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Photonics%20OR%20Laser%20OR%20Optical%20Program%20Manager&f_WT=2">LinkedIn (Global Remote) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://spiecareercenter.org/jobs/">SPIE Career Center ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://workinoptics.com/jobs">Optica WorkInOptics ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.photonics.com/Careers.aspx">Photonics.com Careers ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Photonics%20OR%20Laser%20OR%20R%26D%20Program%20Manager&f_WT=2">LinkedIn (Global Remote) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://eures.europa.eu/index_en">EURES Europe ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.laserfocusworld.com/">Laser Focus World ↗</a>
           </div>
         </div>
       </details>
@@ -643,8 +644,8 @@
       <!-- DRAWER 2: FILTERS, EXPORT, STORAGE & SCAN DIAGNOSTICS -->
       <details class="drawer" id="drawerFilters">
         <summary>
-          <span>Filters, Storage, Export &amp; Scan Diagnostics</span>
-          <span class="summary-hint" id="diagSummaryHint">CSV / JSON • Source counts • Status filters</span>
+          <span>Filters, Storage, Export &amp; Live Source Diagnostics</span>
+          <span class="summary-hint" id="diagSummaryHint">CSV / JSON • Per-source yield • Status filters</span>
         </summary>
         <div class="drawer-body stack">
           <div class="grid-4">
@@ -688,77 +689,105 @@
         </div>
       </details>
 
-      <!-- DRAWER 3: POLAND & GLOBAL LIVE SEARCH SOURCES + API KEYS -->
+      <!-- DRAWER 3: BROADENED SEARCH SOURCES (ATS + ACADEMIA + PL + GLOBAL) -->
       <details class="drawer" id="drawerSources">
         <summary>
-          <span>Search Sources (Poland Local + Global Remote) &amp; API Keys</span>
-          <span class="summary-hint">SOLID.Jobs • SmartRecruiters PL • Greenhouse PL • JustJoin • RocketJobs • NoFluff • Adzuna PL • Jooble PL</span>
+          <span>Broadened Search Sources (22+ APIs: Industry R&amp;D, Academia, ATS Boards &amp; PL Portals)</span>
+          <span class="summary-hint">Ashby • SmartRecruiters • Greenhouse • Lever • Recruitee • Workable • SOLID.Jobs • NCN/PG/UG/EURAXESS</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
             <div class="field">
-              <label for="searchKeywords">Live Search Queries (comma-separated, EN + PL)</label>
+              <label for="searchKeywords">Live Search Queries (EN + PL — R&amp;D, Photonics, Academia &amp; Tech Mgmt)</label>
               <textarea id="searchKeywords" rows="2"></textarea>
             </div>
+
             <div class="field">
-              <label>Poland Local &amp; Hybrid Sources (Free / Public APIs)</label>
+              <label>Direct Company &amp; Research Lab ATS Feeds (Zero Key, Browser CORS OK)</label>
+              <div class="checks-grid">
+                <label class="check-item"><input type="checkbox" id="srcSmartRecruiters" checked /> SmartRecruiters (PL+CERN)</label>
+                <label class="check-item"><input type="checkbox" id="srcGreenhouse" checked /> Greenhouse (R&amp;D/Photon)</label>
+                <label class="check-item"><input type="checkbox" id="srcAshby" checked /> Ashby (Deep-Tech R&amp;D)</label>
+                <label class="check-item"><input type="checkbox" id="srcLever" checked /> Lever (LiDAR/Quantum)</label>
+                <label class="check-item"><input type="checkbox" id="srcRecruitee" checked /> Recruitee (EU/PL Tech)</label>
+                <label class="check-item"><input type="checkbox" id="srcWorkable" checked /> Workable (R&amp;D Boards)</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Poland Local, Academic &amp; European Boards</label>
               <div class="checks-grid">
                 <label class="check-item"><input type="checkbox" id="srcSolidJobs" checked /> SOLID.Jobs (PL Eng/IT)</label>
-                <label class="check-item"><input type="checkbox" id="srcSmartRecruiters" checked /> SmartRecruiters (PL Cos)</label>
-                <label class="check-item"><input type="checkbox" id="srcAtsBoards" checked /> Greenhouse/Lever (PL+Opt)</label>
                 <label class="check-item"><input type="checkbox" id="srcJustJoin" checked /> JustJoin.it (PL*)</label>
                 <label class="check-item"><input type="checkbox" id="srcRocketJobs" checked /> RocketJobs.pl (PL*)</label>
                 <label class="check-item"><input type="checkbox" id="srcNoFluff" checked /> NoFluffJobs (PL*)</label>
                 <label class="check-item"><input type="checkbox" id="srcTheMuse" checked /> The Muse (PL + Remote)</label>
                 <label class="check-item"><input type="checkbox" id="srcArbeitnow" checked /> Arbeitnow (EU / PL)</label>
+                <label class="check-item"><input type="checkbox" id="srcRssFeeds" checked /> Academic RSS Feeds (via rss2json)</label>
               </div>
             </div>
+
             <div class="field">
-              <label>Global Remote Sources (Free / Zero Key)</label>
+              <label>Global Remote Tech &amp; R&amp;D Boards (Zero Key)</label>
               <div class="checks-grid">
                 <label class="check-item"><input type="checkbox" id="srcRemotive" checked /> Remotive</label>
                 <label class="check-item"><input type="checkbox" id="srcHimalayas" checked /> Himalayas Search</label>
                 <label class="check-item"><input type="checkbox" id="srcRemoteOK" checked /> RemoteOK</label>
-                <label class="check-item"><input type="checkbox" id="srcJobicy" checked /> Jobicy (EU + Global)</label>
+                <label class="check-item"><input type="checkbox" id="srcJobicy" checked /> Jobicy (EU + Eng)</label>
                 <label class="check-item"><input type="checkbox" id="srcWfhAlert" checked /> WFH Alert</label>
               </div>
-              <span style="font-size:0.72rem; color:var(--muted);">*JustJoin.it, RocketJobs.pl &amp; NoFluffJobs may be blocked by browser CORS; they run natively in the GitHub Actions Python scanner.</span>
+              <span style="font-size:0.71rem; color:var(--muted);">*Polish boards (NCN, PG BIP, UG BIP, IMP PAN, Nauka.gov.pl, EURAXESS, JustJoin, RocketJobs, NoFluff) run without CORS blocks in the GitHub Actions Python scanner and auto-populate <code>./jobs.json</code>.</span>
             </div>
           </div>
 
           <div class="stack">
             <div class="field">
-              <label for="atsSmartSlugs">SmartRecruiters Slugs (Tricity/Poland &amp; Photonics Employers)</label>
+              <label for="atsSmartSlugs">SmartRecruiters Slugs (PL/Pomorskie R&amp;D + CERN/Labs)</label>
               <input type="text" id="atsSmartSlugs" />
             </div>
             <div class="field">
-              <label for="atsGreenhouseSlugs">Greenhouse Slugs (Gdańsk Tech + Photonics/Quantum)</label>
+              <label for="atsGreenhouseSlugs">Greenhouse Slugs (Gdańsk Tech + Photonics/Quantum/LiDAR/Defense)</label>
               <input type="text" id="atsGreenhouseSlugs" />
             </div>
             <div class="field">
-              <label for="atsLeverSlugs">Lever Slugs</label>
-              <input type="text" id="atsLeverSlugs" />
+              <label for="atsAshbySlugs">Ashby Slugs (Deep-Tech, Robotics, AI/Hardware R&amp;D)</label>
+              <input type="text" id="atsAshbySlugs" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="field">
+                <label for="atsLeverSlugs">Lever Slugs</label>
+                <input type="text" id="atsLeverSlugs" />
+              </div>
+              <div class="field">
+                <label for="atsRecruiteeSlugs">Recruitee Slugs (EU/PL)</label>
+                <input type="text" id="atsRecruiteeSlugs" />
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="field">
+                <label for="atsWorkableSlugs">Workable Slugs (R&amp;D)</label>
+                <input type="text" id="atsWorkableSlugs" />
+              </div>
+              <div class="field">
+                <label for="atsPersonioSlugs">Personio Slugs (DACH/EU — Cron)</label>
+                <input type="text" id="atsPersonioSlugs" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="customRssUrls">Academic &amp; Photonics RSS Feed URLs (one per line — parsed via rss2json / Python)</label>
+              <textarea id="customRssUrls" rows="2"></textarea>
             </div>
             <div class="info-box">
               <strong>Optional Free Poland Aggregator Keys (Deep Pomorskie 50 km):</strong>
               <a href="https://developer.adzuna.com/" target="_blank" rel="noopener">Adzuna PL</a> &amp;
-              <a href="https://pl.jooble.org/api/about" target="_blank" rel="noopener">Jooble PL</a> (keys stay in your browser).
+              <a href="https://pl.jooble.org/api/about" target="_blank" rel="noopener">Jooble PL</a>.
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <div class="field">
-                <label for="adzunaAppId">Adzuna PL App ID</label>
-                <input type="text" id="adzunaAppId" placeholder="Optional" />
-              </div>
-              <div class="field">
-                <label for="adzunaAppKey">Adzuna PL App Key</label>
-                <input type="password" id="adzunaAppKey" placeholder="Optional" />
-              </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+              <div class="field"><label for="adzunaAppId">Adzuna ID</label><input type="text" id="adzunaAppId" placeholder="Optional" /></div>
+              <div class="field"><label for="adzunaAppKey">Adzuna Key</label><input type="password" id="adzunaAppKey" placeholder="Optional" /></div>
+              <div class="field"><label for="jooblePlKey">Jooble PL Key</label><input type="password" id="jooblePlKey" placeholder="Optional" /></div>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <div class="field">
-                <label for="jooblePlKey">Jooble Poland API Key</label>
-                <input type="password" id="jooblePlKey" placeholder="Optional" />
-              </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end;">
               <div class="field">
                 <label for="autoInterval">Browser Auto-Refresh</label>
                 <select id="autoInterval">
@@ -768,19 +797,19 @@
                   <option value="1440">Every 24 hours</option>
                 </select>
               </div>
-            </div>
-            <div class="inline-actions">
-              <button class="btn btn-primary" id="btnSaveSettings">Save Sources &amp; Settings</button>
+              <div class="inline-actions">
+                <button class="btn btn-primary" id="btnSaveSettings">Save Sources &amp; Settings</button>
+              </div>
             </div>
           </div>
         </div>
       </details>
 
-      <!-- DRAWER 4: MY CV & MATCH ENGINE -->
+      <!-- DRAWER 4: MY CV & R&D / ACADEMIA / MGMT MATCH ENGINE -->
       <details class="drawer">
         <summary>
-          <span>My CV Profile, Match % Keywords &amp; Pomorskie Radius</span>
-          <span class="summary-hint">Dr. Rafal Cieslak • 50 km around Tricity &amp; Starogard Gdański</span>
+          <span>My CV Profile, Match % Keywords (R&amp;D + Academia + Tech Mgmt) &amp; Pomorskie Radius</span>
+          <span class="summary-hint">Dr. Rafal Cieslak • 50 km Tricity &amp; Starogard Gdański • EN + PL keywords</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
@@ -806,19 +835,19 @@
           </div>
           <div class="stack">
             <div class="field">
-              <label for="kwDomain">1. Photonics, Optics &amp; Hardware (40%)</label>
+              <label for="kwDomain">1. Photonics, Physics, Optics &amp; Deep-Tech Hardware (40%)</label>
               <textarea id="kwDomain" rows="2"></textarea>
             </div>
             <div class="field">
-              <label for="kwLeadership">2. R&amp;D, Program &amp; Architecture Leadership (30%)</label>
+              <label for="kwLeadership">2. R&amp;D, Academia &amp; Technical Management Roles (30%)</label>
               <textarea id="kwLeadership" rows="2"></textarea>
             </div>
             <div class="field">
-              <label for="kwExecution">3. Industrialization, IP &amp; Delivery (20%)</label>
+              <label for="kwExecution">3. Industrialization, Grants, IP &amp; Tech Transfer (20%)</label>
               <textarea id="kwExecution" rows="2"></textarea>
             </div>
             <div class="field">
-              <label for="kwSeniority">4. Seniority &amp; Credentials (10%)</label>
+              <label for="kwSeniority">4. Seniority, PhD &amp; Academic Credentials (10%)</label>
               <textarea id="kwSeniority" rows="2"></textarea>
             </div>
             <div class="field">
@@ -829,45 +858,30 @@
         </div>
       </details>
 
-      <!-- DRAWER 5: EMAIL ALERTS & GITHUB 24/7 CRON AUTOMATION -->
+      <!-- DRAWER 5: EMAIL ALERTS & GITHUB ACTIONS 24/7 CRON (INCL. POLISH ACADEMIA SCRAPERS) -->
       <details class="drawer">
         <summary>
-          <span>Email Notifications &amp; GitHub Actions 24/7 Scheduled Scanner</span>
-          <span class="summary-hint">Daily automatic scan (incl. JustJoin, RocketJobs, NoFluff, SOLID.Jobs, SmartRecruiters) + Gmail alerts</span>
+          <span>Email Alerts &amp; GitHub Actions 24/7 Cron (Auto-Scrapes NCN, PG, UG, IMP PAN, EURAXESS &amp; All Industry APIs)</span>
+          <span class="summary-hint">Daily unattended run + automatic jobs.json sync + Gmail alerts</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
             <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-              <div class="field">
-                <label for="alertEmail">Alert Email</label>
-                <input type="email" id="alertEmail" value="cieslak.rafal@gmail.com" />
-              </div>
-              <div class="field">
-                <label for="alertThreshold">Min Alert %</label>
-                <input type="number" id="alertThreshold" min="10" max="95" step="5" value="60" />
-              </div>
+              <div class="field"><label for="alertEmail">Alert Email</label><input type="email" id="alertEmail" value="cieslak.rafal@gmail.com" /></div>
+              <div class="field"><label for="alertThreshold">Min Alert %</label><input type="number" id="alertThreshold" min="10" max="95" step="5" value="55" /></div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
-              <div class="field">
-                <label for="emailjsService">EmailJS Service</label>
-                <input type="text" id="emailjsService" placeholder="Optional" />
-              </div>
-              <div class="field">
-                <label for="emailjsTemplate">EmailJS Template</label>
-                <input type="text" id="emailjsTemplate" placeholder="Optional" />
-              </div>
-              <div class="field">
-                <label for="emailjsKey">EmailJS Key</label>
-                <input type="text" id="emailjsKey" placeholder="Optional" />
-              </div>
+              <div class="field"><label for="emailjsService">EmailJS Service</label><input type="text" id="emailjsService" placeholder="Optional" /></div>
+              <div class="field"><label for="emailjsTemplate">EmailJS Template</label><input type="text" id="emailjsTemplate" placeholder="Optional" /></div>
+              <div class="field"><label for="emailjsKey">EmailJS Key</label><input type="text" id="emailjsKey" placeholder="Optional" /></div>
             </div>
             <div class="inline-actions">
               <button class="btn btn-primary" id="btnSaveEmail">Save Email Settings</button>
               <button class="btn btn-teal" id="btnTestEmail">Send / Draft Alert</button>
             </div>
             <div class="info-box">
-              <strong>GitHub Actions Setup (24/7 Free Cron + Email + Full PL Boards):</strong>
-              Place <code>daily-job-search.yml</code> in <code>.github/workflows/</code> and <code>job_scanner.py</code> in <code>scripts/</code>. Add GitHub Secrets: <code>SMTP_USER</code>, <code>SMTP_PASS</code> (Gmail App Password), <code>ALERT_EMAIL</code>, and optionally <code>ADZUNA_APP_ID</code>, <code>ADZUNA_APP_KEY</code>, <code>JOOBLE_PL_KEY</code>.
+              <strong>GitHub Actions 24/7 Automation (Unlocks Academia + Full Poland):</strong>
+              Save <code>daily-job-search.yml</code> to <code>.github/workflows/</code> and <code>job_scanner.py</code> to <code>scripts/</code>. Add repo Secrets: <code>SMTP_USER</code>, <code>SMTP_PASS</code> (Gmail App Password), <code>ALERT_EMAIL</code>, plus optional <code>ADZUNA_APP_ID</code>, <code>ADZUNA_APP_KEY</code>, <code>JOOBLE_PL_KEY</code>. The Python scanner directly scrapes <strong>NCN Baza Ofert</strong>, <strong>Baza Ogłoszeń Nauka.gov.pl</strong>, <strong>Politechnika Gdańska BIP</strong>, <strong>Uniwersytet Gdański BIP (incl. ICTQT)</strong>, <strong>IMP PAN Gdańsk</strong>, <strong>EURAXESS Poland</strong>, <strong>jobs.ac.uk RSS</strong>, plus all Industry ATS &amp; Polish/Global boards!
             </div>
             <div class="inline-actions">
               <button class="btn btn-primary" id="btnDlWorkflow">Download daily-job-search.yml</button>
@@ -875,7 +889,7 @@
             </div>
           </div>
           <div class="stack">
-            <label style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--muted);">Workflow Preview (.github/workflows/daily-job-search.yml)</label>
+            <label style="font-size:0.68rem; font-weight:700; text-transform:uppercase; color:var(--muted);">Workflow Preview (.github/workflows/daily-job-search.yml)</label>
             <pre class="code-block" id="previewWorkflow"></pre>
           </div>
         </div>
@@ -888,31 +902,16 @@
   <div class="modal-backdrop" id="manualModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>Add Job Offer Manually (Auto-Scored)</h3>
+        <h3>Add Job Offer Manually (Auto-Scored &amp; Track-Tagged)</h3>
         <button class="close-btn" id="btnCloseModal">&times;</button>
       </div>
       <div class="stack">
-        <div class="field">
-          <label for="mRole">Role *</label>
-          <input type="text" id="mRole" placeholder="e.g., Senior R&D Program Manager — Optical Systems" />
-        </div>
-        <div class="field">
-          <label for="mCompany">Company *</label>
-          <input type="text" id="mCompany" placeholder="e.g., Huber+Suhner / Graphcore / VIGO Photonics" />
-        </div>
-        <div class="field">
-          <label for="mUrl">Direct Link *</label>
-          <input type="url" id="mUrl" placeholder="https://..." />
-        </div>
+        <div class="field"><label for="mRole">Role *</label><input type="text" id="mRole" placeholder="e.g., Adiunkt / Principal Photonics Scientist / R&D Program Manager" /></div>
+        <div class="field"><label for="mCompany">Company / University / Institute *</label><input type="text" id="mCompany" placeholder="e.g., Politechnika Gdańska / IMP PAN / Huber+Suhner / Intel" /></div>
+        <div class="field"><label for="mUrl">Direct Link *</label><input type="url" id="mUrl" placeholder="https://..." /></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div class="field">
-            <label for="mSource">Source Portal</label>
-            <input type="text" id="mSource" placeholder="Pracuj.pl / Trojmiasto.pl / LinkedIn" />
-          </div>
-          <div class="field">
-            <label for="mDate">Posting Date</label>
-            <input type="text" id="mDate" />
-          </div>
+          <div class="field"><label for="mSource">Source Portal</label><input type="text" id="mSource" placeholder="NCN / PG BIP / Pracuj.pl / SPIE" /></div>
+          <div class="field"><label for="mDate">Posting Date</label><input type="text" id="mDate" /></div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <div class="field">
@@ -922,15 +921,9 @@
               <option value="global">Global — Remote</option>
             </select>
           </div>
-          <div class="field">
-            <label for="mLocation">Location</label>
-            <input type="text" id="mLocation" placeholder="Gdańsk / Tczew / Starogard Gd. / Remote" />
-          </div>
+          <div class="field"><label for="mLocation">Location</label><input type="text" id="mLocation" placeholder="Gdańsk / Tczew / Starogard Gd. / Remote" /></div>
         </div>
-        <div class="field">
-          <label for="mDesc">Key Requirements (for Match % estimation)</label>
-          <textarea id="mDesc" rows="3" placeholder="Paste summary or requirements..."></textarea>
-        </div>
+        <div class="field"><label for="mDesc">Key Requirements / Grant / Research Topic</label><textarea id="mDesc" rows="3" placeholder="Paste summary or requirements..."></textarea></div>
         <div class="inline-actions" style="justify-content:flex-end;">
           <button class="btn btn-outline" id="btnCancelModal">Cancel</button>
           <button class="btn btn-primary" id="btnSaveManual">Score &amp; Add</button>
@@ -941,50 +934,59 @@
 
   <script>
     // =========================================================================
-    // 1. DEFAULT PROFILE, POLAND LOCAL SOURCES & POMORSKIE GEO-ANCHORS
+    // 1. DEFAULT PROFILE (R&D Industry + Academia + Tech Management, EN + PL)
     // =========================================================================
     const DEFAULT_PROFILE = {
       name: "Dr. Rafal Cieslak",
       email: "cieslak.rafal@gmail.com",
       cvFileLink: "Dr_Rafal_Cieslak_CV.docx",
       radiusKm: 50,
-      alertThreshold: 60,
-      cvText: `Dr. Rafal Cieslak — PhD Optoelectronics, Technical Project Lead, Program Manager Pre-Development, System Architect.
-15+ years experience bridging frontier photonics research and commercial product industrialization.
-Hilti Group (Business Unit Measuring, Oct 2015–Present): Technical Project Lead (Jun 2022–Present), Program Manager Pre-Development (Jan 2019–May 2022), System Architect Range Meter (Oct 2015–Dec 2018).
-Led multidisciplinary teams of 4–15 specialists, €0.2M–€5M budgets, laser distance meters, optical positioning systems, technology scouting, feasibility studies, TTM industrialization, DFM, global manufacturing plants, external R&D partners, Business Unit IP portfolio strategy, competitor patent analysis, Laser Safety Officer.
-Spectra-Physics / MKS Instruments / High Q Laser (Jun 2012–Sep 2015): R&D Laser Scientist & Project Leader, €4M 12-person program delivering OEM femtosecond fiber laser amplifier for ophthalmic medical surgery and micromachining.
-University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licensed to Laser Quantum) & EP4031901B1, 15 publications (108+ citations). MSc Applied Physics/Optoelectronics, Warsaw University of Technology. PMP trained.`,
+      alertThreshold: 55,
+      cvText: `Dr. Rafal Cieslak — PhD Optoelectronics (University of Southampton ORC), MSc Applied Physics/Optoelectronics (Warsaw University of Technology).
+15+ years across frontier photonics research (industry & academia), R&D program management, and systems architecture.
+Hilti Group (Oct 2015–Present): Technical Project Lead (Jun 2022–Present), Program Manager Pre-Development (Jan 2019–May 2022), System Architect Range Meter (Oct 2015–Dec 2018). Budgets €0.2M–€5M, teams 4–15, laser distance meters, optical positioning, technology scouting, applied research coordination, feasibility-to-TTM industrialization, DFM, global plants, Business Unit IP portfolio strategy, Laser Safety Officer.
+Spectra-Physics / MKS Instruments / High Q Laser (Jun 2012–Sep 2015): R&D Laser Scientist & Project Leader, €4M 12-person program delivering OEM femtosecond fiber laser amplifier for ophthalmic surgery & micromachining.
+University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DPSS, ASE, nonlinear frequency conversion, patent US9627839B2 (licensed to Laser Quantum, 47 citations), EP4031901B1, 15 publications (108+ citations; Optics Letters, IEEE TIM, CLEO).`,
       keywords: {
-        domain: "photonics, laser, optics, optical, optoelectronics, fiber laser, fiber optic, ultrafast, femtosecond, metrology, lidar, sensor, sensing, imaging, range meter, rangefinder, positioning, laser safety, semiconductor, medtech, medical device, instrumentation, physics, electro-optics, hardware, mechatronics, embedded, electronics, quantum, spectroscopy, microscopy, optyka, fotonika, elektronika, światłowod, pomiarow, automatyk",
-        leadership: "program manager, technical project lead, project leader, project manager, kierownik projektu, kierownik r&d, kierownik b+r, pre-development, r&d, b+r, research and development, systems architect, system architect, architekt, systems engineer, system engineering, engineering manager, head of, director, dyrektor, principal, technical lead, product development, portfolio, technology scouting, innovation",
-        execution: "industrialization, industrializacja, time-to-market, ttm, dfm, manufacturing, produkcja, wdrożeni, oem, prototyping, prototyp, feasibility, roadmap, roadmapping, pmp, prince2, requirements engineering, stakeholder, risk management, supplier, vendor, patent, intellectual property, ip strategy, technology transfer, commercialization, cross-functional, multidisciplinary, ramp-up",
-        seniority: "phd, doktorat, doctorate, senior, starszy, lead, staff, budget, budżet, international, global, multidisciplinary, cross-functional, architecture, strategy"
+        domain: "photonics, laser, optics, optical, optoelectronics, fiber laser, fiber optic, ultrafast, femtosecond, metrology, lidar, sensor, sensing, imaging, range meter, rangefinder, positioning, laser safety, semiconductor, medtech, medical device, instrumentation, physics, physicist, electro-optics, hardware, mechatronics, embedded, electronics, quantum, spectroscopy, microscopy, plasma, photon, semiconductor, optyka, fotonika, fizyk, fizyka, elektronika, światłowod, pomiarow, automatyk, nanotechnologi, kwantow",
+        leadership: "r&d, b+r, research and development, research scientist, principal scientist, chief scientist, research engineer, research fellow, postdoc, post-doc, postdoctoral, adiunkt, assistant professor, associate professor, professor, profesor, principal investigator, group leader, lab manager, laboratory manager, kierownik laboratorium, kierownik b+r, kierownik r&d, program manager, technical project lead, project leader, project manager, kierownik projektu, pre-development, systems architect, system architect, architekt, systems engineer, engineering manager, head of, director, dyrektor, vp engineering, cto, principal, technical lead, product development, portfolio, technology scouting, innovation",
+        execution: "industrialization, industrializacja, time-to-market, ttm, dfm, manufacturing, produkcja, wdrożeni, oem, prototyping, prototyp, feasibility, roadmap, roadmapping, pmp, prince2, requirements engineering, stakeholder, risk management, supplier, vendor, patent, intellectual property, ip strategy, technology transfer, transfer technologii, commercialization, komercjalizacja, grant, horizon europe, msca, erc, ncn, opus, sonata, badawczo-rozwojow, badawcz, naukow, cross-functional, multidisciplinary, ramp-up",
+        seniority: "phd, doktorat, doktor, doctorate, habilitacja, senior, starszy, lead, staff, principal, budget, budżet, international, global, multidisciplinary, cross-functional, architecture, strategy, publications"
       }
     };
 
     const DEFAULT_CFG = {
       profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
-      searchKeywords: "program manager, project manager, technical project lead, systems architect, photonics, laser, optical, R&D manager, hardware, engineering manager, kierownik projektu",
+      searchKeywords: "R&D, research scientist, photonics, laser, optical, physics, quantum, hardware, program manager, engineering manager, systems architect, technical project lead, postdoc, kierownik R&D, kierownik projektu",
       enabledSources: {
-        solidjobs: true,
         smartrecruiters: true,
-        ats: true,
+        greenhouse: true,
+        ashby: true,
+        lever: true,
+        recruitee: true,
+        workable: true,
+        solidjobs: true,
         justjoin: true,
         rocketjobs: true,
         nofluff: true,
         themuse: true,
         arbeitnow: true,
+        rssfeeds: true,
         remotive: true,
         himalayas: true,
         remoteok: true,
         jobicy: true,
         wfhalert: true
       },
-      // Major employers active in Pomorskie (Swarożyn/Tczew/Gdańsk/Gdynia), Poland & Photonics
-      atsSmartSlugs: "HuberSuhnerAG, BoschGroup, InPost, AlterSolutions, Siemens, ZF, Nokia, Aptiv, Jabil",
-      atsGreenhouseSlugs: "graphcore, dynatrace, speechify, ionq, psiquantum, lightmatter, gitlab",
-      atsLeverSlugs: "aeva, rigetti",
+      // Direct ATS slugs (Industry R&D + Pomorskie/Poland Employers + Research Labs)
+      atsSmartSlugs: "HuberSuhnerAG, CERN, BoschGroup, Siemens, ZF, Nokia, Aptiv, Jabil, Eurofins, ABB, Northvolt, Alstom, InPost, AlterSolutions",
+      atsGreenhouseSlugs: "graphcore, dynatrace, ionq, psiquantum, lightmatter, xanadu, quantinuum, luminar, ouster, star-catcher, spacex, anduril, anthropic, gitlab, canonical, speechify",
+      atsAshbySlugs: "shieldai, figureai, dustyrobotics, physicalintelligence, cohere, perplexity, linear, notion, deel",
+      atsLeverSlugs: "aeva, rigetti, zoox, palantir",
+      atsRecruiteeSlugs: "satrev, tooploox, netguru, stxnext, 10clouds",
+      atsWorkableSlugs: "cambridge-quantum, orca-computing, nu-quantum",
+      atsPersonioSlugs: "tobtica, menlosystems, attocube, nktphotonics, quanscient",
+      customRssUrls: "https://www.jobs.ac.uk/jobs/physics/?format=rss\nhttps://www.jobs.ac.uk/jobs/engineering-and-technology/?format=rss",
       autoInterval: 0,
       adzunaAppId: "",
       adzunaAppKey: "",
@@ -995,7 +997,6 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       lastRun: null
     };
 
-    // Anchors: Tricity (Gdańsk, Gdynia, Sopot) + Starogard Gdański
     const LOCAL_ANCHORS = [
       { name: "Gdańsk", lat: 54.3520, lon: 18.6466 },
       { name: "Gdynia", lat: 54.5189, lon: 18.5305 },
@@ -1003,7 +1004,6 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       { name: "Starogard Gdański", lat: 53.9675, lon: 18.5261 }
     ];
 
-    // Expanded Pomorskie + Major Polish Cities (exact Haversine radius check)
     const POLISH_CITIES = [
       { names: ["gdansk", "gdańsk", "danzig"], lat: 54.3520, lon: 18.6466 },
       { names: ["gdynia"], lat: 54.5189, lon: 18.5305 },
@@ -1048,7 +1048,6 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       { names: ["straszyn"], lat: 54.2683, lon: 18.5677 },
       { names: ["kowale"], lat: 54.3127, lon: 18.5637 },
       { names: ["pomorskie", "pomerania", "pomeranian"], lat: 54.3520, lon: 18.6466 },
-      // Cities outside ~50 km (explicitly excluded if non-remote)
       { names: ["elblag", "elbląg"], lat: 54.1522, lon: 19.4088 },
       { names: ["lebork", "lębork"], lat: 54.5392, lon: 17.7501 },
       { names: ["slupsk", "słupsk"], lat: 54.4641, lon: 17.0285 },
@@ -1063,19 +1062,17 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       { names: ["szczecin"], lat: 53.4285, lon: 14.5528 },
       { names: ["lublin"], lat: 51.2465, lon: 22.5684 },
       { names: ["rzeszow", "rzeszów"], lat: 50.0412, lon: 21.9991 },
-      { names: ["gliwice"], lat: 50.2945, lon: 18.6714 }
+      { names: ["gliwice"], lat: 50.2945, lon: 18.6714 },
+      { names: ["bialystok", "białystok"], lat: 53.1325, lon: 23.1688 }
     ];
 
     // =========================================================================
     // 2. PERSISTENT STATE
     // =========================================================================
     const STORAGE_KEY_JOBS = "jobscout_rafal_jobs_v1";
-    const STORAGE_KEY_CFG = "jobscout_rafal_cfg_v2";
+    const STORAGE_KEY_CFG = "jobscout_rafal_cfg_v3";
 
-    let state = {
-      jobs: [],
-      cfg: JSON.parse(JSON.stringify(DEFAULT_CFG))
-    };
+    let state = { jobs: [], cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)) };
     let autoTimerHandle = null;
 
     function loadState() {
@@ -1085,20 +1082,21 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           state.jobs = JSON.parse(savedJobs).filter(j =>
             !j.isDemo && !/\(demo\)/i.test(j.company || "") && !/\(demo\)/i.test(j.source || "")
           );
+          // Backfill track classification on older stored items
+          state.jobs.forEach(j => { if (!j.track) j.track = classifyTrack(j); });
         }
-      } catch (e) { console.warn("localStorage jobs err", e); }
+      } catch (e) { console.warn("jobs load err", e); }
 
       try {
-        const savedCfg = localStorage.getItem(STORAGE_KEY_CFG) || localStorage.getItem("jobscout_rafal_cfg_v1");
+        const savedCfg = localStorage.getItem(STORAGE_KEY_CFG) || localStorage.getItem("jobscout_rafal_cfg_v2");
         if (savedCfg) {
           const parsed = JSON.parse(savedCfg);
           state.cfg = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_CFG)), parsed);
           state.cfg.profile = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_PROFILE)), parsed.profile || {});
           state.cfg.profile.keywords = Object.assign({}, DEFAULT_PROFILE.keywords, (parsed.profile && parsed.profile.keywords) || {});
           state.cfg.enabledSources = Object.assign({}, DEFAULT_CFG.enabledSources, parsed.enabledSources || {});
-          if (!state.cfg.atsSmartSlugs) state.cfg.atsSmartSlugs = DEFAULT_CFG.atsSmartSlugs;
         }
-      } catch (e) { console.warn("localStorage cfg err", e); }
+      } catch (e) { console.warn("cfg load err", e); }
       saveState();
     }
 
@@ -1108,13 +1106,11 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     }
 
     // =========================================================================
-    // 3. GEOGRAPHIC CLASSIFIER (Haversine <= Radius km around Tricity/Starogard)
+    // 3. GEOGRAPHIC & CAREER TRACK CLASSIFIERS (Local PL vs Global | R&D / ACAD / MGMT)
     // =========================================================================
     function haversineKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const toRad = d => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
+      const R = 6371, toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return 2 * R * Math.asin(Math.sqrt(a));
     }
@@ -1132,9 +1128,21 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
     }
 
+    function classifyTrack(job) {
+      const hay = normalizeStr(`${job.title || ""} ${job.company || ""} ${job.source || ""} ${(job.tags || []).join(" ")} ${(job.description || "").slice(0, 400)}`);
+      const acadRx = /\b(postdoc|post-doc|postdoctoral|adiunkt|asystent badawczy|professor|profesor|lecturer|research fellow|principal investigator|university|uniwersytet|politechnika|instytut|institute|pan\b|ncn\b|euraxess|jobs\.ac\.uk|nauka\.gov|ictqt|gumed|cern|academic|faculty|wydzial|katedra|opus|sonata|msca|erc\b|stypendysta|doktorant)\b/i;
+      const rdRx = /\b(r&d|b\+r|research|scientist|naukowiec|badawcz|photonics|fotonik|laser|optic|optyk|physics|fizyk|quantum|kwant|lidar|sensor|semiconductor|hardware|embedded|metrology|spectros|microscop|mechatronic|robotics|algorithm|prototype|pre-development|laboratory|laboratorium|electro-optic|fiber optic|swiatlowod)\b/i;
+      const mgmtRx = /\b(program manager|project manager|project lead|kierownik|engineering manager|head of|director|dyrektor|vp |cto|chief|architect|architekt|principal|portfolio|product manager|delivery manager|team lead|tech lead)\b/i;
+
+      if (acadRx.test(hay)) return "acad";
+      if (rdRx.test(hay)) return "rd";
+      if (mgmtRx.test(hay)) return "mgmt";
+      return "rd";
+    }
+
     function classifyJobScope(job) {
       const radiusKm = Number(state.cfg.profile.radiusKm) || 50;
-      const locRaw = `${job.location || ""} ${job.title || ""}`;
+      const locRaw = `${job.location || ""} ${job.title || ""} ${job.company || ""}`;
       const locNorm = normalizeStr(locRaw);
       const isExplicitRemote = Boolean(job.remote) ||
         /\b(remote|worldwide|work from anywhere|anywhere|flexible \/ remote|global remote|emea remote|eu remote|europe remote|zdalnie|praca zdalna|fully remote)\b/i.test(locRaw);
@@ -1145,6 +1153,12 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           job.distanceNote = dist.km < 3 ? dist.anchor : `${Math.round(dist.km)}km ${dist.anchor}`;
           return "local";
         }
+      }
+
+      // Recognize Pomorskie universities/institutes directly by name
+      if (/\b(politechnika gdanska|gdansk tech|gdansk university|uniwersytet gdanski|imp pan|io pan|gumed|ictqt|polpharma)\b/i.test(locNorm)) {
+        job.distanceNote = "Pomorskie";
+        return "local";
       }
 
       for (const city of POLISH_CITIES) {
@@ -1170,7 +1184,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     }
 
     // =========================================================================
-    // 4. CV MATCH % SCORING ENGINE
+    // 4. CV MATCH % SCORING ENGINE (R&D + Academia + Technical Management)
     // =========================================================================
     function parseKwList(str) {
       return (str || "").split(/[,;\n]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
@@ -1204,24 +1218,24 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       const execHits = matchKeywordsInText(bodyLower, execList);
       const senHits = matchKeywordsInText(bodyLower, senList);
 
-      const domainScore = Math.min(40, Math.round(40 * (1 - Math.exp(-domainHits.length / 2.6))));
-      const leadScore = Math.min(30, Math.round(30 * (1 - Math.exp(-leadHits.length / 2.2))));
-      const execScore = Math.min(20, Math.round(20 * (1 - Math.exp(-execHits.length / 2.5))));
+      const domainScore = Math.min(40, Math.round(40 * (1 - Math.exp(-domainHits.length / 2.5))));
+      const leadScore = Math.min(30, Math.round(30 * (1 - Math.exp(-leadHits.length / 2.1))));
+      const execScore = Math.min(20, Math.round(20 * (1 - Math.exp(-execHits.length / 2.4))));
       const senScore = Math.min(10, Math.round(10 * (1 - Math.exp(-senHits.length / 1.8))));
 
       let titleBoost = 0;
       const titleDomainHits = matchKeywordsInText(titleLower, domainList);
       const titleLeadHits = matchKeywordsInText(titleLower, leadList);
-      if (titleDomainHits.length > 0) titleBoost += 8;
+      if (titleDomainHits.length > 0) titleBoost += 9;
       if (titleLeadHits.length > 0) titleBoost += 7;
-      titleBoost = Math.min(14, titleBoost);
+      titleBoost = Math.min(15, titleBoost);
 
       let penalty = 0;
-      if (/\b(intern|internship|staż|praktyk|junior|młodszy|entry[- ]level|account executive|sales representative|przedstawiciel handlowy|customer support|social media|recruiter|rekruter|copywriter|bookkeeper|księgow|graphic designer|sdr|bdr|nurse|cashier|kasjer|magazynier|sprzedawca|kierowca)\b/i.test(titleLower)) {
+      if (/\b(intern|internship|staż|praktyk|student|doktorant|phd student|junior|młodszy|entry[- ]level|account executive|sales representative|przedstawiciel handlowy|customer support|social media|recruiter|rekruter|copywriter|bookkeeper|księgow|graphic designer|sdr|bdr|nurse|cashier|kasjer|magazynier|sprzedawca|kierowca)\b/i.test(titleLower)) {
         penalty = 24;
       }
 
-      let total = Math.max(5, Math.min(98, Math.round(domainScore + leadScore + execScore + senScore + titleBoost - penalty)));
+      const total = Math.max(5, Math.min(98, Math.round(domainScore + leadScore + execScore + senScore + titleBoost - penalty)));
       return {
         score: total,
         breakdown: {
@@ -1229,15 +1243,14 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           leadership: { score: leadScore, max: 30, hits: leadHits },
           execution: { score: execScore, max: 20, hits: execHits },
           seniority: { score: senScore, max: 10, hits: senHits },
-          titleBoost,
-          penalty
+          titleBoost, penalty
         },
         matchedTags: [...new Set([...titleDomainHits, ...titleLeadHits, ...domainHits, ...leadHits, ...execHits])].slice(0, 6)
       };
     }
 
     // =========================================================================
-    // 5. EXPANDED POLAND + GLOBAL LIVE SEARCH CONNECTORS (15 Sources)
+    // 5. BROADENED LIVE SEARCH CONNECTORS (20+ Sources)
     // =========================================================================
     function makeJobId(job) {
       const key = `${normalizeStr(job.url || "")}|${normalizeStr(job.company)}|${normalizeStr(job.title)}`;
@@ -1256,19 +1269,19 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       return (html || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
     }
 
-    function getUserQueries(maxN = 6) {
+    function getUserQueries(maxN = 7) {
       const list = parseKwList(state.cfg.searchKeywords);
-      return (list.length ? list : ["program manager", "hardware", "optics", "laser", "engineering manager"]).slice(0, maxN);
+      return (list.length ? list : ["R&D", "research scientist", "photonics", "laser", "program manager", "hardware", "engineering manager"]).slice(0, maxN);
     }
 
-    async function fetchWithTimeout(url, opts = {}, ms = 14000) {
+    async function fetchWithTimeout(url, opts = {}, ms = 12000) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), ms);
       try { return await fetch(url, Object.assign({}, opts, { signal: ctrl.signal })); }
       finally { clearTimeout(timer); }
     }
 
-    // 1. Repo ./jobs.json (populated by GitHub Actions)
+    // 1. Repo ./jobs.json (populated by GitHub Actions — incl. NCN, PG, UG, IMP PAN, Nauka.gov.pl, EURAXESS!)
     async function fetchRepoJobsJson() {
       const res = await fetchWithTimeout("./jobs.json?ts=" + Date.now(), {}, 5000);
       if (!res.ok) throw new Error("No jobs.json");
@@ -1284,68 +1297,23 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
         lat: j.lat, lon: j.lon,
         remote: Boolean(j.remote),
         scopeOverride: j.scope || null,
+        trackOverride: j.track || null,
         description: stripHtml(j.description || ""),
         tags: j.tags || []
       }));
     }
 
-    // 2. SOLID.Jobs Official Public API (Poland — Engineering, IT, Other — Zero API Key, Browser CORS OK!)
-    async function fetchSolidJobs() {
-      const divisions = ["Engineering", "IT", "Other"];
-      const results = [];
-      const seen = new Set();
-      let okAny = false;
-
-      await Promise.allSettled(divisions.map(async div => {
-        const res = await fetchWithTimeout(`https://solid.jobs/public-api/offers/${div}?campaign=jobscout&pageSize=100`, {
-          headers: { "Accept": "application/json" }
-        });
-        if (!res.ok) return;
-        okAny = true;
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (data.offers || data.data || data.items || []);
-        for (const j of items) {
-          const id = j.id || j.offerUrl || j.url || (j.companyName + j.jobTitle);
-          if (seen.has(id)) continue;
-          seen.add(id);
-          const cities = Array.isArray(j.cities) ? j.cities.join(", ")
-            : (j.companyCity || j.city || j.location || "");
-          const isRem = Boolean(j.remotePossible) || Boolean(j.isRemote) || /zdaln|remote/i.test(`${cities} ${j.workMode || ""}`);
-          const skills = Array.isArray(j.requiredSkills) ? j.requiredSkills.map(s => s.name || s).join(", ")
-            : (Array.isArray(j.skills) ? j.skills.map(s => s.name || s).join(", ") : "");
-          let link = j.offerUrl || j.url || "";
-          if (link && !/^https?:\/\//i.test(link)) link = "https://solid.jobs" + (link.startsWith("/") ? "" : "/") + link;
-          if (!link && j.id) link = `https://solid.jobs/offer/${j.id}`;
-
-          results.push({
-            title: j.jobTitle || j.title || j.name || "Untitled",
-            company: j.companyName || (j.company && j.company.name) || "Unknown",
-            url: link || "https://solid.jobs/offers/engineering",
-            source: `SOLID.Jobs (${div})`,
-            datePosted: formatDateISO(j.validFrom || j.publishedAt || j.createdAt || Date.now()),
-            location: `${cities}${isRem && !/remote|zdaln/i.test(cities) ? " (Remote)" : ""}`.trim() || "Poland",
-            remote: isRem,
-            description: stripHtml(`${j.division || div} ${j.mainCategory || ""} ${skills} ${j.description || ""}`),
-            tags: skills ? skills.split(", ").slice(0, 6) : [div]
-          });
-        }
-      }));
-      if (!okAny) throw new Error("Unavailable");
-      return results;
-    }
-
-    // 3. SmartRecruiters Public Posting API (Zero-Key, Browser CORS OK — Major Poland/Pomorskie Employers!)
+    // 2. SmartRecruiters (PL + CERN + Remote — Browser CORS OK)
     async function fetchSmartRecruiters() {
       const slugs = parseKwList(state.cfg.atsSmartSlugs);
-      const results = [];
-      const seen = new Set();
-
+      const results = [], seen = new Set();
       await Promise.allSettled(slugs.map(async slug => {
-        // Fetch Poland postings directly via country=pl + remote/general
-        const urls = [
-          `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?country=pl&limit=100`,
-          `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?q=Remote&limit=50`
-        ];
+        const urls = slug.toLowerCase() === "cern"
+          ? [`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?limit=100`]
+          : [
+              `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?country=pl&limit=100`,
+              `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings?q=Remote&limit=40`
+            ];
         for (const u of urls) {
           try {
             const res = await fetchWithTimeout(u);
@@ -1355,9 +1323,9 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
               const uid = `${slug}_${j.id}`;
               if (seen.has(uid)) continue;
               seen.add(uid);
-              const locObj = j.location || {};
-              const locStr = [locObj.city, locObj.region, locObj.country ? locObj.country.toUpperCase() : ""].filter(Boolean).join(", ");
-              const isRem = Boolean(locObj.remote) || /remote|zdaln/i.test(`${locStr} ${j.name || ""}`);
+              const lo = j.location || {};
+              const locStr = [lo.city, lo.region, lo.country ? lo.country.toUpperCase() : ""].filter(Boolean).join(", ");
+              const isRem = Boolean(lo.remote) || /remote|zdaln/i.test(`${locStr} ${j.name || ""}`);
               results.push({
                 title: j.name,
                 company: (j.company && j.company.name) || slug,
@@ -1370,70 +1338,222 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
                 tags: [j.department && j.department.label, j.function && j.function.label].filter(Boolean)
               });
             }
-          } catch { /* ignore individual slug failure */ }
+          } catch { /* skip */ }
         }
       }));
       return results;
     }
 
-    // 4. Greenhouse & Lever Public Boards (Gdańsk Tech + Photonics/Quantum Employers)
-    async function fetchAtsBoards() {
-      const ghSlugs = parseKwList(state.cfg.atsGreenhouseSlugs);
-      const lvSlugs = parseKwList(state.cfg.atsLeverSlugs);
+    // 3. Greenhouse (Gdańsk Tech + Photonics/Quantum/LiDAR/Deep-Tech — Browser CORS OK)
+    async function fetchGreenhouse() {
+      const slugs = parseKwList(state.cfg.atsGreenhouseSlugs);
       const results = [];
-
-      await Promise.allSettled([
-        ...ghSlugs.map(async slug => {
-          const res = await fetchWithTimeout(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}/jobs?content=true`);
-          if (!res.ok) return;
-          const data = await res.json();
-          for (const j of (data.jobs || [])) {
-            const loc = (j.location && j.location.name) || "";
-            results.push({
-              title: j.title,
-              company: slug.charAt(0).toUpperCase() + slug.slice(1),
-              url: j.absolute_url,
-              source: `Greenhouse`,
-              datePosted: formatDateISO(j.updated_at),
-              location: loc,
-              remote: /remote|anywhere|emea|europe/i.test(loc),
-              description: stripHtml(j.content || ""),
-              tags: (j.departments || []).map(d => d.name)
-            });
-          }
-        }),
-        ...lvSlugs.map(async slug => {
-          const res = await fetchWithTimeout(`https://api.lever.co/v0/postings/${encodeURIComponent(slug)}?mode=json`);
-          if (!res.ok) return;
-          const data = await res.json();
-          if (!Array.isArray(data)) return;
-          for (const j of data) {
-            const loc = (j.categories && j.categories.location) || "";
-            const wp = j.workplaceType || "";
-            results.push({
-              title: j.text,
-              company: slug.charAt(0).toUpperCase() + slug.slice(1),
-              url: j.hostedUrl || j.applyUrl,
-              source: `Lever`,
-              datePosted: formatDateISO(j.createdAt),
-              location: `${loc} ${wp}`.trim(),
-              remote: /remote/i.test(`${loc} ${wp}`),
-              description: stripHtml(j.descriptionPlain || j.description || ""),
-              tags: j.categories && j.categories.team ? [j.categories.team] : []
-            });
-          }
-        })
-      ]);
+      await Promise.allSettled(slugs.map(async slug => {
+        const res = await fetchWithTimeout(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}/jobs?content=true`);
+        if (!res.ok) return;
+        const data = await res.json();
+        for (const j of (data.jobs || [])) {
+          const loc = (j.location && j.location.name) || "";
+          results.push({
+            title: j.title,
+            company: slug.charAt(0).toUpperCase() + slug.slice(1),
+            url: j.absolute_url,
+            source: "Greenhouse",
+            datePosted: formatDateISO(j.updated_at),
+            location: loc,
+            remote: /remote|anywhere|emea|europe/i.test(loc),
+            description: stripHtml(j.content || ""),
+            tags: (j.departments || []).map(d => d.name)
+          });
+        }
+      }));
       return results;
     }
 
-    // 5. JustJoin.it (Poland — tries 2026 candidate-api endpoint + legacy /api/offers)
+    // 4. Ashby Public Job Board API (Deep-Tech, Robotics, AI/Hardware R&D — Browser CORS OK!)
+    async function fetchAshby() {
+      const slugs = parseKwList(state.cfg.atsAshbySlugs);
+      const results = [];
+      await Promise.allSettled(slugs.map(async slug => {
+        const res = await fetchWithTimeout(`https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(slug)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        for (const j of (data.jobs || [])) {
+          const loc = j.location || (j.secondaryLocations && j.secondaryLocations.map(x => x.location).join(", ")) || "";
+          const isRem = Boolean(j.isRemote) || /remote|anywhere|emea|europe/i.test(`${loc} ${j.workplaceType || ""}`);
+          results.push({
+            title: j.title,
+            company: slug.charAt(0).toUpperCase() + slug.slice(1),
+            url: j.jobUrl || j.applyUrl || `https://jobs.ashbyhq.com/${slug}`,
+            source: "Ashby",
+            datePosted: formatDateISO(j.publishedAt),
+            location: `${loc}${isRem && !/remote/i.test(loc) ? " (Remote)" : ""}`.trim() || "Remote",
+            remote: isRem,
+            description: stripHtml(j.descriptionPlain || j.descriptionHtml || `${j.department || ""} ${j.team || ""}`),
+            tags: [j.department, j.team].filter(Boolean)
+          });
+        }
+      }));
+      return results;
+    }
+
+    // 5. Lever Public API
+    async function fetchLever() {
+      const slugs = parseKwList(state.cfg.atsLeverSlugs);
+      const results = [];
+      await Promise.allSettled(slugs.map(async slug => {
+        const res = await fetchWithTimeout(`https://api.lever.co/v0/postings/${encodeURIComponent(slug)}?mode=json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data)) return;
+        for (const j of data) {
+          const loc = (j.categories && j.categories.location) || "";
+          const wp = j.workplaceType || "";
+          results.push({
+            title: j.text,
+            company: slug.charAt(0).toUpperCase() + slug.slice(1),
+            url: j.hostedUrl || j.applyUrl,
+            source: "Lever",
+            datePosted: formatDateISO(j.createdAt),
+            location: `${loc} ${wp}`.trim(),
+            remote: /remote/i.test(`${loc} ${wp}`),
+            description: stripHtml(j.descriptionPlain || j.description || ""),
+            tags: j.categories && j.categories.team ? [j.categories.team] : []
+          });
+        }
+      }));
+      return results;
+    }
+
+    // 6. Recruitee Public API (EU / Poland Space, Robotics & Tech R&D — Browser CORS OK!)
+    async function fetchRecruitee() {
+      const slugs = parseKwList(state.cfg.atsRecruiteeSlugs);
+      const results = [];
+      await Promise.allSettled(slugs.map(async slug => {
+        const res = await fetchWithTimeout(`https://${encodeURIComponent(slug)}.recruitee.com/api/offers/`);
+        if (!res.ok) return;
+        const data = await res.json();
+        for (const j of (data.offers || [])) {
+          const loc = [j.city, j.country].filter(Boolean).join(", ");
+          const isRem = Boolean(j.remote) || /remote|zdaln/i.test(`${loc} ${j.title || ""}`);
+          results.push({
+            title: j.title,
+            company: j.company_name || slug,
+            url: j.careers_url || `https://${slug}.recruitee.com/o/${j.slug}`,
+            source: "Recruitee",
+            datePosted: formatDateISO(j.published_at || j.created_at),
+            location: `${loc}${isRem && !/remote/i.test(loc) ? " (Remote)" : ""}`.trim(),
+            remote: isRem,
+            description: stripHtml(`${j.department || ""} ${j.description || ""} ${j.requirements || ""}`),
+            tags: j.tags || (j.department ? [j.department] : [])
+          });
+        }
+      }));
+      return results;
+    }
+
+    // 7. Workable Public Widget API (Quantum / Photonics / Deep-Tech)
+    async function fetchWorkable() {
+      const slugs = parseKwList(state.cfg.atsWorkableSlugs);
+      const results = [];
+      await Promise.allSettled(slugs.map(async slug => {
+        const res = await fetchWithTimeout(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(slug)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        for (const j of (data.jobs || [])) {
+          const loc = [j.city, j.country].filter(Boolean).join(", ");
+          const isRem = Boolean(j.telecommuting) || /remote/i.test(loc);
+          results.push({
+            title: j.title,
+            company: data.name || slug,
+            url: j.url || j.shortlink,
+            source: "Workable",
+            datePosted: formatDateISO(j.published_on || j.created_at),
+            location: `${loc}${isRem && !/remote/i.test(loc) ? " (Remote)" : ""}`.trim(),
+            remote: isRem,
+            description: `${j.department || ""} ${j.employment_type || ""}`.trim(),
+            tags: j.department ? [j.department] : []
+          });
+        }
+      }));
+      return results;
+    }
+
+    // 8. SOLID.Jobs Poland Public API (Engineering, IT, Other — Zero Key, Browser CORS OK)
+    async function fetchSolidJobs() {
+      const divisions = ["Engineering", "IT", "Other"];
+      const results = [], seen = new Set();
+      let okAny = false;
+      await Promise.allSettled(divisions.map(async div => {
+        const res = await fetchWithTimeout(`https://solid.jobs/public-api/offers/${div}?campaign=jobscout&pageSize=100`, {
+          headers: { "Accept": "application/json" }
+        });
+        if (!res.ok) return;
+        okAny = true;
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.offers || data.data || data.items || []);
+        for (const j of items) {
+          const id = j.id || j.offerUrl || j.url || (j.companyName + j.jobTitle);
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const cities = Array.isArray(j.cities) ? j.cities.join(", ") : (j.companyCity || j.city || j.location || "");
+          const isRem = Boolean(j.remotePossible) || Boolean(j.isRemote) || /zdaln|remote/i.test(`${cities} ${j.workMode || ""}`);
+          const skills = Array.isArray(j.requiredSkills) ? j.requiredSkills.map(s => s.name || s).join(", ") : "";
+          let link = j.offerUrl || j.url || "";
+          if (link && !/^https?:\/\//i.test(link)) link = "https://solid.jobs" + (link.startsWith("/") ? "" : "/") + link;
+          if (!link && j.id) link = `https://solid.jobs/offer/${j.id}`;
+          results.push({
+            title: j.jobTitle || j.title || "Untitled",
+            company: j.companyName || "Unknown",
+            url: link || "https://solid.jobs/offers/engineering",
+            source: `SOLID.Jobs (${div})`,
+            datePosted: formatDateISO(j.validFrom || j.publishedAt || Date.now()),
+            location: `${cities}${isRem && !/remote|zdaln/i.test(cities) ? " (Remote)" : ""}`.trim() || "Poland",
+            remote: isRem,
+            description: stripHtml(`${div} ${j.mainCategory || ""} ${skills} ${j.description || ""}`),
+            tags: skills ? skills.split(", ").slice(0, 5) : [div]
+          });
+        }
+      }));
+      if (!okAny) throw new Error("Unavailable");
+      return results;
+    }
+
+    // 9. Academic & Photonics RSS Feeds (via public rss2json bridge for browser CORS)
+    async function fetchAcademicRss() {
+      const urls = (state.cfg.customRssUrls || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+      if (!urls.length) return [];
+      const results = [], seen = new Set();
+      await Promise.allSettled(urls.map(async rssUrl => {
+        const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const feedTitle = (data.feed && data.feed.title) ? data.feed.title.slice(0, 22) : "Academic RSS";
+        for (const it of (data.items || [])) {
+          if (!it.link || seen.has(it.link)) continue;
+          seen.add(it.link);
+          const desc = stripHtml(it.description || it.content || "");
+          const isRem = /\b(remote|hybrid|anywhere|international|europe|poland|gdansk|gdańsk)\b/i.test(`${it.title} ${desc}`);
+          results.push({
+            title: it.title,
+            company: it.author || feedTitle,
+            url: it.link,
+            source: "Academic RSS",
+            datePosted: formatDateISO(it.pubDate),
+            location: /gdansk|gdańsk|sopot|gdynia|pomorskie/i.test(`${it.title} ${desc}`) ? "Gdańsk / Pomorskie" : (isRem ? "Remote / Intl Academia" : "Academic"),
+            remote: isRem,
+            trackOverride: "acad",
+            description: desc,
+            tags: it.categories || ["Academia"]
+          });
+        }
+      }));
+      return results;
+    }
+
+    // 10. JustJoin.it, RocketJobs.pl, NoFluffJobs (Poland — tried in browser, 100% native in Python Cron)
     async function fetchJustJoinIt() {
-      const endpoints = [
-        "https://justjoin.it/api/candidate-api/offers?city=gdansk&page=1&itemsCount=100",
-        "https://justjoin.it/api/offers"
-      ];
-      for (const u of endpoints) {
+      for (const u of ["https://justjoin.it/api/candidate-api/offers?city=gdansk&page=1&itemsCount=100", "https://justjoin.it/api/offers"]) {
         try {
           const res = await fetchWithTimeout(u);
           if (!res.ok) continue;
@@ -1441,10 +1561,8 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           const items = Array.isArray(data) ? data : (data.data || data.offers || []);
           if (!items.length) continue;
           return items.map(j => ({
-            title: j.title,
-            company: j.companyName || j.company_name || "Unknown",
-            url: `https://justjoin.it/job-offer/${j.slug || j.id}`,
-            source: "JustJoin.it",
+            title: j.title, company: j.companyName || j.company_name || "Unknown",
+            url: `https://justjoin.it/job-offer/${j.slug || j.id}`, source: "JustJoin.it",
             datePosted: formatDateISO(j.publishedAt || j.published_at),
             location: `${j.city || ""} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
             lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
@@ -1453,18 +1571,13 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
             description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
             tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
           }));
-        } catch { /* try next */ }
+        } catch { /* next */ }
       }
-      throw new Error("CORS/Blocked");
+      throw new Error("CORS");
     }
 
-    // 6. RocketJobs.pl (Poland — Non-IT Engineering, Operations, Management)
     async function fetchRocketJobs() {
-      const endpoints = [
-        "https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page=1&itemsCount=100",
-        "https://api.rocketjobs.pl/v2/user-panel/offers?city=gdansk"
-      ];
-      for (const u of endpoints) {
+      for (const u of ["https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page=1&itemsCount=100", "https://api.rocketjobs.pl/v2/user-panel/offers?city=gdansk"]) {
         try {
           const res = await fetchWithTimeout(u);
           if (!res.ok) continue;
@@ -1472,10 +1585,8 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           const items = Array.isArray(data) ? data : (data.data || data.offers || []);
           if (!items.length) continue;
           return items.map(j => ({
-            title: j.title,
-            company: j.companyName || j.company_name || "Unknown",
-            url: `https://rocketjobs.pl/oferta-pracy/${j.slug || j.id}`,
-            source: "RocketJobs.pl",
+            title: j.title, company: j.companyName || j.company_name || "Unknown",
+            url: `https://rocketjobs.pl/oferta-pracy/${j.slug || j.id}`, source: "RocketJobs.pl",
             datePosted: formatDateISO(j.publishedAt || j.published_at),
             location: `${j.city || "Trójmiasto"} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
             lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
@@ -1484,25 +1595,21 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
             description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
             tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
           }));
-        } catch { /* try next */ }
+        } catch { /* next */ }
       }
-      throw new Error("CORS/Blocked");
+      throw new Error("CORS");
     }
 
-    // 7. NoFluffJobs (Poland — Tricity + Remote)
     async function fetchNoFluffJobs() {
-      const queries = ["manager", "architect", "hardware", "project"];
-      const results = [];
-      const seen = new Set();
-      let anySuccess = false;
-      for (const q of queries) {
+      const results = [], seen = new Set();
+      let ok = false;
+      for (const q of ["manager", "architect", "hardware", "research", "project"]) {
         const res = await fetchWithTimeout("https://nofluffjobs.com/api/search/posting?sort=newest", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({ criteria: q, region: "pl" })
         });
         if (!res.ok) continue;
-        anySuccess = true;
+        ok = true;
         const data = await res.json();
         for (const p of (data.postings || [])) {
           if (seen.has(p.id)) continue;
@@ -1510,32 +1617,28 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           const places = ((p.location && p.location.places) || []).map(x => x.city || (x.country && x.country.name) || "").filter(Boolean);
           const isRem = Boolean(p.fullyRemote) || places.some(x => /remote/i.test(x));
           results.push({
-            title: p.title,
-            company: p.name || "Unknown",
-            url: `https://nofluffjobs.com/pl/job/${p.url || p.id}`,
-            source: "NoFluffJobs",
-            datePosted: formatDateISO(p.posted || p.renewed),
-            location: places.join(", ") || (isRem ? "Remote" : "Poland"),
-            remote: isRem,
+            title: p.title, company: p.name || "Unknown", url: `https://nofluffjobs.com/pl/job/${p.url || p.id}`,
+            source: "NoFluffJobs", datePosted: formatDateISO(p.posted || p.renewed),
+            location: places.join(", ") || (isRem ? "Remote" : "Poland"), remote: isRem,
             description: `${p.category || ""} ${(p.tiles && p.tiles.values ? p.tiles.values.map(v => v.value).join(", ") : "")}`,
             tags: p.tiles && p.tiles.values ? p.tiles.values.map(v => v.value) : []
           });
         }
       }
-      if (!anySuccess) throw new Error("CORS/Blocked");
+      if (!ok) throw new Error("CORS");
       return results;
     }
 
-    // 8. The Muse (Gdańsk + Poland + Remote)
+    // 11. The Muse (Gdańsk + Poland + Science/Engineering/Project Management Remote)
     async function fetchTheMuse() {
       const urls = [
         "https://www.themuse.com/api/public/jobs?location=Gdansk%2C%20Poland&page=1",
         "https://www.themuse.com/api/public/jobs?location=Poland&page=1",
         "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Science%20and%20Engineering&page=1",
-        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Project%20Management&page=1"
+        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Project%20Management&page=1",
+        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Education&page=1"
       ];
-      const results = [];
-      const seen = new Set();
+      const results = [], seen = new Set();
       await Promise.allSettled(urls.map(async u => {
         const res = await fetchWithTimeout(u);
         if (!res.ok) return;
@@ -1545,26 +1648,21 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           seen.add(j.id);
           const locs = (j.locations || []).map(l => l.name).join(" | ");
           results.push({
-            title: j.name,
-            company: (j.company && j.company.name) || "Unknown",
+            title: j.name, company: (j.company && j.company.name) || "Unknown",
             url: (j.refs && j.refs.landing_page) || "https://www.themuse.com/jobs",
-            source: "The Muse",
-            datePosted: formatDateISO(j.publication_date),
-            location: locs || "Flexible / Remote",
-            remote: /remote|flexible/i.test(locs),
-            description: stripHtml(j.contents || ""),
-            tags: (j.categories || []).map(c => c.name)
+            source: "The Muse", datePosted: formatDateISO(j.publication_date),
+            location: locs || "Flexible / Remote", remote: /remote|flexible/i.test(locs),
+            description: stripHtml(j.contents || ""), tags: (j.categories || []).map(c => c.name)
           });
         }
       }));
       return results;
     }
 
-    // 9. Arbeitnow (EU / Poland / Remote)
+    // 12. Arbeitnow (EU / PL / Remote, pages 1–4)
     async function fetchArbeitnow() {
-      const results = [];
-      const seen = new Set();
-      await Promise.allSettled([1, 2, 3].map(async page => {
+      const results = [], seen = new Set();
+      await Promise.allSettled([1, 2, 3, 4].map(async page => {
         const res = await fetchWithTimeout(`https://www.arbeitnow.com/api/job-board-api?page=${page}`);
         if (!res.ok) return;
         const data = await res.json();
@@ -1572,26 +1670,20 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           if (seen.has(j.slug)) continue;
           seen.add(j.slug);
           results.push({
-            title: j.title,
-            company: j.company_name,
-            url: j.url,
-            source: "Arbeitnow",
+            title: j.title, company: j.company_name, url: j.url, source: "Arbeitnow",
             datePosted: formatDateISO(j.created_at ? j.created_at * 1000 : Date.now()),
-            location: j.location || (j.remote ? "Europe / Remote" : ""),
-            remote: Boolean(j.remote),
-            description: stripHtml(j.description),
-            tags: j.tags || []
+            location: j.location || (j.remote ? "Europe / Remote" : ""), remote: Boolean(j.remote),
+            description: stripHtml(j.description), tags: j.tags || []
           });
         }
       }));
       return results;
     }
 
-    // 10. Remotive
+    // 13–17. Global Remote Boards (Remotive, Himalayas, RemoteOK, Jobicy, WFH Alert)
     async function fetchRemotive() {
-      const queries = getUserQueries(6);
-      const results = [];
-      const seen = new Set();
+      const queries = getUserQueries(7);
+      const results = [], seen = new Set();
       await Promise.allSettled(queries.map(async q => {
         const res = await fetchWithTimeout(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(q)}&limit=30`);
         if (!res.ok) return;
@@ -1610,11 +1702,9 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       return results;
     }
 
-    // 11. Himalayas Search
     async function fetchHimalayas() {
-      const queries = getUserQueries(5);
-      const results = [];
-      const seen = new Set();
+      const queries = getUserQueries(6);
+      const results = [], seen = new Set();
       await Promise.allSettled(queries.map(async q => {
         const res = await fetchWithTimeout(`https://himalayas.app/jobs/api/search?q=${encodeURIComponent(q)}&page=1`);
         if (!res.ok) return;
@@ -1636,7 +1726,6 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       return results;
     }
 
-    // 12. RemoteOK
     async function fetchRemoteOK() {
       const res = await fetchWithTimeout("https://remoteok.com/api");
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1652,15 +1741,14 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       }));
     }
 
-    // 13. Jobicy
     async function fetchJobicy() {
       const urls = [
         "https://jobicy.com/api/v2/remote-jobs?count=100",
         "https://jobicy.com/api/v2/remote-jobs?count=50&geo=europe",
-        "https://jobicy.com/api/v2/remote-jobs?count=50&industry=engineering"
+        "https://jobicy.com/api/v2/remote-jobs?count=50&industry=engineering",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=research"
       ];
-      const results = [];
-      const seen = new Set();
+      const results = [], seen = new Set();
       await Promise.allSettled(urls.map(async u => {
         const res = await fetchWithTimeout(u);
         if (!res.ok) return;
@@ -1678,11 +1766,9 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       return results;
     }
 
-    // 14. WFH Alert
     async function fetchWfhAlert() {
-      const queries = ["program manager", "engineering manager", "architect", "hardware"];
-      const results = [];
-      const seen = new Set();
+      const queries = ["research", "program manager", "engineering manager", "architect", "hardware"];
+      const results = [], seen = new Set();
       await Promise.allSettled(queries.map(async q => {
         const res = await fetchWithTimeout(`https://www.wfhalert.com/api/v1/jobs?q=${encodeURIComponent(q)}&limit=30`);
         if (!res.ok) return;
@@ -1704,19 +1790,14 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       return results;
     }
 
-    // 15. Optional Adzuna PL (Native 50 km radius around Gdańsk & Starogard Gdański)
+    // 18–19. Optional Free Poland Aggregators (Adzuna PL & Jooble PL)
     async function fetchAdzunaPoland() {
-      const appId = (state.cfg.adzunaAppId || "").trim();
-      const appKey = (state.cfg.adzunaAppKey || "").trim();
+      const appId = (state.cfg.adzunaAppId || "").trim(), appKey = (state.cfg.adzunaAppKey || "").trim();
       if (!appId || !appKey) return null;
-
       const radius = Number(state.cfg.profile.radiusKm) || 50;
-      const centers = ["Gdansk", "Starogard Gdanski"];
-      const terms = [...new Set([...getUserQueries(4), "kierownik projektu", "R&D", "inżynier", "laser optics"])];
-      const results = [];
-      const seen = new Set();
-
-      for (const where of centers) {
+      const terms = ["R&D", "badawczo", "program manager", "kierownik projektu", "adiunkt", "inżynier", "laser optics"];
+      const results = [], seen = new Set();
+      for (const where of ["Gdansk", "Starogard Gdanski"]) {
         for (const what of terms) {
           try {
             const url = `https://api.adzuna.com/v1/api/jobs/pl/search/1?app_id=${encodeURIComponent(appId)}&app_key=${encodeURIComponent(appKey)}&results_per_page=15&what=${encodeURIComponent(what)}&where=${encodeURIComponent(where)}&distance=${radius}&content-type=application/json`;
@@ -1735,30 +1816,23 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
                 description: stripHtml(j.description), tags: j.category ? [j.category.label] : []
               });
             }
-          } catch { /* continue */ }
+          } catch { /* skip */ }
         }
       }
       return results;
     }
 
-    // 16. Optional Jooble PL (Gdańsk & Starogard Gdański radius search)
     async function fetchJooblePoland() {
       const key = (state.cfg.jooblePlKey || "").trim();
       if (!key) return null;
-
-      const radiusNum = Number(state.cfg.profile.radiusKm) || 50;
-      const jRadius = radiusNum <= 40 ? "40" : "80";
-      const locations = ["Gdańsk", "Starogard Gdański"];
-      const terms = [...new Set([...getUserQueries(4), "kierownik projektu", "R&D"])];
-      const results = [];
-      const seen = new Set();
-
-      for (const loc of locations) {
+      const jRadius = (Number(state.cfg.profile.radiusKm) || 50) <= 40 ? "40" : "80";
+      const terms = ["R&D", "badawczo-rozwojowy", "kierownik projektu", "program manager", "adiunkt", "inżynier optyk"];
+      const results = [], seen = new Set();
+      for (const loc of ["Gdańsk", "Starogard Gdański"]) {
         for (const kw of terms) {
           try {
             const res = await fetchWithTimeout(`https://pl.jooble.org/api/${encodeURIComponent(key)}`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
+              method: "POST", headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ keywords: kw, location: loc, radius: jRadius, page: "1" })
             });
             if (!res.ok) continue;
@@ -1774,7 +1848,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
                 description: stripHtml(j.snippet || ""), tags: j.type ? [j.type] : []
               });
             }
-          } catch { /* continue */ }
+          } catch { /* skip */ }
         }
       }
       return results;
@@ -1784,7 +1858,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       const existingById = new Map(state.jobs.map(j => [j.id, j]));
       let addedCount = 0, updatedCount = 0, localAdded = 0, globalAdded = 0;
       const newHighMatches = [];
-      const threshold = Number(state.cfg.profile.alertThreshold) || 60;
+      const threshold = Number(state.cfg.profile.alertThreshold) || 55;
 
       for (const raw of rawList) {
         if (!raw || !raw.title || !raw.url) continue;
@@ -1792,6 +1866,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
         if (!scope) continue;
 
         const evalRes = scoreJobAgainstProfile(raw);
+        const track = raw.trackOverride || classifyTrack(raw);
         const id = makeJobId(raw);
 
         if (existingById.has(id)) {
@@ -1799,11 +1874,12 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           prev.matchScore = evalRes.score;
           prev.breakdown = evalRes.breakdown;
           prev.matchedTags = evalRes.matchedTags;
+          prev.track = track;
           if (raw.distanceNote) prev.distanceNote = raw.distanceNote;
           updatedCount++;
         } else {
           const record = {
-            id, scope,
+            id, scope, track,
             title: raw.title,
             company: raw.company || "Unknown",
             url: raw.url,
@@ -1839,9 +1915,14 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       const en = state.cfg.enabledSources;
       const tasks = [
         { name: "Repo jobs.json", fn: fetchRepoJobsJson, enabled: true, optional: true },
+        { name: "SmartRecruiters PL/Lab", fn: fetchSmartRecruiters, enabled: en.smartrecruiters },
+        { name: "Greenhouse R&D", fn: fetchGreenhouse, enabled: en.greenhouse },
+        { name: "Ashby Deep-Tech", fn: fetchAshby, enabled: en.ashby },
+        { name: "Lever", fn: fetchLever, enabled: en.lever },
+        { name: "Recruitee EU/PL", fn: fetchRecruitee, enabled: en.recruitee },
+        { name: "Workable R&D", fn: fetchWorkable, enabled: en.workable },
         { name: "SOLID.Jobs PL", fn: fetchSolidJobs, enabled: en.solidjobs },
-        { name: "SmartRecruiters PL", fn: fetchSmartRecruiters, enabled: en.smartrecruiters },
-        { name: "Greenhouse/Lever", fn: fetchAtsBoards, enabled: en.ats },
+        { name: "Academic RSS", fn: fetchAcademicRss, enabled: en.rssfeeds },
         { name: "JustJoin.it", fn: fetchJustJoinIt, enabled: en.justjoin, corsHint: true },
         { name: "RocketJobs.pl", fn: fetchRocketJobs, enabled: en.rocketjobs, corsHint: true },
         { name: "NoFluffJobs", fn: fetchNoFluffJobs, enabled: en.nofluff, corsHint: true },
@@ -1857,11 +1938,10 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       ];
 
       const activeTasks = tasks.filter(t => t.enabled);
-      showStatus(`Scanning ${activeTasks.length} Poland & Global sources...`);
+      showStatus(`Scanning ${activeTasks.length} Industry R&D, Academia & Tech Management sources...`);
 
       const settled = await Promise.allSettled(activeTasks.map(t => t.fn()));
-      const rawAll = [];
-      const pills = [];
+      const rawAll = [], pills = [];
 
       activeTasks.forEach((t, idx) => {
         const res = settled[idx];
@@ -1872,9 +1952,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
           pills.push({ label: t.corsHint ? `${t.name}: CORS (GitHub Cron)` : `${t.name}: err`, cls: "src-warn" });
         }
       });
-      tasks.filter(t => !t.enabled && t.keyNeeded).forEach(t => {
-        pills.push({ label: `${t.name}: add free key`, cls: "src-off" });
-      });
+      tasks.filter(t => !t.enabled && t.keyNeeded).forEach(t => pills.push({ label: `${t.name}: add free key`, cls: "src-off" }));
 
       const { addedCount, updatedCount, localAdded, globalAdded, newHighMatches } = ingestRawJobs(rawAll);
       state.cfg.lastRun = new Date().toISOString();
@@ -1888,7 +1966,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       btn.disabled = false;
       spinner.style.display = "none";
 
-      showStatus(`Scan complete (${rawAll.length} evaluated): +${addedCount} new (${localAdded} Local PL, ${globalAdded} Global Remote), ${updatedCount} updated.`);
+      showStatus(`Scan complete (${rawAll.length} raw evaluated): +${addedCount} new (${localAdded} Local PL, ${globalAdded} Global Remote), ${updatedCount} updated.`);
 
       if (newHighMatches.length > 0 && state.cfg.emailjsService && state.cfg.emailjsTemplate && state.cfg.emailjsKey) {
         await sendEmailViaEmailJS(newHighMatches);
@@ -1925,19 +2003,18 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
       if (sources.includes(current)) sel.value = current;
     }
 
-    window.setSort = function(val) {
-      document.getElementById("sortBy").value = val;
-      renderAll();
-    };
+    window.setSort = function(val) { document.getElementById("sortBy").value = val; renderAll(); };
 
     function getFilteredSorted(scope) {
       const q = normalizeStr(document.getElementById("filterText").value);
+      const trackF = document.getElementById("filterTrack").value;
       const minMatch = Number(document.getElementById("filterMinMatch").value) || 0;
       const statusF = document.getElementById("filterStatus").value;
       const sourceF = document.getElementById("filterSource").value;
       const sortBy = document.getElementById("sortBy").value;
 
       let list = state.jobs.filter(j => j.scope === scope);
+      if (trackF !== "all") list = list.filter(j => (j.track || "rd") === trackF);
       if (statusF === "active") list = list.filter(j => j.status !== "Dismissed");
       else if (statusF !== "all") list = list.filter(j => j.status === statusF);
       if (sourceF !== "all") list = list.filter(j => j.source === sourceF);
@@ -1964,26 +2041,29 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
 
       document.getElementById(countId).textContent = list.length;
       const newBadge = document.getElementById(newId);
-      if (newCount > 0) {
-        newBadge.textContent = `${newCount} new`;
-        newBadge.style.display = "inline-block";
-      } else {
-        newBadge.style.display = "none";
-      }
+      if (newCount > 0) { newBadge.textContent = `${newCount} new`; newBadge.style.display = "inline-block"; }
+      else newBadge.style.display = "none";
 
       if (list.length === 0) {
         const msg = scope === "local"
-          ? `No Pomorskie offers match ≥${document.getElementById("filterMinMatch").value}%. Lower the % filter, open <strong>Options ↓</strong> to add free Adzuna PL / Jooble PL keys, or run the GitHub Actions scanner.`
-          : `No Global Remote offers match ≥${document.getElementById("filterMinMatch").value}%. Click <strong>Search</strong> or lower the % filter.`;
-        tbody.innerHTML = `<tr class="empty-row"><td colspan="8">${msg}</td></tr>`;
+          ? `No Pomorskie offers match your current filters. Lower the % threshold, check <strong>Options ↓</strong> for Polish university/NCN launchers &amp; free Adzuna/Jooble keys, or enable the GitHub Actions daily scanner (which scrapes PG, UG, IMP PAN, NCN, Nauka.gov.pl &amp; EURAXESS automatically).`
+          : `No Global Remote offers match your current filters. Click <strong>Search</strong> or lower the % threshold.`;
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="9">${msg}</td></tr>`;
         return 0;
       }
 
+      const trackMeta = {
+        rd:   { label: "R&D",  cls: "trk-rd" },
+        acad: { label: "ACAD", cls: "trk-acad" },
+        mgmt: { label: "MGMT", cls: "trk-mgmt" }
+      };
+
       tbody.innerHTML = list.map(j => {
         const mCls = j.matchScore >= 60 ? "m-hi" : (j.matchScore >= 35 ? "m-med" : "m-lo");
+        const tm = trackMeta[j.track] || trackMeta.rd;
         const b = j.breakdown || {};
         const whyText = b.domain
-          ? `<strong>Domain:</strong> ${b.domain.score}/40 (${escapeHtml(b.domain.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Leadership:</strong> ${b.leadership.score}/30 (${escapeHtml(b.leadership.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Execution/IP:</strong> ${b.execution.score}/20 (${escapeHtml(b.execution.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Seniority:</strong> ${b.seniority.score}/10${b.titleBoost ? ` &nbsp;|&nbsp; <strong>Title +${b.titleBoost}</strong>` : ""}${b.penalty ? ` &nbsp;|&nbsp; <strong>Penalty -${b.penalty}</strong>` : ""}`
+          ? `<strong>Domain:</strong> ${b.domain.score}/40 (${escapeHtml(b.domain.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>R&amp;D/Acad/Mgmt:</strong> ${b.leadership.score}/30 (${escapeHtml(b.leadership.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Exec/IP/Grants:</strong> ${b.execution.score}/20 (${escapeHtml(b.execution.hits.slice(0,5).join(", ") || "—")}) &nbsp;|&nbsp; <strong>Seniority:</strong> ${b.seniority.score}/10${b.titleBoost ? ` &nbsp;|&nbsp; <strong>Title +${b.titleBoost}</strong>` : ""}${b.penalty ? ` &nbsp;|&nbsp; <strong>Penalty -${b.penalty}</strong>` : ""}`
           : "Scored against active CV profile.";
         const locDisp = j.distanceNote && !normalizeStr(j.location).includes(normalizeStr(j.distanceNote))
           ? `${j.location} (${j.distanceNote})`
@@ -1992,6 +2072,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
         return `
           <tr class="job-row ${j.status === "New" ? "is-new" : ""}">
             <td><button class="match-btn ${mCls}" onclick="toggleWhy('${j.id}')" title="Click for CV match breakdown">${j.matchScore}%</button></td>
+            <td><span class="trk ${tm.cls}">${tm.label}</span></td>
             <td title="${escapeHtml(j.title)}">${j.status === "New" ? `<span class="new-dot" title="New offer"></span>` : ""}<span class="role-text">${escapeHtml(j.title)}</span></td>
             <td title="${escapeHtml(j.company)}"><span class="comp-text">${escapeHtml(j.company)}</span></td>
             <td title="${escapeHtml(locDisp)}"><span class="loc-text">${escapeHtml(locDisp)}</span></td>
@@ -2006,9 +2087,7 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
               </select>
             </td>
           </tr>
-          <tr class="why-row" id="why_${j.id}">
-            <td colspan="8">${whyText}</td>
-          </tr>
+          <tr class="why-row" id="why_${j.id}"><td colspan="9">${whyText}</td></tr>
         `;
       }).join("");
       return list.length;
@@ -2017,14 +2096,8 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function escapeAttr(u) { const s = String(u || "").trim(); return /^https?:\/\//i.test(s) ? escapeHtml(s) : "#"; }
 
-    window.toggleWhy = function(id) {
-      const el = document.getElementById("why_" + id);
-      if (el) el.classList.toggle("open");
-    };
-    window.updateJobStatus = function(id, val) {
-      const j = state.jobs.find(x => x.id === id);
-      if (j) { j.status = val; saveState(); renderAll(); }
-    };
+    window.toggleWhy = function(id) { const el = document.getElementById("why_" + id); if (el) el.classList.toggle("open"); };
+    window.updateJobStatus = function(id, val) { const j = state.jobs.find(x => x.id === id); if (j) { j.status = val; saveState(); renderAll(); } };
 
     // =========================================================================
     // 7. EMAIL DIGEST & EXPORTS
@@ -2032,15 +2105,15 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     function buildDigestText(matches) {
       const local = matches.filter(m => m.scope === "local");
       const global = matches.filter(m => m.scope === "global");
-      let lines = [`JobScout Digest — ${state.cfg.profile.name} (${new Date().toLocaleDateString()})`, ""];
+      let lines = [`JobScout R&D / Academia / Tech Mgmt Digest — ${state.cfg.profile.name} (${new Date().toLocaleDateString()})`, ""];
       if (local.length) {
         lines.push(`=== LOCAL POLAND (Pomorskie <= ${state.cfg.profile.radiusKm} km) ===`);
-        local.forEach(m => lines.push(`[${m.matchScore}%] ${m.title} — ${m.company} (${m.location}) | ${m.source} | ${m.datePosted}\n${m.url}`));
+        local.forEach(m => lines.push(`[${m.matchScore}% | ${(m.track||"rd").toUpperCase()}] ${m.title} — ${m.company} (${m.location}) | ${m.source} | ${m.datePosted}\n${m.url}`));
         lines.push("");
       }
       if (global.length) {
         lines.push("=== GLOBAL REMOTE ===");
-        global.forEach(m => lines.push(`[${m.matchScore}%] ${m.title} — ${m.company} (${m.location}) | ${m.source} | ${m.datePosted}\n${m.url}`));
+        global.forEach(m => lines.push(`[${m.matchScore}% | ${(m.track||"rd").toUpperCase()}] ${m.title} — ${m.company} (${m.location}) | ${m.source} | ${m.datePosted}\n${m.url}`));
       }
       return lines.join("\n");
     }
@@ -2048,17 +2121,10 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     async function sendEmailViaEmailJS(matches) {
       try {
         const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            service_id: state.cfg.emailjsService,
-            template_id: state.cfg.emailjsTemplate,
-            user_id: state.cfg.emailjsKey,
-            template_params: {
-              to_email: state.cfg.profile.email,
-              subject: `JobScout: ${matches.length} new job match(es)`,
-              message: buildDigestText(matches)
-            }
+            service_id: state.cfg.emailjsService, template_id: state.cfg.emailjsTemplate, user_id: state.cfg.emailjsKey,
+            template_params: { to_email: state.cfg.profile.email, subject: `JobScout: ${matches.length} new R&D/Academia match(es)`, message: buildDigestText(matches) }
           })
         });
         if (res.ok) { showStatus(`Email sent via EmailJS to ${state.cfg.profile.email}.`); return true; }
@@ -2067,10 +2133,10 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     }
 
     async function triggerEmailDigest() {
-      const th = Number(state.cfg.profile.alertThreshold) || 60;
+      const th = Number(state.cfg.profile.alertThreshold) || 55;
       let list = state.jobs.filter(j => j.status === "New" && j.matchScore >= th);
       if (!list.length) list = state.jobs.filter(j => j.status !== "Dismissed").sort((a,b) => b.matchScore - a.matchScore).slice(0, 8);
-      if (!list.length) { showStatus("No offers to email yet. Run a Search first."); return; }
+      if (!list.length) { showStatus("No offers to email yet. Run Search first."); return; }
       if (state.cfg.emailjsService && state.cfg.emailjsTemplate && state.cfg.emailjsKey) {
         if (await sendEmailViaEmailJS(list)) return;
       }
@@ -2081,19 +2147,16 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     function downloadTextFile(filename, content, mime = "text/plain;charset=utf-8") {
       const blob = new Blob([content], { type: mime });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
 
     function exportCSV() {
-      const headers = ["Scope", "Match %", "Role", "Company", "Location", "Source", "Date", "Status", "Direct Link"];
+      const headers = ["Scope", "Track", "Match %", "Role", "Company", "Location", "Source", "Date", "Status", "Direct Link"];
       const rows = state.jobs.map(j => [
         j.scope === "local" ? "Local (Pomorskie)" : "Global Remote",
-        j.matchScore + "%", j.title, j.company, j.location, j.source, j.datePosted, j.status, j.url
+        (j.track || "rd").toUpperCase(), j.matchScore + "%", j.title, j.company, j.location, j.source, j.datePosted, j.status, j.url
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
       downloadTextFile("jobscout_results.csv", [headers.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
     }
@@ -2103,10 +2166,10 @@ University of Southampton (ORC): PhD Optoelectronics, patents US9627839B2 (licen
     }
 
     // =========================================================================
-    // 8. GITHUB ACTIONS WORKFLOW + EXPANDED POLAND PYTHON SCANNER
+    // 8. GITHUB ACTIONS WORKFLOW + BROADENED PYTHON SCANNER (INDUSTRY + ACADEMIA)
     // =========================================================================
     function generateWorkflowYaml() {
-      return `name: Daily JobScout Poland & Global Search
+      return `name: Daily JobScout R&D, Academia & Tech Mgmt Scan
 
 on:
   schedule:
@@ -2124,8 +2187,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests
-      - name: Scan Poland & Global Sources + Email New Matches
+      - run: pip install requests beautifulsoup4
+      - name: Scan Industry R&D, Polish Academia & Global Sources
         env:
           ALERT_EMAIL: \${{ secrets.ALERT_EMAIL || '${state.cfg.profile.email}' }}
           SMTP_USER: \${{ secrets.SMTP_USER }}
@@ -2141,38 +2204,64 @@ jobs:
           git config user.name "JobScout Bot"
           git config user.email "actions@github.com"
           git add jobs.json
-          git diff --staged --quiet || git commit -m "chore: update jobs.json"
+          git diff --staged --quiet || git commit -m "chore: update jobs.json (R&D + Academia + Mgmt)"
           git push`;
     }
 
     function generateScannerPy() {
       const k = state.cfg.profile.keywords;
-      const queries = getUserQueries(6);
+      const queries = getUserQueries(7);
       const sr = parseKwList(state.cfg.atsSmartSlugs);
       const gh = parseKwList(state.cfg.atsGreenhouseSlugs);
+      const ab = parseKwList(state.cfg.atsAshbySlugs);
       const lv = parseKwList(state.cfg.atsLeverSlugs);
+      const rc = parseKwList(state.cfg.atsRecruiteeSlugs);
+      const wk = parseKwList(state.cfg.atsWorkableSlugs);
+      const ps = parseKwList(state.cfg.atsPersonioSlugs);
+      const rss = (state.cfg.customRssUrls || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+
       return `#!/usr/bin/env python3
 """
-JobScout Extended Poland + Global Automated Scanner (GitHub Actions Companion)
-Poland Local Sources: SOLID.Jobs (Engineering/IT/Other), SmartRecruiters PL (Huber+Suhner Tczew/Swarozyn/Gdansk, Bosch, Siemens, etc.),
-Greenhouse/Lever (Graphcore Gdansk, Dynatrace Gdansk, Photonics Cos), JustJoin.it, RocketJobs.pl, NoFluffJobs,
-The Muse (Poland), Arbeitnow, optional Adzuna PL & Jooble PL.
-Global Remote Sources: Remotive, Himalayas, RemoteOK, Jobicy, WFH Alert.
+JobScout Broadened R&D, Academia & Tech Management Scanner (GitHub Actions Companion)
+Covers 25+ Sources:
+  ACADEMIA & RESEARCH:
+    - NCN Baza Ofert (www2.ncn.gov.pl/baza-ofert/)
+    - Baza Ogloszen Nauka.gov.pl (MEiN)
+    - Politechnika Gdanska BIP (pg.edu.pl/bip/oferty-pracy)
+    - Uniwersytet Gdanski BIP & ICTQT (bip.ug.edu.pl)
+    - IMP PAN Gdansk (imp.gda.pl)
+    - EURAXESS Poland & Europe (euraxess.ec.europa.eu)
+    - Academic RSS feeds (jobs.ac.uk Physics & Engineering, etc.)
+  INDUSTRY R&D, PHOTONICS & TECH MANAGEMENT:
+    - SmartRecruiters (Huber+Suhner Swarożyn/Tczew/Gdansk, CERN, Bosch, Siemens, ZF, Nokia, Aptiv, Jabil, Northvolt, ABB...)
+    - Greenhouse (Graphcore, Dynatrace, IonQ, PsiQuantum, Lightmatter, Xanadu, Quantinuum, Luminar, Ouster, SpaceX...)
+    - Ashby (Shield AI, Figure AI, Physical Intelligence, Cohere, Perplexity...)
+    - Lever, Recruitee (SatRev, Tooploox...), Workable, Personio XML (Toptica, Menlo Systems, Attocube, NKT Photonics...)
+    - SOLID.Jobs PL (Engineering/IT/Other), JustJoin.it, RocketJobs.pl, NoFluffJobs, Adzuna PL, Jooble PL
+    - Remotive, Himalayas, RemoteOK, Jobicy, Arbeitnow, The Muse, WFH Alert
 """
 import os, json, math, re, smtplib, unicodedata
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.message import EmailMessage
+from urllib.parse import urljoin
 import requests
+from bs4 import BeautifulSoup
 
 JOBS_FILE = "jobs.json"
 RADIUS_KM = float(os.getenv("LOCAL_RADIUS_KM", "${state.cfg.profile.radiusKm}"))
 MIN_ALERT_SCORE = int(os.getenv("MIN_ALERT_SCORE", "${state.cfg.profile.alertThreshold}"))
-HEADERS = {"User-Agent": "JobScout-Radar/3.0", "Accept": "application/json"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; JobScout-Research-Radar/4.0)"}
 
 SEARCH_QUERIES = ${JSON.stringify(queries)}
 SR_SLUGS = ${JSON.stringify(sr)}
 GH_SLUGS = ${JSON.stringify(gh)}
+AB_SLUGS = ${JSON.stringify(ab)}
 LV_SLUGS = ${JSON.stringify(lv)}
+RC_SLUGS = ${JSON.stringify(rc)}
+WK_SLUGS = ${JSON.stringify(wk)}
+PS_SLUGS = ${JSON.stringify(ps)}
+RSS_URLS = ${JSON.stringify(rss)}
 
 DOMAIN_KW = [x.strip() for x in """${k.domain}""".lower().split(",") if x.strip()]
 LEAD_KW   = [x.strip() for x in """${k.leadership}""".lower().split(",") if x.strip()]
@@ -2190,6 +2279,7 @@ PL_CITIES = {
     "kwidzyn": (53.7249, 18.9311), "pomorskie": (54.3520, 18.6466), "pomerania": (54.3520, 18.6466),
     "warsaw": (52.2297, 21.0122), "warszawa": (52.2297, 21.0122), "krakow": (50.0647, 19.9450),
     "wroclaw": (51.1079, 17.0385), "poznan": (52.4064, 16.9252), "katowice": (50.2649, 19.0238),
+    "lodz": (51.7592, 19.4560), "lublin": (51.2465, 22.5684), "gliwice": (50.2945, 18.6714),
 }
 
 def norm(s):
@@ -2205,21 +2295,30 @@ def haversine(lat1, lon1, lat2, lon2):
     a = math.sin(dlat/2)**2 + math.cos(math.radians(lat1))*math.cos(math.radians(lat2))*math.sin(dlon/2)**2
     return 2 * R * math.asin(math.sqrt(a))
 
-def classify(job):
-    loc = norm(f"{job.get('location','')} {job.get('title','')}")
+def classify_track(job):
+    if job.get("track"): return job["track"]
+    hay = norm(f"{job.get('title','')} {job.get('company','')} {job.get('source','')} {job.get('description','')[:400]}")
+    if re.search(r"\\b(postdoc|post-doc|adiunkt|professor|profesor|lecturer|research fellow|principal investigator|university|uniwersytet|politechnika|instytut|pan|ncn|euraxess|nauka\\.gov|ictqt|gumed|cern|academic|faculty|katedra)\\b", hay):
+        return "acad"
+    if re.search(r"\\b(r&d|b\\+r|research|scientist|badawcz|photonics|fotonik|laser|optic|optyk|physics|fizyk|quantum|lidar|sensor|semiconductor|hardware|embedded|metrology|robotics|laboratory)\\b", hay):
+        return "rd"
+    return "mgmt"
+
+def classify_scope(job):
+    if job.get("scope"): return job["scope"]
+    loc = norm(f"{job.get('location','')} {job.get('title','')} {job.get('company','')}")
     is_remote = bool(job.get("remote")) or bool(re.search(r"\\b(remote|worldwide|anywhere|emea remote|eu remote|flexible / remote|zdalnie)\\b", loc))
     if job.get("lat") and job.get("lon"):
         try:
             if min(haversine(float(job["lat"]), float(job["lon"]), a[1], a[2]) for a in ANCHORS) <= RADIUS_KM:
                 return "local"
-        except Exception:
-            pass
+        except Exception: pass
+    if re.search(r"\\b(politechnika gdanska|gdansk tech|uniwersytet gdanski|imp pan|io pan|gumed|ictqt|polpharma)\\b", loc):
+        return "local"
     for city, (lat, lon) in PL_CITIES.items():
         if city in loc:
-            if min(haversine(lat, lon, a[1], a[2]) for a in ANCHORS) <= RADIUS_KM:
-                return "local"
-            elif not is_remote:
-                return None
+            if min(haversine(lat, lon, a[1], a[2]) for a in ANCHORS) <= RADIUS_KM: return "local"
+            elif not is_remote: return None
     if is_remote and not re.search(r"\\b(us only|usa only|united states only|uk only|canada only|latam only|australia only)\\b", loc):
         return "global"
     return None
@@ -2229,18 +2328,123 @@ def score_job(job):
     text = f"{title} {job.get('company','')} {job.get('description','')}".lower()
     hits = lambda kws: [k for k in kws if (re.search(rf"\\b{re.escape(k)}\\b", text) if len(k)<=3 else k in text)]
     d, l, e, s = hits(DOMAIN_KW), hits(LEAD_KW), hits(EXEC_KW), hits(SEN_KW)
-    sc = (min(40, round(40*(1-math.exp(-len(d)/2.6)))) +
-          min(30, round(30*(1-math.exp(-len(l)/2.2)))) +
-          min(20, round(20*(1-math.exp(-len(e)/2.5)))) +
+    sc = (min(40, round(40*(1-math.exp(-len(d)/2.5)))) +
+          min(30, round(30*(1-math.exp(-len(l)/2.1)))) +
+          min(20, round(20*(1-math.exp(-len(e)/2.4)))) +
           min(10, round(10*(1-math.exp(-len(s)/1.8)))))
-    if any(k in title for k in DOMAIN_KW): sc += 8
+    if any(k in title for k in DOMAIN_KW): sc += 9
     if any(k in title for k in LEAD_KW): sc += 7
-    if re.search(r"\\b(intern|junior|młodszy|staż|sales representative|przedstawiciel handlowy|recruiter|customer support|sprzedawca|kierowca|magazynier)\\b", title): sc -= 24
+    if re.search(r"\\b(intern|junior|student|doktorant|phd student|młodszy|staż|sales representative|recruiter|customer support|sprzedawca|kierowca|magazynier)\\b", title): sc -= 24
     return max(5, min(98, sc))
 
+def scrape_polish_academia():
+    out = []
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    # A. NCN Baza Ofert (OPUS, SONATA, MAESTRO, Post-doc across Poland incl. PG, UG, IMP PAN)
+    try:
+        html = requests.get("https://www2.ncn.gov.pl/baza-ofert/", headers=HEADERS, timeout=20).text
+        soup = BeautifulSoup(html, "html.parser")
+        for a in soup.select("a[href*='oferta']"):
+            block = a.find_parent(["li", "div", "tr"]) or a
+            txt = " ".join(block.get_text(" ", strip=True).split())
+            if len(txt) < 12: continue
+            href = urljoin("https://www2.ncn.gov.pl/baza-ofert/", a.get("href", ""))
+            m_date = re.search(r"202\\d-\\d{2}-\\d{2}", txt)
+            out.append({"title": a.get_text(" ", strip=True) or txt[:90], "company": "NCN Research Project",
+                        "url": href, "source": "NCN Baza Ofert", "datePosted": m_date.group(0) if m_date else today,
+                        "location": txt[:140], "remote": False, "track": "acad", "description": txt})
+    except Exception as ex: print("NCN err:", ex)
+
+    # B. Politechnika Gdanska BIP (pg.edu.pl/bip/oferty-pracy)
+    try:
+        html = requests.get("https://pg.edu.pl/bip/oferty-pracy", headers=HEADERS, timeout=20).text
+        soup = BeautifulSoup(html, "html.parser")
+        for a in soup.select("a[href]"):
+            title = a.get_text(" ", strip=True)
+            href = urljoin("https://pg.edu.pl/bip/oferty-pracy", a.get("href", ""))
+            if any(w in norm(title) for w in ("adiunkt", "profesor", "asystent", "post-doc", "postdoc", "badawcz", "kierownik", "inzynier", "specjalista", "konkurs")):
+                out.append({"title": title[:140], "company": "Politechnika Gdańska", "url": href,
+                            "source": "PG BIP", "datePosted": today, "location": "Gdańsk, Pomorskie",
+                            "scope": "local", "track": "acad", "remote": False, "description": title})
+    except Exception as ex: print("PG BIP err:", ex)
+
+    # C. Uniwersytet Gdanski BIP (incl. ICTQT Quantum Technologies)
+    try:
+        html = requests.get("https://bip.ug.edu.pl/ogloszenia_i_komunikaty/praca_na_ug", headers=HEADERS, timeout=20).text
+        soup = BeautifulSoup(html, "html.parser")
+        for a in soup.select("a[href*='ogloszenia']"):
+            title = a.get_text(" ", strip=True)
+            if len(title) < 10: continue
+            href = urljoin("https://bip.ug.edu.pl", a.get("href", ""))
+            out.append({"title": title[:140], "company": "Uniwersytet Gdański / ICTQT", "url": href,
+                        "source": "UG BIP", "datePosted": today, "location": "Gdańsk / Sopot, Pomorskie",
+                        "scope": "local", "track": "acad", "remote": False, "description": title})
+    except Exception as ex: print("UG BIP err:", ex)
+
+    # D. IMP PAN Gdansk (Institute of Fluid-Flow Machinery — Lasers, Photonics, Plasma)
+    try:
+        html = requests.get("https://www.imp.gda.pl/pl/ogloszenia/oferty-pracy", headers=HEADERS, timeout=20).text
+        soup = BeautifulSoup(html, "html.parser")
+        for a in soup.select("a[href]"):
+            parent_txt = " ".join((a.find_parent(["li", "p", "div"]) or a).get_text(" ", strip=True).split())
+            if re.search(r"202[5-7]", parent_txt) and any(w in norm(parent_txt) for w in ("adiunkt", "profesor", "post-doc", "badawcz", "laser", "fotonic", "konkurs")):
+                href = urljoin("https://www.imp.gda.pl", a.get("href", ""))
+                out.append({"title": parent_txt[:130], "company": "IMP PAN Gdańsk", "url": href,
+                            "source": "IMP PAN", "datePosted": today, "location": "Gdańsk, Pomorskie",
+                            "scope": "local", "track": "acad", "remote": False, "description": parent_txt})
+    except Exception as ex: print("IMP PAN err:", ex)
+
+    # E. Baza Ogloszen Nauka.gov.pl (MEiN)
+    try:
+        html = requests.get("https://bazaogloszen.nauka.gov.pl/", headers=HEADERS, timeout=20).text
+        soup = BeautifulSoup(html, "html.parser")
+        for a in soup.select("a[href*='/oferta/']"):
+            block = a.find_parent(["article", "div", "li"]) or a
+            txt = " ".join(block.get_text(" ", strip=True).split())
+            href = urljoin("https://bazaogloszen.nauka.gov.pl/", a.get("href", ""))
+            out.append({"title": a.get_text(" ", strip=True) or txt[:100], "company": "Polish Academic Institution",
+                        "url": href, "source": "Nauka.gov.pl", "datePosted": today,
+                        "location": txt[:140], "remote": False, "track": "acad", "description": txt})
+    except Exception as ex: print("Nauka.gov err:", ex)
+
+    # F. EURAXESS Poland
+    try:
+        html = requests.get("https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A782", headers=HEADERS, timeout=20).text
+        soup = BeautifulSoup(html, "html.parser")
+        for a in soup.select("a[href*='/jobs/']"):
+            title = a.get_text(" ", strip=True)
+            href = urljoin("https://euraxess.ec.europa.eu", a.get("href", ""))
+            if not re.search(r"/jobs/\\d+", href) or len(title) < 8: continue
+            block = a.find_parent(["article", "li", "div"]) or a
+            txt = " ".join(block.get_text(" ", strip=True).split())
+            out.append({"title": title[:140], "company": "EURAXESS Institution", "url": href,
+                        "source": "EURAXESS", "datePosted": today, "location": txt[:140],
+                        "remote": "remote" in txt.lower(), "track": "acad", "description": txt})
+    except Exception as ex: print("EURAXESS err:", ex)
+
+    # G. Academic RSS Feeds (jobs.ac.uk Physics / Engineering, etc.)
+    for rss_url in RSS_URLS:
+        try:
+            xml_txt = requests.get(rss_url, headers=HEADERS, timeout=20).text
+            root = ET.fromstring(xml_txt)
+            for item in root.findall(".//item")[:50]:
+                t = (item.findtext("title") or "").strip()
+                l = (item.findtext("link") or "").strip()
+                d = strip_html(item.findtext("description") or "")
+                pub = (item.findtext("pubDate") or "")[:16]
+                is_rem = bool(re.search(r"\\b(remote|international|europe|poland|gdansk)\\b", f"{t} {d}", re.I))
+                if t and l:
+                    out.append({"title": t, "company": "Academic RSS", "url": l, "source": "Academic RSS",
+                                "datePosted": today, "location": "Remote / Intl Academia" if is_rem else "Academic",
+                                "remote": is_rem, "track": "acad", "description": d[:1200]})
+        except Exception as ex: print("RSS err:", rss_url, ex)
+    return out
+
 def fetch_all():
-    raw = []
-    # 1. SOLID.Jobs (Poland Engineering / IT / Other)
+    raw = scrape_polish_academia()
+
+    # 1. SOLID.Jobs (PL Engineering / IT / Other)
     for div in ("Engineering", "IT", "Other"):
         try:
             r = requests.get(f"https://solid.jobs/public-api/offers/{div}?campaign=jobscout&pageSize=100", headers=HEADERS, timeout=20).json()
@@ -2251,33 +2455,46 @@ def fetch_all():
                 link = j.get("offerUrl") or j.get("url") or (f"https://solid.jobs/offer/{j['id']}" if j.get("id") else "")
                 if link and not link.startswith("http"): link = "https://solid.jobs" + link
                 raw.append({"title": j.get("jobTitle") or j.get("title",""), "company": j.get("companyName",""),
-                            "url": link, "source": f"SOLID.Jobs ({div})", "datePosted": str(j.get("validFrom") or j.get("createdAt",""))[:10],
+                            "url": link, "source": f"SOLID.Jobs ({div})", "datePosted": str(j.get("validFrom") or "")[:10],
                             "location": cities or "Poland", "remote": is_rem, "description": strip_html(str(j.get("requiredSkills","")))[:1200]})
-        except Exception as ex: print(f"SOLID {div} err:", ex)
+        except Exception: pass
 
-    # 2. SmartRecruiters PL
+    # 2. SmartRecruiters (PL + CERN)
     for slug in SR_SLUGS:
-        try:
-            r = requests.get(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?country=pl&limit=100", headers=HEADERS, timeout=20).json()
-            for j in r.get("content", []):
-                lo = j.get("location") or {}
-                loc = ", ".join(x for x in (lo.get("city"), lo.get("region"), (lo.get("country") or "").upper()) if x)
-                raw.append({"title": j.get("name",""), "company": (j.get("company") or {}).get("name", slug),
-                            "url": f"https://jobs.smartrecruiters.com/{slug}/{j.get('id')}", "source": "SmartRecruiters",
-                            "datePosted": str(j.get("releasedDate",""))[:10], "location": loc, "remote": bool(lo.get("remote")),
-                            "description": f"{(j.get('department') or {}).get('label','')} {(j.get('function') or {}).get('label','')}"})
-        except Exception as ex: print(f"SR {slug} err:", ex)
+        urls = [f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100"] if slug.lower()=="cern" else [
+            f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?country=pl&limit=100",
+            f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?q=Remote&limit=40"
+        ]
+        for u in urls:
+            try:
+                for j in requests.get(u, headers=HEADERS, timeout=20).json().get("content", []):
+                    lo = j.get("location") or {}
+                    loc = ", ".join(x for x in (lo.get("city"), lo.get("region"), (lo.get("country") or "").upper()) if x)
+                    raw.append({"title": j.get("name",""), "company": (j.get("company") or {}).get("name", slug),
+                                "url": f"https://jobs.smartrecruiters.com/{slug}/{j.get('id')}", "source": "SmartRecruiters",
+                                "datePosted": str(j.get("releasedDate",""))[:10], "location": loc, "remote": bool(lo.get("remote")),
+                                "description": f"{(j.get('department') or {}).get('label','')} {(j.get('function') or {}).get('label','')}"})
+            except Exception: pass
 
-    # 3. Greenhouse & Lever
+    # 3. Greenhouse, Ashby, Lever, Recruitee, Workable, Personio XML
     for slug in GH_SLUGS:
         try:
-            r = requests.get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true", headers=HEADERS, timeout=20).json()
-            for j in r.get("jobs", []):
+            for j in requests.get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true", headers=HEADERS, timeout=20).json().get("jobs", []):
                 loc = (j.get("location") or {}).get("name","")
                 raw.append({"title": j["title"], "company": slug.capitalize(), "url": j["absolute_url"], "source": "Greenhouse",
-                            "datePosted": str(j.get("updated_at",""))[:10], "location": loc, "remote": bool(re.search(r"remote|anywhere|emea|europe", loc, re.I)),
-                            "description": strip_html(j.get("content",""))[:1200]})
-        except Exception as ex: print(f"GH {slug} err:", ex)
+                            "datePosted": str(j.get("updated_at",""))[:10], "location": loc,
+                            "remote": bool(re.search(r"remote|anywhere|emea|europe", loc, re.I)), "description": strip_html(j.get("content",""))[:1200]})
+        except Exception: pass
+
+    for slug in AB_SLUGS:
+        try:
+            for j in requests.get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}", headers=HEADERS, timeout=20).json().get("jobs", []):
+                loc = j.get("location","")
+                raw.append({"title": j["title"], "company": slug.capitalize(), "url": j.get("jobUrl") or j.get("applyUrl",""), "source": "Ashby",
+                            "datePosted": str(j.get("publishedAt",""))[:10], "location": loc,
+                            "remote": bool(j.get("isRemote")) or bool(re.search(r"remote|anywhere|emea|europe", loc, re.I)),
+                            "description": strip_html(j.get("descriptionPlain") or j.get("descriptionHtml",""))[:1200]})
+        except Exception: pass
 
     for slug in LV_SLUGS:
         try:
@@ -2287,12 +2504,45 @@ def fetch_all():
                 raw.append({"title": j.get("text",""), "company": slug.capitalize(), "url": j.get("hostedUrl") or j.get("applyUrl",""), "source": "Lever",
                             "datePosted": datetime.fromtimestamp((j.get("createdAt") or 0)/1000, tz=timezone.utc).strftime("%Y-%m-%d") if j.get("createdAt") else "",
                             "location": loc.strip(), "remote": "remote" in loc.lower(), "description": strip_html(j.get("descriptionPlain",""))[:1200]})
-        except Exception as ex: print(f"Lever {slug} err:", ex)
+        except Exception: pass
 
-    # 4. JustJoin.it & RocketJobs.pl & NoFluffJobs
+    for slug in RC_SLUGS:
+        try:
+            for j in requests.get(f"https://{slug}.recruitee.com/api/offers/", headers=HEADERS, timeout=20).json().get("offers", []):
+                loc = ", ".join(x for x in (j.get("city"), j.get("country")) if x)
+                raw.append({"title": j.get("title",""), "company": j.get("company_name") or slug, "url": j.get("careers_url",""), "source": "Recruitee",
+                            "datePosted": str(j.get("published_at",""))[:10], "location": loc, "remote": bool(j.get("remote")),
+                            "description": strip_html(f"{j.get('department','')} {j.get('description','')}")[:1200]})
+        except Exception: pass
+
+    for slug in WK_SLUGS:
+        try:
+            r = requests.get(f"https://apply.workable.com/api/v1/widget/accounts/{slug}", headers=HEADERS, timeout=20).json()
+            for j in r.get("jobs", []):
+                loc = ", ".join(x for x in (j.get("city"), j.get("country")) if x)
+                raw.append({"title": j.get("title",""), "company": r.get("name") or slug, "url": j.get("url") or j.get("shortlink",""), "source": "Workable",
+                            "datePosted": str(j.get("published_on",""))[:10], "location": loc, "remote": bool(j.get("telecommuting")),
+                            "description": f"{j.get('department','')} {j.get('employment_type','')}"})
+        except Exception: pass
+
+    for slug in PS_SLUGS:
+        try:
+            xml_txt = requests.get(f"https://{slug}.jobs.personio.de/xml", headers=HEADERS, timeout=20).text
+            root = ET.fromstring(xml_txt)
+            for pos in root.findall(".//position"):
+                t = (pos.findtext("name") or "").strip()
+                pid = (pos.findtext("id") or "").strip()
+                loc = (pos.findtext("office") or "").strip()
+                d = strip_html(" ".join(el.text or "" for el in pos.findall(".//value")))
+                is_rem = bool(re.search(r"remote|home\\s*office|mobile", f"{loc} {t} {d}", re.I))
+                if t and pid:
+                    raw.append({"title": t, "company": slug.capitalize(), "url": f"https://{slug}.jobs.personio.de/job/{pid}", "source": "Personio",
+                                "datePosted": str(pos.findtext("createdAt") or "")[:10], "location": loc, "remote": is_rem, "description": d[:1200]})
+        except Exception: pass
+
+    # 4. Polish Tech & Engineering Portals (JustJoin.it, RocketJobs.pl, NoFluffJobs)
     for name, url, base in [
         ("JustJoin.it", "https://justjoin.it/api/candidate-api/offers?city=gdansk&page=1&itemsCount=100", "https://justjoin.it/job-offer/"),
-        ("JustJoin.it", "https://justjoin.it/api/offers", "https://justjoin.it/job-offer/"),
         ("RocketJobs.pl", "https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page=1&itemsCount=100", "https://rocketjobs.pl/oferta-pracy/"),
     ]:
         try:
@@ -2301,13 +2551,13 @@ def fetch_all():
             for j in items:
                 raw.append({"title": j.get("title",""), "company": j.get("companyName") or j.get("company_name",""),
                             "url": base + str(j.get("slug") or j.get("id")), "source": name,
-                            "datePosted": str(j.get("publishedAt") or j.get("published_at",""))[:10],
-                            "location": j.get("city",""), "lat": j.get("latitude"), "lon": j.get("longitude"),
-                            "remote": j.get("workplaceType") == "remote" or bool(j.get("remote")),
+                            "datePosted": str(j.get("publishedAt") or "")[:10], "location": j.get("city",""),
+                            "lat": j.get("latitude"), "lon": j.get("longitude"),
+                            "remote": j.get("workplaceType")=="remote" or bool(j.get("remote")),
                             "description": ", ".join((s.get("name","") if isinstance(s,dict) else str(s)) for s in (j.get("requiredSkills") or j.get("skills") or []))})
-        except Exception as ex: print(f"{name} err:", ex)
+        except Exception: pass
 
-    for q in ("manager", "architect", "hardware", "project", "r&d"):
+    for q in ("manager", "architect", "hardware", "research", "project"):
         try:
             r = requests.post("https://nofluffjobs.com/api/search/posting?sort=newest", json={"criteria": q, "region": "pl"}, headers=HEADERS, timeout=20).json()
             for p in r.get("postings", []):
@@ -2316,20 +2566,18 @@ def fetch_all():
                 raw.append({"title": p.get("title",""), "company": p.get("name",""), "url": f"https://nofluffjobs.com/pl/job/{p.get('url') or p.get('id')}",
                             "source": "NoFluffJobs", "datePosted": datetime.fromtimestamp((p.get("posted") or 0)/1000, tz=timezone.utc).strftime("%Y-%m-%d") if isinstance(p.get("posted"), (int,float)) and p.get("posted")>1e10 else str(p.get("posted",""))[:10],
                             "location": ", ".join(places) or ("Remote" if is_rem else "Poland"), "remote": is_rem, "description": p.get("category","")})
-        except Exception as ex: print("NFJ err:", ex)
+        except Exception: pass
 
-    # 5. Global Remote (Remotive, Himalayas, RemoteOK, Jobicy, Arbeitnow, The Muse, WFH Alert)
-    for q in SEARCH_QUERIES[:5]:
+    # 5. Global Remote Aggregators (Remotive, Himalayas, RemoteOK, Jobicy, Arbeitnow)
+    for q in SEARCH_QUERIES[:6]:
         try:
-            r = requests.get(f"https://remotive.com/api/remote-jobs?search={q}&limit=25", headers=HEADERS, timeout=20).json()
-            for j in r.get("jobs", []):
+            for j in requests.get(f"https://remotive.com/api/remote-jobs?search={q}&limit=25", headers=HEADERS, timeout=20).json().get("jobs", []):
                 raw.append({"title": j["title"], "company": j["company_name"], "url": j["url"], "source": "Remotive",
                             "datePosted": str(j.get("publication_date",""))[:10], "location": j.get("candidate_required_location","Remote"),
                             "remote": True, "description": strip_html(j.get("description",""))[:1200]})
         except Exception: pass
         try:
-            r = requests.get(f"https://himalayas.app/jobs/api/search?q={q}&page=1", headers=HEADERS, timeout=20).json()
-            for j in r.get("jobs", []):
+            for j in requests.get(f"https://himalayas.app/jobs/api/search?q={q}&page=1", headers=HEADERS, timeout=20).json().get("jobs", []):
                 raw.append({"title": j["title"], "company": j.get("companyName",""), "url": j.get("applicationLink") or j.get("guid",""), "source": "Himalayas",
                             "datePosted": datetime.fromtimestamp(j.get("pubDate",0), tz=timezone.utc).strftime("%Y-%m-%d") if j.get("pubDate") else "",
                             "location": ", ".join(j.get("locationRestrictions") or []) or "Worldwide Remote", "remote": True, "description": strip_html(j.get("excerpt",""))[:1200]})
@@ -2343,14 +2591,14 @@ def fetch_all():
                             "datePosted": str(j.get("date",""))[:10], "location": j.get("location") or "Worldwide Remote", "remote": True, "description": strip_html(j.get("description",""))[:1200]})
     except Exception: pass
 
-    for u in ("https://jobicy.com/api/v2/remote-jobs?count=100", "https://jobicy.com/api/v2/remote-jobs?count=50&geo=europe"):
+    for u in ("https://jobicy.com/api/v2/remote-jobs?count=100", "https://jobicy.com/api/v2/remote-jobs?count=50&geo=europe", "https://jobicy.com/api/v2/remote-jobs?count=50&industry=engineering"):
         try:
             for j in requests.get(u, headers=HEADERS, timeout=20).json().get("jobs", []):
                 raw.append({"title": j["jobTitle"], "company": j["companyName"], "url": j["url"], "source": "Jobicy",
                             "datePosted": str(j.get("pubDate",""))[:10], "location": j.get("jobGeo") or "Global Remote", "remote": True, "description": strip_html(j.get("jobExcerpt",""))[:1200]})
         except Exception: pass
 
-    for page in (1, 2, 3):
+    for page in (1, 2, 3, 4):
         try:
             for j in requests.get(f"https://www.arbeitnow.com/api/job-board-api?page={page}", headers=HEADERS, timeout=20).json().get("data", []):
                 raw.append({"title": j["title"], "company": j["company_name"], "url": j["url"], "source": "Arbeitnow",
@@ -2362,7 +2610,7 @@ def fetch_all():
     app_id, app_key = os.getenv("ADZUNA_APP_ID",""), os.getenv("ADZUNA_APP_KEY","")
     if app_id and app_key:
         for where in ("Gdansk", "Starogard Gdanski"):
-            for what in ("program manager", "R&D", "kierownik projektu", "inżynier", "laser optics"):
+            for what in ("R&D", "badawczo", "program manager", "kierownik projektu", "adiunkt", "laser optics"):
                 try:
                     r = requests.get(f"https://api.adzuna.com/v1/api/jobs/pl/search/1?app_id={app_id}&app_key={app_key}&results_per_page=15&what={what}&where={where}&distance={int(RADIUS_KM)}", timeout=20).json()
                     for j in r.get("results", []):
@@ -2376,7 +2624,7 @@ def fetch_all():
     if jkey:
         jrad = "40" if RADIUS_KM <= 40 else "80"
         for loc in ("Gdańsk", "Starogard Gdański"):
-            for kw in ("program manager", "kierownik projektu", "R&D", "inżynier"):
+            for kw in ("R&D", "badawczo-rozwojowy", "kierownik projektu", "adiunkt", "program manager"):
                 try:
                     r = requests.post(f"https://pl.jooble.org/api/{jkey}", json={"keywords": kw, "location": loc, "radius": jrad, "page": "1"}, timeout=20).json()
                     for j in r.get("jobs", []):
@@ -2390,7 +2638,7 @@ def send_email(new_matches):
     user, pwd, to_addr = os.getenv("SMTP_USER"), os.getenv("SMTP_PASS"), os.getenv("ALERT_EMAIL")
     if not (user and pwd and to_addr): return
     msg = EmailMessage()
-    msg["Subject"] = f"JobScout: {len(new_matches)} New Match(es) Found"
+    msg["Subject"] = f"JobScout: {len(new_matches)} New R&D / Academia / Mgmt Match(es)"
     msg["From"], msg["To"] = user, to_addr
     lines = ["New live job offers matching your CV:\\n"]
     for scope_lbl, sc_key in (("LOCAL POMORSKIE", "local"), ("GLOBAL REMOTE", "global")):
@@ -2398,7 +2646,7 @@ def send_email(new_matches):
         if sub:
             lines.append(f"=== {scope_lbl} ===")
             for m in sub:
-                lines.append(f"[{m['matchScore']}%] {m['title']} @ {m['company']} ({m['location']}) | {m['source']} | {m['datePosted']}\\n{m['url']}\\n")
+                lines.append(f"[{m['matchScore']}% | {m.get('track','rd').upper()}] {m['title']} @ {m['company']} ({m['location']}) | {m['source']} | {m['datePosted']}\\n{m['url']}\\n")
     msg.set_content("\\n".join(lines))
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(user, pwd)
@@ -2415,11 +2663,12 @@ def main():
     new_high = []
     for raw in fetch_all():
         if not raw.get("title") or not raw.get("url"): continue
-        scope = classify(raw)
+        scope = classify_scope(raw)
         if not scope: continue
+        track = classify_track(raw)
         sc = score_job(raw)
         if raw["url"] not in existing:
-            raw["scope"], raw["matchScore"], raw["firstSeen"] = scope, sc, datetime.now(timezone.utc).isoformat()
+            raw["scope"], raw["track"], raw["matchScore"], raw["firstSeen"] = scope, track, sc, datetime.now(timezone.utc).isoformat()
             existing[raw["url"]] = raw
             if sc >= MIN_ALERT_SCORE: new_high.append(raw)
 
@@ -2443,8 +2692,7 @@ if __name__ == "__main__":
     window.hideStatus = function() { document.getElementById("statusBanner").classList.remove("visible"); };
 
     function populateFormsFromState() {
-      const p = state.cfg.profile;
-      const en = state.cfg.enabledSources;
+      const p = state.cfg.profile, en = state.cfg.enabledSources;
       document.getElementById("cvFileLink").value = p.cvFileLink || "Dr_Rafal_Cieslak_CV.docx";
       document.getElementById("btnOpenRepoCV").href = "./" + (p.cvFileLink || "Dr_Rafal_Cieslak_CV.docx");
       document.getElementById("cvText").value = p.cvText;
@@ -2456,14 +2704,19 @@ if __name__ == "__main__":
       document.getElementById("radiusDisplay").textContent = p.radiusKm + " km";
 
       document.getElementById("searchKeywords").value = state.cfg.searchKeywords;
-      document.getElementById("srcSolidJobs").checked = Boolean(en.solidjobs);
       document.getElementById("srcSmartRecruiters").checked = Boolean(en.smartrecruiters);
-      document.getElementById("srcAtsBoards").checked = Boolean(en.ats);
+      document.getElementById("srcGreenhouse").checked = Boolean(en.greenhouse);
+      document.getElementById("srcAshby").checked = Boolean(en.ashby);
+      document.getElementById("srcLever").checked = Boolean(en.lever);
+      document.getElementById("srcRecruitee").checked = Boolean(en.recruitee);
+      document.getElementById("srcWorkable").checked = Boolean(en.workable);
+      document.getElementById("srcSolidJobs").checked = Boolean(en.solidjobs);
       document.getElementById("srcJustJoin").checked = Boolean(en.justjoin);
       document.getElementById("srcRocketJobs").checked = Boolean(en.rocketjobs);
       document.getElementById("srcNoFluff").checked = Boolean(en.nofluff);
       document.getElementById("srcTheMuse").checked = Boolean(en.themuse);
       document.getElementById("srcArbeitnow").checked = Boolean(en.arbeitnow);
+      document.getElementById("srcRssFeeds").checked = Boolean(en.rssfeeds);
       document.getElementById("srcRemotive").checked = Boolean(en.remotive);
       document.getElementById("srcHimalayas").checked = Boolean(en.himalayas);
       document.getElementById("srcRemoteOK").checked = Boolean(en.remoteok);
@@ -2472,7 +2725,13 @@ if __name__ == "__main__":
 
       document.getElementById("atsSmartSlugs").value = state.cfg.atsSmartSlugs || "";
       document.getElementById("atsGreenhouseSlugs").value = state.cfg.atsGreenhouseSlugs || "";
+      document.getElementById("atsAshbySlugs").value = state.cfg.atsAshbySlugs || "";
       document.getElementById("atsLeverSlugs").value = state.cfg.atsLeverSlugs || "";
+      document.getElementById("atsRecruiteeSlugs").value = state.cfg.atsRecruiteeSlugs || "";
+      document.getElementById("atsWorkableSlugs").value = state.cfg.atsWorkableSlugs || "";
+      document.getElementById("atsPersonioSlugs").value = state.cfg.atsPersonioSlugs || "";
+      document.getElementById("customRssUrls").value = state.cfg.customRssUrls || "";
+
       document.getElementById("autoInterval").value = String(state.cfg.autoInterval || 0);
       document.getElementById("adzunaAppId").value = state.cfg.adzunaAppId || "";
       document.getElementById("adzunaAppKey").value = state.cfg.adzunaAppKey || "";
@@ -2494,12 +2753,11 @@ if __name__ == "__main__":
       document.getElementById("btnRunSearch").addEventListener("click", runLiveSearch);
       document.getElementById("btnEmailDigest").addEventListener("click", triggerEmailDigest);
       document.getElementById("btnJumpOptions").addEventListener("click", () => {
-        const d = document.getElementById("drawerSources");
-        d.open = true;
+        document.getElementById("drawerSources").open = true;
         document.getElementById("optionsAnchor").scrollIntoView({ behavior: "smooth" });
       });
 
-      ["filterText", "filterMinMatch", "filterView", "filterStatus", "filterSource", "sortBy"].forEach(id => {
+      ["filterText", "filterTrack", "filterMinMatch", "filterView", "filterStatus", "filterSource", "sortBy"].forEach(id => {
         document.getElementById(id).addEventListener("input", renderAll);
       });
 
@@ -2509,8 +2767,7 @@ if __name__ == "__main__":
         try {
           const list = await fetchRepoJobsJson();
           const { addedCount, updatedCount } = ingestRawJobs(list);
-          renderAll();
-          showStatus(`Synced ./jobs.json: +${addedCount} new, ${updatedCount} updated.`);
+          renderAll(); showStatus(`Synced ./jobs.json: +${addedCount} new, ${updatedCount} updated.`);
         } catch { showStatus("No ./jobs.json found in this repository yet."); }
       });
       document.getElementById("btnMarkAllSeen").addEventListener("click", () => {
@@ -2555,7 +2812,7 @@ if __name__ == "__main__":
         p.radiusKm = Number(document.getElementById("localRadiusKm").value) || 50;
         state.jobs.forEach(j => {
           const r = scoreJobAgainstProfile(j);
-          j.matchScore = r.score; j.breakdown = r.breakdown; j.matchedTags = r.matchedTags;
+          j.matchScore = r.score; j.breakdown = r.breakdown; j.matchedTags = r.matchedTags; j.track = classifyTrack(j);
         });
         saveState(); renderAll(); showStatus("Profile saved & all offers re-scored.");
       });
@@ -2567,14 +2824,19 @@ if __name__ == "__main__":
       const saveSettings = () => {
         state.cfg.searchKeywords = document.getElementById("searchKeywords").value;
         state.cfg.enabledSources = {
-          solidjobs: document.getElementById("srcSolidJobs").checked,
           smartrecruiters: document.getElementById("srcSmartRecruiters").checked,
-          ats: document.getElementById("srcAtsBoards").checked,
+          greenhouse: document.getElementById("srcGreenhouse").checked,
+          ashby: document.getElementById("srcAshby").checked,
+          lever: document.getElementById("srcLever").checked,
+          recruitee: document.getElementById("srcRecruitee").checked,
+          workable: document.getElementById("srcWorkable").checked,
+          solidjobs: document.getElementById("srcSolidJobs").checked,
           justjoin: document.getElementById("srcJustJoin").checked,
           rocketjobs: document.getElementById("srcRocketJobs").checked,
           nofluff: document.getElementById("srcNoFluff").checked,
           themuse: document.getElementById("srcTheMuse").checked,
           arbeitnow: document.getElementById("srcArbeitnow").checked,
+          rssfeeds: document.getElementById("srcRssFeeds").checked,
           remotive: document.getElementById("srcRemotive").checked,
           himalayas: document.getElementById("srcHimalayas").checked,
           remoteok: document.getElementById("srcRemoteOK").checked,
@@ -2583,13 +2845,19 @@ if __name__ == "__main__":
         };
         state.cfg.atsSmartSlugs = document.getElementById("atsSmartSlugs").value;
         state.cfg.atsGreenhouseSlugs = document.getElementById("atsGreenhouseSlugs").value;
+        state.cfg.atsAshbySlugs = document.getElementById("atsAshbySlugs").value;
         state.cfg.atsLeverSlugs = document.getElementById("atsLeverSlugs").value;
+        state.cfg.atsRecruiteeSlugs = document.getElementById("atsRecruiteeSlugs").value;
+        state.cfg.atsWorkableSlugs = document.getElementById("atsWorkableSlugs").value;
+        state.cfg.atsPersonioSlugs = document.getElementById("atsPersonioSlugs").value;
+        state.cfg.customRssUrls = document.getElementById("customRssUrls").value;
+
         state.cfg.autoInterval = Number(document.getElementById("autoInterval").value) || 0;
         state.cfg.adzunaAppId = document.getElementById("adzunaAppId").value.trim();
         state.cfg.adzunaAppKey = document.getElementById("adzunaAppKey").value.trim();
         state.cfg.jooblePlKey = document.getElementById("jooblePlKey").value.trim();
         state.cfg.profile.email = document.getElementById("alertEmail").value.trim();
-        state.cfg.profile.alertThreshold = Number(document.getElementById("alertThreshold").value) || 60;
+        state.cfg.profile.alertThreshold = Number(document.getElementById("alertThreshold").value) || 55;
         state.cfg.emailjsService = document.getElementById("emailjsService").value.trim();
         state.cfg.emailjsTemplate = document.getElementById("emailjsTemplate").value.trim();
         state.cfg.emailjsKey = document.getElementById("emailjsKey").value.trim();
