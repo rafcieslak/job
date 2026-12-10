@@ -58,7 +58,7 @@
     }
     .brand { display: flex; align-items: center; gap: 8px; }
     .brand strong { font-size: 0.94rem; letter-spacing: -0.01em; }
-    .top-stats { font-size: 0.73rem; color: #cbd5e1; white-space: nowrap; }
+    .top-stats { font-size: 0.72rem; color: #cbd5e1; white-space: nowrap; }
     .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .top-input {
       background: rgba(255,255,255,0.12);
@@ -66,8 +66,8 @@
       color: #fff;
       border-radius: 5px;
       padding: 4px 7px;
-      font-size: 0.76rem;
-      width: 165px;
+      font-size: 0.75rem;
+      width: 150px;
     }
     .top-input::placeholder { color: #cbd5e1; }
     .top-input:focus { outline: none; border-color: #93c5fd; background: rgba(255,255,255,0.18); }
@@ -77,7 +77,7 @@
       color: #fff;
       border-radius: 5px;
       padding: 4px 5px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
     }
     .top-select option { color: var(--text); background: #fff; }
 
@@ -88,7 +88,7 @@
       gap: 4px;
       padding: 4px 9px;
       border-radius: 5px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
@@ -409,6 +409,14 @@
       border-radius: 4px;
       font-size: 0.76rem;
     }
+    .warn-box {
+      background: #fffbeb;
+      border-left: 3px solid #d97706;
+      padding: 6px 9px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      color: #78350f;
+    }
     .teal-box {
       background: #f0fdfa;
       border-left: 3px solid var(--teal);
@@ -466,9 +474,9 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       table { table-layout: auto; }
-      .top-input { width: 125px; }
+      .top-input { width: 120px; }
     }
   </style>
 </head>
@@ -487,6 +495,13 @@
           <option value="rd">Industry R&amp;D</option>
           <option value="acad">Academia / Research</option>
           <option value="mgmt">Tech Management</option>
+        </select>
+        <select class="top-select" id="maxAgeDays" title="Max Posting Age (controls both live backfill depth & table filter)">
+          <option value="7">Age: ≤ 7 days</option>
+          <option value="30" selected>Age: ≤ 30 days</option>
+          <option value="60">Age: ≤ 60 days</option>
+          <option value="90">Age: ≤ 90 days</option>
+          <option value="0">Age: All active</option>
         </select>
         <select class="top-select" id="filterMinMatch" title="Minimum CV Match %">
           <option value="0">≥ 0%</option>
@@ -592,16 +607,16 @@
     <!-- COLLAPSIBLE BOTTOM OPTIONS DRAWERS -->
     <section class="bottom-options" id="optionsAnchor">
 
-      <!-- DRAWER 1: EMAIL ALERTS & UPGRADED GITHUB ACTIONS (JOBSPY + SERPAPI + JSEARCH + ACADEMIA) -->
+      <!-- DRAWER 1: GITHUB ACTIONS 24/7 SCANNER & EMAIL -->
       <details class="drawer" id="drawerAutomation">
         <summary>
-          <span>GitHub Actions 24/7 Scanner (Upgraded: JobSpy LinkedIn/Indeed/Google + SerpApi + JSearch + PL Academia) &amp; Email</span>
-          <span class="summary-hint">Download daily-job-search.yml &amp; job_scanner.py • Unlocks 30+ live sources + daily Gmail alerts</span>
+          <span>GitHub Actions 24/7 Scanner (JobSpy + Multi-Page Backfill + SerpApi + JSearch + PL Academia) &amp; Email</span>
+          <span class="summary-hint">Syncs your Max Posting Age setting into daily-job-search.yml &amp; job_scanner.py</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
             <div class="teal-box">
-              <strong>Upgraded Automation Engine Included:</strong> The downloadable <code>scripts/job_scanner.py</code> now integrates <strong><code>python-jobspy</code></strong> (scraping <strong>LinkedIn, Indeed Poland &amp; Google Jobs</strong> with zero API keys), <strong>SerpApi Google Jobs</strong> (250 free/mo), <strong>JSearch RapidAPI</strong> (200 free/mo), <strong>Polish Academia</strong> (NCN, PG BIP, UG/ICTQT, IMP PAN, Nauka.gov.pl, EURAXESS), and 20+ ATS &amp; Polish/Global boards.
+              <strong>Lookback &amp; Pagination Synced:</strong> Downloading the files below bakes your selected <strong>Max Posting Age (<span id="cronAgeLabel">30 days</span>)</strong> into <code>daily-job-search.yml</code> and <code>scripts/job_scanner.py</code>—scaling <code>python-jobspy</code> (<code>hours_old</code> + <code>results_wanted</code>), <strong>SerpApi</strong> (<code>next_page_token</code> up to 3 pages), <strong>JSearch</strong> (<code>date_posted</code> + <code>num_pages</code>), <strong>Adzuna PL</strong> (<code>max_days_old</code> + pages 1–3), <strong>Jooble PL</strong>, and <strong>Arbeitnow EU+UK</strong> (pages 1–8).
             </div>
             <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
               <div class="field"><label for="alertEmail">Alert Email</label><input type="email" id="alertEmail" value="cieslak.rafal@gmail.com" /></div>
@@ -619,10 +634,10 @@
               <button class="btn btn-teal" id="btnDlScanner">Download job_scanner.py</button>
             </div>
             <div class="info-box">
-              <strong>GitHub Repo Secrets (Settings → Secrets and variables → Actions):</strong><br />
+              <strong>GitHub Repo Secrets (Recommended for Public Repos):</strong><br />
               • <em>Email alerts:</em> <code>SMTP_USER</code>, <code>SMTP_PASS</code> (Gmail App Password), <code>ALERT_EMAIL</code><br />
-              • <em>Optional Free Aggregators (huge Pomorskie boost):</em> <code>SERPAPI_KEY</code> (serpapi.com, 250/mo), <code>RAPIDAPI_KEY</code> (JSearch, 200/mo), <code>ADZUNA_APP_ID</code> + <code>ADZUNA_APP_KEY</code>, <code>JOOBLE_PL_KEY</code><br />
-              • <em>Zero-key engines (always ON):</em> <code>python-jobspy</code> (LinkedIn + Indeed PL + Google Jobs), Polish Academia, SOLID.Jobs, JustJoin.it, RocketJobs.pl, NoFluffJobs, SmartRecruiters, Greenhouse, Ashby, Lever, Recruitee, Workable, Personio, Remotive, Himalayas, RemoteOK, Jobicy, Arbeitnow.
+              • <em>Optional Free API Keys:</em> <code>SERPAPI_KEY</code> (250/mo), <code>RAPIDAPI_KEY</code> (JSearch, 200/mo), <code>ADZUNA_APP_ID</code> + <code>ADZUNA_APP_KEY</code>, <code>JOOBLE_PL_KEY</code><br />
+              • <em>Zero-key engines (always ON):</em> <code>python-jobspy</code> (LinkedIn + Indeed PL + Google Jobs), Polish Academia (NCN, PG, UG/ICTQT, IMP PAN, Nauka.gov.pl, EURAXESS), SOLID.Jobs, JustJoin.it, RocketJobs.pl, NoFluffJobs, SmartRecruiters, Greenhouse, Ashby, Lever, Recruitee, Workable, Personio, Remotive, Himalayas, RemoteOK, Jobicy, Arbeitnow EU + UK.
             </div>
           </div>
           <div class="stack">
@@ -632,11 +647,11 @@
         </div>
       </details>
 
-      <!-- DRAWER 2: SEARCH SOURCES & OPTIONAL FREE API KEYS (BROWSER + CRON) -->
+      <!-- DRAWER 2: SEARCH SOURCES & FREE API KEYS -->
       <details class="drawer" id="drawerSources">
         <summary>
-          <span>Search Sources &amp; Free API Keys (JSearch, SerpApi, Adzuna PL, Jooble PL, ATS Boards)</span>
-          <span class="summary-hint">22+ browser APIs + optional Google Jobs keys</span>
+          <span>Search Sources &amp; Free API Keys (All Zero-Key APIs Active + 1-Click Free Key Setup)</span>
+          <span class="summary-hint">23+ live sources • Direct FREE_API_KEYS config block inside index.html</span>
         </summary>
         <div class="drawer-body grid-2">
           <div class="stack">
@@ -656,14 +671,14 @@
               </div>
             </div>
             <div class="field">
-              <label>Poland Local, Academic &amp; European Boards</label>
+              <label>Poland Local, Academic &amp; European Boards (Zero Key)</label>
               <div class="checks-grid">
                 <label class="check-item"><input type="checkbox" id="srcSolidJobs" checked /> SOLID.Jobs (PL Eng/IT)</label>
                 <label class="check-item"><input type="checkbox" id="srcJustJoin" checked /> JustJoin.it (PL*)</label>
                 <label class="check-item"><input type="checkbox" id="srcRocketJobs" checked /> RocketJobs.pl (PL*)</label>
                 <label class="check-item"><input type="checkbox" id="srcNoFluff" checked /> NoFluffJobs (PL*)</label>
                 <label class="check-item"><input type="checkbox" id="srcTheMuse" checked /> The Muse (PL + Remote)</label>
-                <label class="check-item"><input type="checkbox" id="srcArbeitnow" checked /> Arbeitnow (EU / PL)</label>
+                <label class="check-item"><input type="checkbox" id="srcArbeitnow" checked /> Arbeitnow EU + UK</label>
                 <label class="check-item"><input type="checkbox" id="srcRssFeeds" checked /> Academic RSS (rss2json)</label>
               </div>
             </div>
@@ -704,21 +719,22 @@
               <label for="customRssUrls">Academic &amp; Photonics RSS URLs (one per line)</label>
               <textarea id="customRssUrls" rows="2"></textarea>
             </div>
-            <div class="info-box">
-              <strong>Optional Free-Tier Google Jobs &amp; Poland Keys (stay in your browser only):</strong><br />
-              <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch" target="_blank" rel="noopener">JSearch RapidAPI</a> (200/mo, CORS OK) •
-              <a href="https://serpapi.com/google-jobs-api" target="_blank" rel="noopener">SerpApi</a> (250/mo, best in Cron) •
+            <div class="warn-box">
+              <strong>Free-Tier Personal API Keys:</strong> Sign up free (no credit card) at
               <a href="https://developer.adzuna.com/" target="_blank" rel="noopener">Adzuna PL</a> •
-              <a href="https://pl.jooble.org/api/about" target="_blank" rel="noopener">Jooble PL</a>
+              <a href="https://pl.jooble.org/api/about" target="_blank" rel="noopener">Jooble PL</a> •
+              <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch" target="_blank" rel="noopener">JSearch RapidAPI</a> (200/mo) •
+              <a href="https://serpapi.com/google-jobs-api" target="_blank" rel="noopener">SerpApi</a> (250/mo).
+              Paste keys below (stored safely in your browser only), OR paste them into <code>FREE_API_KEYS</code> at the top of <code>&lt;script&gt;</code> if your GitHub repo is <strong>Private</strong>. <em>Never commit personal keys to a Public GitHub repo.</em>
             </div>
             <div class="grid-3">
-              <div class="field"><label for="rapidApiKey">JSearch RapidAPI Key</label><input type="password" id="rapidApiKey" placeholder="Optional (Browser+Cron)" /></div>
-              <div class="field"><label for="serpApiKey">SerpApi Key</label><input type="password" id="serpApiKey" placeholder="Optional (Cron secret)" /></div>
-              <div class="field"><label for="jooblePlKey">Jooble PL Key</label><input type="password" id="jooblePlKey" placeholder="Optional" /></div>
+              <div class="field"><label for="rapidApiKey">JSearch RapidAPI Key</label><input type="password" id="rapidApiKey" placeholder="Free key (Browser+Cron)" /></div>
+              <div class="field"><label for="serpApiKey">SerpApi Key</label><input type="password" id="serpApiKey" placeholder="Free key (Cron secret)" /></div>
+              <div class="field"><label for="jooblePlKey">Jooble PL Key</label><input type="password" id="jooblePlKey" placeholder="Free key (Browser+Cron)" /></div>
             </div>
             <div class="grid-3">
-              <div class="field"><label for="adzunaAppId">Adzuna PL App ID</label><input type="text" id="adzunaAppId" placeholder="Optional" /></div>
-              <div class="field"><label for="adzunaAppKey">Adzuna PL App Key</label><input type="password" id="adzunaAppKey" placeholder="Optional" /></div>
+              <div class="field"><label for="adzunaAppId">Adzuna PL App ID</label><input type="text" id="adzunaAppId" placeholder="Free App ID" /></div>
+              <div class="field"><label for="adzunaAppKey">Adzuna PL App Key</label><input type="password" id="adzunaAppKey" placeholder="Free App Key" /></div>
               <div class="field">
                 <label for="autoInterval">Browser Auto-Refresh</label>
                 <select id="autoInterval">
@@ -777,7 +793,7 @@
             <a class="portal-chip" target="_blank" rel="noopener" href="https://2photons.com/">2Photons (Gdańsk) ↗</a>
           </div>
 
-          <div style="font-size:0.7rem; font-weight:700; color:var(--teal); text-transform:uppercase; margin-top:3px;">Polish Boards &amp; Global Photonics Specialist Portals</div>
+          <div style="font-size:0.7rem; font-weight:700; color:var(--teal); text-transform:uppercase; margin-top:3px;">Polish Boards &amp; Global Photonics Specialist Portals (incl. 60-day LinkedIn)</div>
           <div class="portal-links">
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/pomorskie;r,11?rd=50&kw=R%26D%20OR%20program%20manager%20OR%20optyka%20OR%20laser">Pracuj.pl (Pomorskie 50 km) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.pracuj.pl/praca/starogard%20gda%C5%84ski;wp?rd=50">Pracuj.pl (Starogard Gd. 50 km) ↗</a>
@@ -787,8 +803,8 @@
             <a class="portal-chip" target="_blank" rel="noopener" href="https://justjoin.it/job-offers/gdansk">JustJoin.it ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://nofluffjobs.com/pl/trojmiasto">NoFluffJobs ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://pl.indeed.com/jobs?q=R%26D+OR+manager+OR+in%C5%BCynier&l=Gda%C5%84sk&radius=50">Indeed PL (50 km) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=R%26D%20OR%20Photonics%20OR%20Program%20Manager&location=Pomeranian%2C%20Poland">LinkedIn (Pomorskie) ↗</a>
-            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Photonics%20OR%20Laser%20OR%20R%26D%20Program%20Manager&f_WT=2">LinkedIn (Global Remote) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=R%26D%20OR%20Photonics%20OR%20Program%20Manager&location=Pomeranian%2C%20Poland&f_TPR=r5184000">LinkedIn Pomorskie (60d) ↗</a>
+            <a class="portal-chip" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=Photonics%20OR%20Laser%20OR%20R%26D%20Program%20Manager&f_WT=2&f_TPR=r5184000">LinkedIn Remote (60d) ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://spiecareercenter.org/jobs/">SPIE Career Center ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://workinoptics.com/jobs">Optica WorkInOptics ↗</a>
             <a class="portal-chip" target="_blank" rel="noopener" href="https://www.photonics.com/Careers.aspx">Photonics.com Careers ↗</a>
@@ -936,6 +952,24 @@
 
   <script>
     // =========================================================================
+    // 0. OPTIONAL FREE-TIER API KEYS (Direct HTML Config Block)
+    //    NOTE: All 18+ zero-key public APIs run automatically with these empty.
+    //    Only paste your own free personal keys here if running locally or in a
+    //    PRIVATE GitHub repo. For PUBLIC repos, enter them in the UI drawer
+    //    (saved only in your browser) or in GitHub Actions Secrets!
+    // =========================================================================
+    const FREE_API_KEYS = {
+      adzunaAppId:  "", // Free key: https://developer.adzuna.com/ (Poland PL)
+      adzunaAppKey: "", // Free key: https://developer.adzuna.com/
+      jooblePlKey:  "", // Free key: https://pl.jooble.org/api/about (100 req/day)
+      rapidApiKey:  "", // Free key: https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch (200/mo)
+      serpApiKey:   "", // Free key: https://serpapi.com/google-jobs-api (250/mo, used by Cron)
+      emailjsService:  "", // Optional: https://www.emailjs.com/ (200 free emails/mo)
+      emailjsTemplate: "",
+      emailjsKey:      ""
+    };
+
+    // =========================================================================
     // 1. DEFAULT PROFILE (Industry R&D + Academia + NPI + Tech Mgmt, EN + PL)
     // =========================================================================
     const DEFAULT_PROFILE = {
@@ -960,6 +994,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     const DEFAULT_CFG = {
       profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
       searchKeywords: "R&D, research scientist, photonics, laser, optical, physics, quantum, hardware program manager, NPI manager, engineering manager, systems architect, technical project lead, postdoc, kierownik R&D, kierownik projektu",
+      maxAgeDays: 30, // 7, 30, 60, 90, or 0 (All active)
       enabledSources: {
         smartrecruiters: true,
         greenhouse: true,
@@ -989,14 +1024,14 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       atsPersonioSlugs: "toptica, menlosystems, attocube, nktphotonics, quanscient",
       customRssUrls: "https://www.jobs.ac.uk/jobs/physics/?format=rss\nhttps://www.jobs.ac.uk/jobs/engineering-and-technology/?format=rss",
       autoInterval: 0,
-      rapidApiKey: "",
-      serpApiKey: "",
-      adzunaAppId: "",
-      adzunaAppKey: "",
-      jooblePlKey: "",
-      emailjsService: "",
-      emailjsTemplate: "",
-      emailjsKey: "",
+      rapidApiKey: FREE_API_KEYS.rapidApiKey,
+      serpApiKey: FREE_API_KEYS.serpApiKey,
+      adzunaAppId: FREE_API_KEYS.adzunaAppId,
+      adzunaAppKey: FREE_API_KEYS.adzunaAppKey,
+      jooblePlKey: FREE_API_KEYS.jooblePlKey,
+      emailjsService: FREE_API_KEYS.emailjsService,
+      emailjsTemplate: FREE_API_KEYS.emailjsTemplate,
+      emailjsKey: FREE_API_KEYS.emailjsKey,
       lastRun: null
     };
 
@@ -1070,10 +1105,10 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     ];
 
     // =========================================================================
-    // 2. PERSISTENT STATE
+    // 2. PERSISTENT STATE (merges FREE_API_KEYS if hardcoded in HTML)
     // =========================================================================
     const STORAGE_KEY_JOBS = "jobscout_rafal_jobs_v1";
-    const STORAGE_KEY_CFG = "jobscout_rafal_cfg_v4";
+    const STORAGE_KEY_CFG = "jobscout_rafal_cfg_v5";
 
     let state = { jobs: [], cfg: JSON.parse(JSON.stringify(DEFAULT_CFG)) };
     let autoTimerHandle = null;
@@ -1090,7 +1125,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       } catch (e) { console.warn("jobs load err", e); }
 
       try {
-        const savedCfg = localStorage.getItem(STORAGE_KEY_CFG) || localStorage.getItem("jobscout_rafal_cfg_v3");
+        const savedCfg = localStorage.getItem(STORAGE_KEY_CFG) || localStorage.getItem("jobscout_rafal_cfg_v4");
         if (savedCfg) {
           const parsed = JSON.parse(savedCfg);
           state.cfg = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_CFG)), parsed);
@@ -1099,6 +1134,11 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
           state.cfg.enabledSources = Object.assign({}, DEFAULT_CFG.enabledSources, parsed.enabledSources || {});
         }
       } catch (e) { console.warn("cfg load err", e); }
+
+      // If keys were pasted directly into FREE_API_KEYS in HTML, apply them when localStorage field is empty
+      for (const k of Object.keys(FREE_API_KEYS)) {
+        if (!state.cfg[k] && FREE_API_KEYS[k]) state.cfg[k] = FREE_API_KEYS[k];
+      }
       saveState();
     }
 
@@ -1108,7 +1148,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 3. GEOGRAPHIC & CAREER TRACK CLASSIFIERS
+    // 3. GEOGRAPHIC, AGE & CAREER TRACK CLASSIFIERS
     // =========================================================================
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371, toRad = d => (d * Math.PI) / 180;
@@ -1128,6 +1168,26 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
     function normalizeStr(s) {
       return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+    }
+
+    function getAgeDays(isoDate) {
+      const d = new Date(isoDate);
+      if (isNaN(d.getTime())) return 0;
+      return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+    }
+
+    function getSelectedMaxAge() {
+      const el = document.getElementById("maxAgeDays");
+      return el ? Number(el.value) : (Number(state.cfg.maxAgeDays) || 30);
+    }
+
+    function getBackfillDepth() {
+      // Scales pagination automatically with the selected Max Posting Age dropdown
+      const maxAge = getSelectedMaxAge();
+      if (maxAge === 7)  return { pages: 1, arbeitPages: 3, jsearchDate: "week",  adzunaPerPage: 25 };
+      if (maxAge === 30) return { pages: 2, arbeitPages: 5, jsearchDate: "month", adzunaPerPage: 50 };
+      if (maxAge === 60) return { pages: 3, arbeitPages: 7, jsearchDate: "all",   adzunaPerPage: 50 };
+      return                    { pages: 3, arbeitPages: 8, jsearchDate: "all",   adzunaPerPage: 50 };
     }
 
     function classifyTrack(job) {
@@ -1251,7 +1311,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 5. LIVE SEARCH CONNECTORS (22+ Browser Sources incl. JSearch & SerpApi)
+    // 5. LIVE SEARCH CONNECTORS (Multi-Page & Age-Aware Backfill)
     // =========================================================================
     function makeJobId(job) {
       const key = `${normalizeStr(job.url || "")}|${normalizeStr(job.company)}|${normalizeStr(job.title)}`;
@@ -1282,7 +1342,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       finally { clearTimeout(timer); }
     }
 
-    // 1. Repo ./jobs.json (populated by GitHub Actions — JobSpy + SerpApi + JSearch + PL Academia!)
+    // 1. Repo ./jobs.json (populated by GitHub Actions)
     async function fetchRepoJobsJson() {
       const res = await fetchWithTimeout("./jobs.json?ts=" + Date.now(), {}, 5000);
       if (!res.ok) throw new Error("No jobs.json");
@@ -1304,10 +1364,12 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       }));
     }
 
-    // 2. JSearch RapidAPI (Google for Jobs Aggregator — LinkedIn/Indeed/Pracuj/Glassdoor — CORS OK!)
+    // 2. JSearch RapidAPI (Age-Aware date_posted + Multi-Page num_pages)
     async function fetchJSearch() {
       const key = (state.cfg.rapidApiKey || "").trim();
       if (!key) return null;
+      const depth = getBackfillDepth();
+      const radius = Number(state.cfg.profile.radiusKm) || 50;
       const queries = [
         { q: "R&D OR Program Manager OR Photonics OR Optics in Gdansk, Poland", country: "pl", remote: false },
         { q: "Kierownik R&D OR Kierownik Projektu OR Inzynier in Pomorskie, Poland", country: "pl", remote: false },
@@ -1316,7 +1378,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       const results = [], seen = new Set();
       for (const cfg of queries) {
         try {
-          const u = `https://jsearch.p.rapidapi.com/search?query=${encodeURIComponent(cfg.q)}&page=1&num_pages=1&country=${cfg.country}&date_posted=week${cfg.remote ? "&remote_jobs_only=true" : ""}`;
+          const u = `https://jsearch.p.rapidapi.com/search?query=${encodeURIComponent(cfg.q)}&page=1&num_pages=${depth.pages}&country=${cfg.country}&date_posted=${depth.jsearchDate}${cfg.remote ? "&remote_jobs_only=true" : "&radius=" + radius}`;
           const res = await fetchWithTimeout(u, {
             headers: { "X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com" }
           });
@@ -1346,7 +1408,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 3. SmartRecruiters (PL + CERN + Remote — Browser CORS OK)
+    // 3. Direct ATS Boards (Already return ALL active postings regardless of age)
     async function fetchSmartRecruiters() {
       const slugs = parseKwList(state.cfg.atsSmartSlugs);
       const results = [], seen = new Set();
@@ -1370,13 +1432,10 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
               const locStr = [lo.city, lo.region, lo.country ? lo.country.toUpperCase() : ""].filter(Boolean).join(", ");
               const isRem = Boolean(lo.remote) || /remote|zdaln/i.test(`${locStr} ${j.name || ""}`);
               results.push({
-                title: j.name,
-                company: (j.company && j.company.name) || slug,
-                url: `https://jobs.smartrecruiters.com/${encodeURIComponent(slug)}/${j.id}`,
-                source: "SmartRecruiters",
+                title: j.name, company: (j.company && j.company.name) || slug,
+                url: `https://jobs.smartrecruiters.com/${encodeURIComponent(slug)}/${j.id}`, source: "SmartRecruiters",
                 datePosted: formatDateISO(j.releasedDate),
-                location: locStr + (isRem && !/remote/i.test(locStr) ? " (Remote)" : ""),
-                remote: isRem,
+                location: locStr + (isRem && !/remote/i.test(locStr) ? " (Remote)" : ""), remote: isRem,
                 description: `${(j.department && j.department.label) || ""} ${(j.function && j.function.label) || ""} ${(j.experienceLevel && j.experienceLevel.label) || ""}`.trim(),
                 tags: [j.department && j.department.label, j.function && j.function.label].filter(Boolean)
               });
@@ -1387,7 +1446,6 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 4. Greenhouse, Ashby, Lever, Recruitee, Workable
     async function fetchGreenhouse() {
       const slugs = parseKwList(state.cfg.atsGreenhouseSlugs);
       const results = [];
@@ -1498,7 +1556,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 5. SOLID.Jobs Poland Public API
+    // 4. SOLID.Jobs Poland Public API
     async function fetchSolidJobs() {
       const results = [], seen = new Set();
       let okAny = false;
@@ -1532,7 +1590,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 6. Academic RSS via rss2json
+    // 5. Academic RSS via rss2json
     async function fetchAcademicRss() {
       const urls = (state.cfg.customRssUrls || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
       if (!urls.length) return [];
@@ -1558,53 +1616,73 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 7. JustJoin.it, RocketJobs.pl, NoFluffJobs
+    // 6. JustJoin.it, RocketJobs.pl, NoFluffJobs (Multi-Page for Older Active Offers)
     async function fetchJustJoinIt() {
-      for (const u of ["https://justjoin.it/api/candidate-api/offers?city=gdansk&page=1&itemsCount=100", "https://justjoin.it/api/offers"]) {
+      const depth = getBackfillDepth();
+      const results = [], seen = new Set();
+      let ok = false;
+      for (let page = 1; page <= depth.pages; page++) {
         try {
-          const res = await fetchWithTimeout(u);
-          if (!res.ok) continue;
+          const res = await fetchWithTimeout(`https://justjoin.it/api/candidate-api/offers?city=gdansk&page=${page}&itemsCount=100`);
+          if (!res.ok) break;
+          ok = true;
           const data = await res.json();
           const items = Array.isArray(data) ? data : (data.data || data.offers || []);
-          if (!items.length) continue;
-          return items.map(j => ({
-            title: j.title, company: j.companyName || j.company_name || "Unknown",
-            url: `https://justjoin.it/job-offer/${j.slug || j.id}`, source: "JustJoin.it",
-            datePosted: formatDateISO(j.publishedAt || j.published_at),
-            location: `${j.city || ""} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
-            lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
-            lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
-            remote: j.workplaceType === "remote" || Boolean(j.remote),
-            description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
-            tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
-          }));
-        } catch { /* next */ }
+          if (!items.length) break;
+          for (const j of items) {
+            const slug = j.slug || j.id;
+            if (seen.has(slug)) continue;
+            seen.add(slug);
+            results.push({
+              title: j.title, company: j.companyName || j.company_name || "Unknown",
+              url: `https://justjoin.it/job-offer/${slug}`, source: "JustJoin.it",
+              datePosted: formatDateISO(j.publishedAt || j.published_at),
+              location: `${j.city || ""} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
+              lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
+              lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
+              remote: j.workplaceType === "remote" || Boolean(j.remote),
+              description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
+              tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
+            });
+          }
+        } catch { break; }
       }
-      throw new Error("CORS");
+      if (!ok) throw new Error("CORS");
+      return results;
     }
 
     async function fetchRocketJobs() {
-      for (const u of ["https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page=1&itemsCount=100", "https://api.rocketjobs.pl/v2/user-panel/offers?city=gdansk"]) {
+      const depth = getBackfillDepth();
+      const results = [], seen = new Set();
+      let ok = false;
+      for (let page = 1; page <= depth.pages; page++) {
         try {
-          const res = await fetchWithTimeout(u);
-          if (!res.ok) continue;
+          const res = await fetchWithTimeout(`https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page=${page}&itemsCount=100`);
+          if (!res.ok) break;
+          ok = true;
           const data = await res.json();
           const items = Array.isArray(data) ? data : (data.data || data.offers || []);
-          if (!items.length) continue;
-          return items.map(j => ({
-            title: j.title, company: j.companyName || j.company_name || "Unknown",
-            url: `https://rocketjobs.pl/oferta-pracy/${j.slug || j.id}`, source: "RocketJobs.pl",
-            datePosted: formatDateISO(j.publishedAt || j.published_at),
-            location: `${j.city || "Trójmiasto"} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
-            lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
-            lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
-            remote: j.workplaceType === "remote" || Boolean(j.remote),
-            description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
-            tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
-          }));
-        } catch { /* next */ }
+          if (!items.length) break;
+          for (const j of items) {
+            const slug = j.slug || j.id;
+            if (seen.has(slug)) continue;
+            seen.add(slug);
+            results.push({
+              title: j.title, company: j.companyName || j.company_name || "Unknown",
+              url: `https://rocketjobs.pl/oferta-pracy/${slug}`, source: "RocketJobs.pl",
+              datePosted: formatDateISO(j.publishedAt || j.published_at),
+              location: `${j.city || "Trójmiasto"} ${j.workplaceType === "remote" ? "(Remote)" : ""}`.trim(),
+              lat: typeof j.latitude === "string" ? parseFloat(j.latitude) : j.latitude,
+              lon: typeof j.longitude === "string" ? parseFloat(j.longitude) : j.longitude,
+              remote: j.workplaceType === "remote" || Boolean(j.remote),
+              description: (j.requiredSkills || j.skills || []).map(s => s.name || s).join(", "),
+              tags: (j.requiredSkills || j.skills || []).map(s => s.name || s)
+            });
+          }
+        } catch { break; }
       }
-      throw new Error("CORS");
+      if (!ok) throw new Error("CORS");
+      return results;
     }
 
     async function fetchNoFluffJobs() {
@@ -1636,14 +1714,19 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 8. The Muse, Arbeitnow, Remotive, Himalayas, RemoteOK, Jobicy, WFH Alert
+    // 7. The Muse (Multi-Page Backfill)
     async function fetchTheMuse() {
-      const urls = [
-        "https://www.themuse.com/api/public/jobs?location=Gdansk%2C%20Poland&page=1",
-        "https://www.themuse.com/api/public/jobs?location=Poland&page=1",
-        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Science%20and%20Engineering&page=1",
-        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Project%20Management&page=1"
+      const depth = getBackfillDepth();
+      const baseUrls = [
+        "https://www.themuse.com/api/public/jobs?location=Gdansk%2C%20Poland",
+        "https://www.themuse.com/api/public/jobs?location=Poland",
+        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Science%20and%20Engineering",
+        "https://www.themuse.com/api/public/jobs?location=Flexible%20%2F%20Remote&category=Project%20Management"
       ];
+      const urls = [];
+      for (const b of baseUrls) {
+        for (let p = 1; p <= depth.pages; p++) urls.push(`${b}&page=${p}`);
+      }
       const results = [], seen = new Set();
       await Promise.allSettled(urls.map(async u => {
         const res = await fetchWithTimeout(u);
@@ -1665,17 +1748,26 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
+    // 8. Arbeitnow EU + Arbeitnow UK (Zero Key, Multi-Page Depth up to 8 pages for older postings)
     async function fetchArbeitnow() {
+      const depth = getBackfillDepth();
       const results = [], seen = new Set();
-      await Promise.allSettled([1, 2, 3, 4].map(async page => {
-        const res = await fetchWithTimeout(`https://www.arbeitnow.com/api/job-board-api?page=${page}`);
+      const reqs = [];
+      for (let p = 1; p <= depth.arbeitPages; p++) {
+        reqs.push({ url: `https://www.arbeitnow.com/api/job-board-api?page=${p}`, label: "Arbeitnow EU" });
+      }
+      for (let p = 1; p <= Math.min(3, depth.pages); p++) {
+        reqs.push({ url: `https://www.arbeitnow.co.uk/api/job-board-api?page=${p}`, label: "Arbeitnow UK" });
+      }
+      await Promise.allSettled(reqs.map(async r => {
+        const res = await fetchWithTimeout(r.url);
         if (!res.ok) return;
         const data = await res.json();
         for (const j of (data.data || [])) {
-          if (seen.has(j.slug)) continue;
-          seen.add(j.slug);
+          if (seen.has(j.url)) continue;
+          seen.add(j.url);
           results.push({
-            title: j.title, company: j.company_name, url: j.url, source: "Arbeitnow",
+            title: j.title, company: j.company_name, url: j.url, source: r.label,
             datePosted: formatDateISO(j.created_at ? j.created_at * 1000 : Date.now()),
             location: j.location || (j.remote ? "Europe / Remote" : ""), remote: Boolean(j.remote),
             description: stripHtml(j.description), tags: j.tags || []
@@ -1685,10 +1777,12 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
+    // 9. Remotive, Himalayas (Multi-Page), RemoteOK, Jobicy, WFH Alert
     async function fetchRemotive() {
       const results = [], seen = new Set();
+      const lim = getSelectedMaxAge() === 7 ? 30 : 60;
       await Promise.allSettled(getUserQueries(7).map(async q => {
-        const res = await fetchWithTimeout(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(q)}&limit=30`);
+        const res = await fetchWithTimeout(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(q)}&limit=${lim}`);
         if (!res.ok) return;
         const data = await res.json();
         for (const j of (data.jobs || [])) {
@@ -1705,9 +1799,14 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     async function fetchHimalayas() {
+      const depth = getBackfillDepth();
       const results = [], seen = new Set();
-      await Promise.allSettled(getUserQueries(6).map(async q => {
-        const res = await fetchWithTimeout(`https://himalayas.app/jobs/api/search?q=${encodeURIComponent(q)}&page=1`);
+      const reqs = [];
+      for (const q of getUserQueries(6)) {
+        for (let p = 1; p <= depth.pages; p++) reqs.push({ q, p });
+      }
+      await Promise.allSettled(reqs.map(async ({ q, p }) => {
+        const res = await fetchWithTimeout(`https://himalayas.app/jobs/api/search?q=${encodeURIComponent(q)}&page=${p}`);
         if (!res.ok) return;
         const data = await res.json();
         for (const j of (data.jobs || [])) {
@@ -1767,7 +1866,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     async function fetchWfhAlert() {
       const results = [], seen = new Set();
       await Promise.allSettled(["research", "program manager", "engineering manager", "architect", "hardware"].map(async q => {
-        const res = await fetchWithTimeout(`https://www.wfhalert.com/api/v1/jobs?q=${encodeURIComponent(q)}&limit=30`);
+        const res = await fetchWithTimeout(`https://www.wfhalert.com/api/v1/jobs?q=${encodeURIComponent(q)}&limit=50`);
         if (!res.ok) return;
         const data = await res.json();
         const items = Array.isArray(data) ? data : (data.jobs || data.data || data.results || []);
@@ -1786,64 +1885,77 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       return results;
     }
 
-    // 9. Optional Adzuna PL & Jooble PL
+    // 10. Optional Adzuna PL (Multi-Page + max_days_old Backfill)
     async function fetchAdzunaPoland() {
       const appId = (state.cfg.adzunaAppId || "").trim(), appKey = (state.cfg.adzunaAppKey || "").trim();
       if (!appId || !appKey) return null;
+      const depth = getBackfillDepth();
+      const maxAge = getSelectedMaxAge();
       const radius = Number(state.cfg.profile.radiusKm) || 50;
+      const ageParam = maxAge > 0 ? `&max_days_old=${maxAge}` : "";
       const terms = ["R&D", "badawczo", "program manager", "kierownik projektu", "NPI", "adiunkt", "inżynier", "laser optics"];
       const results = [], seen = new Set();
       for (const where of ["Gdansk", "Starogard Gdanski"]) {
         for (const what of terms) {
-          try {
-            const url = `https://api.adzuna.com/v1/api/jobs/pl/search/1?app_id=${encodeURIComponent(appId)}&app_key=${encodeURIComponent(appKey)}&results_per_page=15&what=${encodeURIComponent(what)}&where=${encodeURIComponent(where)}&distance=${radius}&content-type=application/json`;
-            const res = await fetchWithTimeout(url);
-            if (!res.ok) continue;
-            const data = await res.json();
-            for (const j of (data.results || [])) {
-              if (seen.has(j.id)) continue;
-              seen.add(j.id);
-              results.push({
-                title: j.title, company: (j.company && j.company.display_name) || "Confidential",
-                url: j.redirect_url, source: "Adzuna PL", datePosted: formatDateISO(j.created),
-                location: (j.location && j.location.display_name) || where,
-                lat: j.latitude, lon: j.longitude, remote: /remote|zdaln/i.test(`${j.title} ${j.description}`),
-                description: stripHtml(j.description), tags: j.category ? [j.category.label] : []
-              });
-            }
-          } catch { /* skip */ }
+          for (let page = 1; page <= depth.pages; page++) {
+            try {
+              const url = `https://api.adzuna.com/v1/api/jobs/pl/search/${page}?app_id=${encodeURIComponent(appId)}&app_key=${encodeURIComponent(appKey)}&results_per_page=${depth.adzunaPerPage}&what=${encodeURIComponent(what)}&where=${encodeURIComponent(where)}&distance=${radius}${ageParam}&content-type=application/json`;
+              const res = await fetchWithTimeout(url);
+              if (!res.ok) break;
+              const data = await res.json();
+              const items = data.results || [];
+              if (!items.length) break;
+              for (const j of items) {
+                if (seen.has(j.id)) continue;
+                seen.add(j.id);
+                results.push({
+                  title: j.title, company: (j.company && j.company.display_name) || "Confidential",
+                  url: j.redirect_url, source: "Adzuna PL", datePosted: formatDateISO(j.created),
+                  location: (j.location && j.location.display_name) || where,
+                  lat: j.latitude, lon: j.longitude, remote: /remote|zdaln/i.test(`${j.title} ${j.description}`),
+                  description: stripHtml(j.description), tags: j.category ? [j.category.label] : []
+                });
+              }
+            } catch { break; }
+          }
         }
       }
       return results;
     }
 
+    // 11. Optional Jooble PL (Multi-Page Backfill)
     async function fetchJooblePoland() {
       const key = (state.cfg.jooblePlKey || "").trim();
       if (!key) return null;
+      const depth = getBackfillDepth();
       const jRadius = (Number(state.cfg.profile.radiusKm) || 50) <= 40 ? "40" : "80";
       const terms = ["R&D", "badawczo-rozwojowy", "kierownik projektu", "NPI manager", "program manager", "adiunkt", "inżynier optyk"];
       const results = [], seen = new Set();
       for (const loc of ["Gdańsk", "Starogard Gdański"]) {
         for (const kw of terms) {
-          try {
-            const res = await fetchWithTimeout(`https://pl.jooble.org/api/${encodeURIComponent(key)}`, {
-              method: "POST", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ keywords: kw, location: loc, radius: jRadius, page: "1" })
-            });
-            if (!res.ok) continue;
-            const data = await res.json();
-            for (const j of (data.jobs || [])) {
-              const id = j.id || j.link;
-              if (seen.has(id)) continue;
-              seen.add(id);
-              results.push({
-                title: j.title, company: j.company || "Confidential", url: j.link, source: "Jooble PL",
-                datePosted: formatDateISO(j.updated), location: j.location || loc,
-                remote: /remote|zdaln/i.test(`${j.title} ${j.location} ${j.snippet}`),
-                description: stripHtml(j.snippet || ""), tags: j.type ? [j.type] : []
+          for (let page = 1; page <= depth.pages; page++) {
+            try {
+              const res = await fetchWithTimeout(`https://pl.jooble.org/api/${encodeURIComponent(key)}`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ keywords: kw, location: loc, radius: jRadius, page: String(page) })
               });
-            }
-          } catch { /* skip */ }
+              if (!res.ok) break;
+              const data = await res.json();
+              const items = data.jobs || [];
+              if (!items.length) break;
+              for (const j of items) {
+                const id = j.id || j.link;
+                if (seen.has(id)) continue;
+                seen.add(id);
+                results.push({
+                  title: j.title, company: j.company || "Confidential", url: j.link, source: "Jooble PL",
+                  datePosted: formatDateISO(j.updated), location: j.location || loc,
+                  remote: /remote|zdaln/i.test(`${j.title} ${j.location} ${j.snippet}`),
+                  description: stripHtml(j.snippet || ""), tags: j.type ? [j.type] : []
+                });
+              }
+            } catch { break; }
+          }
         }
       }
       return results;
@@ -1907,6 +2019,10 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       btn.disabled = true;
       spinner.style.display = "inline-block";
 
+      const maxAge = getSelectedMaxAge();
+      const depth = getBackfillDepth();
+      const ageLabel = maxAge > 0 ? `≤${maxAge}d` : "All active";
+
       const en = state.cfg.enabledSources;
       const tasks = [
         { name: "Repo jobs.json", fn: fetchRepoJobsJson, enabled: true, optional: true },
@@ -1923,7 +2039,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
         { name: "RocketJobs.pl", fn: fetchRocketJobs, enabled: en.rocketjobs, corsHint: true },
         { name: "NoFluffJobs", fn: fetchNoFluffJobs, enabled: en.nofluff, corsHint: true },
         { name: "The Muse", fn: fetchTheMuse, enabled: en.themuse },
-        { name: "Arbeitnow", fn: fetchArbeitnow, enabled: en.arbeitnow },
+        { name: "Arbeitnow EU+UK", fn: fetchArbeitnow, enabled: en.arbeitnow },
         { name: "Remotive", fn: fetchRemotive, enabled: en.remotive },
         { name: "Himalayas", fn: fetchHimalayas, enabled: en.himalayas },
         { name: "RemoteOK", fn: fetchRemoteOK, enabled: en.remoteok },
@@ -1934,7 +2050,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
       ];
 
       const activeTasks = tasks.filter(t => t.enabled);
-      showStatus(`Scanning ${activeTasks.length} live sources...`);
+      showStatus(`Scanning ${activeTasks.length} live sources (${ageLabel}, up to ${depth.pages} pages / ${depth.arbeitPages}p EU)...`);
 
       const settled = await Promise.allSettled(activeTasks.map(t => t.fn()));
       const rawAll = [], pills = [];
@@ -1949,7 +2065,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
         }
       });
       tasks.filter(t => !t.enabled && t.keyNeeded).forEach(t => pills.push({ label: `${t.name}: add free key`, cls: "src-off" }));
-      pills.push({ label: "JobSpy (LinkedIn/Indeed PL/Google): GitHub Cron", cls: "src-off" });
+      pills.push({ label: `JobSpy (LinkedIn/Indeed PL/Google, ${ageLabel}): GitHub Cron`, cls: "src-off" });
 
       const { addedCount, updatedCount, localAdded, globalAdded, newHighMatches } = ingestRawJobs(rawAll);
       state.cfg.lastRun = new Date().toISOString();
@@ -1957,13 +2073,13 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
       document.getElementById("sourcePillsBar").innerHTML =
         pills.map(p => `<span class="src-pill ${p.cls}">${escapeHtml(p.label)}</span>`).join("");
-      document.getElementById("diagSummaryHint").textContent = `${rawAll.length} scanned • ${pills.filter(p => p.cls === "src-ok").length} active sources`;
+      document.getElementById("diagSummaryHint").textContent = `${rawAll.length} scanned (${ageLabel}) • ${pills.filter(p => p.cls === "src-ok").length} active sources`;
 
       renderAll();
       btn.disabled = false;
       spinner.style.display = "none";
 
-      showStatus(`Scan complete (${rawAll.length} evaluated): +${addedCount} new (${localAdded} Local PL, ${globalAdded} Global Remote), ${updatedCount} updated.`);
+      showStatus(`Scan complete (${ageLabel}, ${rawAll.length} evaluated): +${addedCount} new (${localAdded} Local PL, ${globalAdded} Global Remote), ${updatedCount} updated.`);
 
       if (newHighMatches.length > 0 && state.cfg.emailjsService && state.cfg.emailjsTemplate && state.cfg.emailjsKey) {
         await sendEmailViaEmailJS(newHighMatches);
@@ -1971,7 +2087,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 6. HIGH-DENSITY TABLE RENDERING
+    // 6. HIGH-DENSITY TABLE RENDERING (Age-Filtered)
     // =========================================================================
     function renderAll() {
       updateSourceDropdown();
@@ -1981,6 +2097,10 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
       const localRows = renderTable("local", "tbodyLocal", "localCountBadge", "localNewBadge");
       const globalRows = renderTable("global", "tbodyGlobal", "globalCountBadge", "globalNewBadge");
+
+      const maxAge = getSelectedMaxAge();
+      const ageLabel = maxAge > 0 ? `${maxAge} days` : "All active";
+      document.getElementById("cronAgeLabel").textContent = ageLabel;
 
       const lastStr = state.cfg.lastRun
         ? new Date(state.cfg.lastRun).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
@@ -2005,6 +2125,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     function getFilteredSorted(scope) {
       const q = normalizeStr(document.getElementById("filterText").value);
       const trackF = document.getElementById("filterTrack").value;
+      const maxAge = getSelectedMaxAge();
       const minMatch = Number(document.getElementById("filterMinMatch").value) || 0;
       const statusF = document.getElementById("filterStatus").value;
       const sourceF = document.getElementById("filterSource").value;
@@ -2012,6 +2133,7 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
       let list = state.jobs.filter(j => j.scope === scope);
       if (trackF !== "all") list = list.filter(j => (j.track || "rd") === trackF);
+      if (maxAge > 0) list = list.filter(j => getAgeDays(j.datePosted) <= maxAge);
       if (statusF === "active") list = list.filter(j => j.status !== "Dismissed");
       else if (statusF !== "all") list = list.filter(j => j.status === statusF);
       if (sourceF !== "all") list = list.filter(j => j.source === sourceF);
@@ -2043,8 +2165,8 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
 
       if (list.length === 0) {
         const msg = scope === "local"
-          ? `No Pomorskie offers match your current filters. Open <strong>Options ↓</strong> to download the upgraded GitHub Actions scanner (<code>python-jobspy</code> for LinkedIn/Indeed PL/Google Jobs + SerpApi + JSearch + PG/UG/NCN/IMP PAN) or drop a free JSearch / Adzuna PL key in Sources.`
-          : `No Global Remote offers match your current filters. Click <strong>Search</strong> or lower the % threshold.`;
+          ? `No Pomorskie offers match your current filters. Try setting <strong>Age: All active</strong> and clicking <strong>Search</strong>, or open <strong>Options ↓</strong> to configure free API keys / download the GitHub Actions scanner.`
+          : `No Global Remote offers match your current filters. Try raising the <strong>Age</strong> dropdown, lowering <strong>%</strong>, and clicking <strong>Search</strong>.`;
         tbody.innerHTML = `<tr class="empty-row"><td colspan="9">${msg}</td></tr>`;
         return 0;
       }
@@ -2158,16 +2280,21 @@ University of Southampton ORC (Oct 2008–Jun 2012): High-power fiber lasers, DP
     }
 
     // =========================================================================
-    // 8. UPGRADED GITHUB ACTIONS WORKFLOW + PYTHON SCANNER
-    //    (python-jobspy LinkedIn/Indeed PL/Google Jobs + SerpApi + JSearch + PL Academia + 20 ATS/Boards)
+    // 8. UPGRADED GITHUB ACTIONS WORKFLOW + AGE-AWARE MULTI-PAGE PYTHON SCANNER
     // =========================================================================
     function generateWorkflowYaml() {
-      return `name: Daily JobScout Pro (JobSpy + SerpApi + JSearch + PL Academia)
+      const maxAge = getSelectedMaxAge();
+      return `name: Daily JobScout Pro (JobSpy + Backfill + SerpApi + JSearch + PL Academia)
 
 on:
   schedule:
     - cron: '0 7 * * *' # Daily 07:00 UTC (08:00 CET)
   workflow_dispatch:
+    inputs:
+      max_posting_age_days:
+        description: 'Max posting age in days (7, 30, 60, 90, or 0 for all active)'
+        required: false
+        default: '${maxAge}'
 
 permissions:
   contents: write
@@ -2194,6 +2321,7 @@ jobs:
           JOOBLE_PL_KEY: \${{ secrets.JOOBLE_PL_KEY }}
           MIN_ALERT_SCORE: '${state.cfg.profile.alertThreshold}'
           LOCAL_RADIUS_KM: '${state.cfg.profile.radiusKm}'
+          MAX_POSTING_AGE_DAYS: \${{ github.event.inputs.max_posting_age_days || '${maxAge}' }}
           ENABLE_JOBSPY: 'true'
         run: python scripts/job_scanner.py
       - name: Commit updated jobs.json back to repo
@@ -2201,13 +2329,14 @@ jobs:
           git config user.name "JobScout Bot"
           git config user.email "actions@github.com"
           git add jobs.json
-          git diff --staged --quiet || git commit -m "chore: update jobs.json (JobSpy + Aggregators + Academia)"
+          git diff --staged --quiet || git commit -m "chore: update jobs.json (Age <= \${{ github.event.inputs.max_posting_age_days || '${maxAge}' }}d)"
           git push`;
     }
 
     function generateScannerPy() {
       const k = state.cfg.profile.keywords;
       const queries = getUserQueries(7);
+      const maxAge = getSelectedMaxAge();
       const sr = parseKwList(state.cfg.atsSmartSlugs);
       const gh = parseKwList(state.cfg.atsGreenhouseSlugs);
       const ab = parseKwList(state.cfg.atsAshbySlugs);
@@ -2219,14 +2348,14 @@ jobs:
 
       return `#!/usr/bin/env python3
 """
-JobScout Pro Automated Scanner (GitHub Actions Companion for index.html)
-Integrates 30+ sources across Industry R&D, Academia & Technical Management:
-  1. python-jobspy (Zero API Key): LinkedIn, Indeed Poland, Google Jobs, Glassdoor
-  2. SerpApi Google Jobs (optional SERPAPI_KEY secret, 250 free/mo)
-  3. JSearch RapidAPI Google Jobs (optional RAPIDAPI_KEY secret, 200 free/mo)
-  4. Polish Academia & Research: NCN Baza Ofert, PG BIP, UG/ICTQT BIP, IMP PAN Gdansk, Nauka.gov.pl, EURAXESS PL, Academic RSS
-  5. Direct Industry R&D ATS: SmartRecruiters (Huber+Suhner Swarożyn/Tczew/Gdansk, CERN, Bosch, Siemens...), Greenhouse, Ashby, Lever, Recruitee, Workable, Personio XML
-  6. Polish & Global Boards: SOLID.Jobs PL, JustJoin.it, RocketJobs.pl, NoFluffJobs, Adzuna PL, Jooble PL, Remotive, Himalayas, RemoteOK, Jobicy, Arbeitnow
+JobScout Pro Automated Scanner (Age-Aware & Multi-Page Backfill)
+Supports MAX_POSTING_AGE_DAYS = 7, 30, 60, 90, or 0 (All Active):
+  1. python-jobspy (Zero API Key): LinkedIn, Indeed Poland, Google Jobs (scales hours_old & results_wanted)
+  2. SerpApi Google Jobs (optional SERPAPI_KEY): follows next_page_token up to 3 pages
+  3. JSearch RapidAPI (optional RAPIDAPI_KEY): maps date_posted=week/month/all + num_pages=1..3
+  4. Polish Academia & Research: NCN, PG BIP, UG/ICTQT BIP, IMP PAN Gdansk, Nauka.gov.pl, EURAXESS PL, Academic RSS
+  5. Direct Industry R&D ATS: SmartRecruiters, Greenhouse, Ashby, Lever, Recruitee, Workable, Personio XML
+  6. Polish & Global Boards: SOLID.Jobs PL, JustJoin.it, RocketJobs.pl, NoFluffJobs, Adzuna PL (pages 1..3 + max_days_old), Jooble PL (pages 1..3), Remotive, Himalayas (pages 1..3), RemoteOK, Jobicy, Arbeitnow EU + UK (pages 1..8)
 """
 import os, json, math, re, time, smtplib, unicodedata
 import xml.etree.ElementTree as ET
@@ -2239,15 +2368,23 @@ from bs4 import BeautifulSoup
 try:
     from jobspy import scrape_jobs
     HAS_JOBSPY = True
-except Exception as _e:
+except Exception:
     HAS_JOBSPY = False
 
 JOBS_FILE = "jobs.json"
 RADIUS_KM = float(os.getenv("LOCAL_RADIUS_KM", "${state.cfg.profile.radiusKm}"))
 RADIUS_MILES = max(10, int(round(RADIUS_KM * 0.621371)))
 MIN_ALERT_SCORE = int(os.getenv("MIN_ALERT_SCORE", "${state.cfg.profile.alertThreshold}"))
+MAX_AGE_DAYS = int(os.getenv("MAX_POSTING_AGE_DAYS", "${maxAge}")) # 0 = All active
 ENABLE_JOBSPY = os.getenv("ENABLE_JOBSPY", "true").lower() == "true"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; JobScout-Pro-Radar/5.0)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; JobScout-Pro-Radar/5.1)"}
+
+# Dynamic pagination & lookback settings derived from MAX_AGE_DAYS
+PAGES = 1 if MAX_AGE_DAYS == 7 else (2 if MAX_AGE_DAYS == 30 else 3)
+ARBEIT_PAGES = 3 if MAX_AGE_DAYS == 7 else (5 if MAX_AGE_DAYS == 30 else 8)
+JOBSPY_WANTED = 20 if MAX_AGE_DAYS == 7 else (40 if MAX_AGE_DAYS == 30 else 55)
+JOBSPY_HOURS = (MAX_AGE_DAYS * 24) if MAX_AGE_DAYS > 0 else None
+JSEARCH_DATE = "week" if MAX_AGE_DAYS == 7 else ("month" if MAX_AGE_DAYS == 30 else "all")
 
 SEARCH_QUERIES = ${JSON.stringify(queries)}
 SR_SLUGS = ${JSON.stringify(sr)}
@@ -2339,17 +2476,12 @@ def score_job(job):
     if re.search(r"\\b(intern|junior|student|doktorant|phd student|młodszy|staż|sales representative|recruiter|customer support|sprzedawca|kierowca|magazynier)\\b", title): sc -= 24
     return max(5, min(98, sc))
 
-# =============================================================================
-# UPGRADE 1: python-jobspy (LinkedIn + Indeed Poland + Google Jobs)
-# =============================================================================
+# 1. python-jobspy (Age-aware hours_old + results_wanted; avoids Indeed hours_old+is_remote conflict)
 def fetch_jobspy():
-    if not (HAS_JOBSPY and ENABLE_JOBSPY):
-        print("JobSpy disabled or not installed; skipping.")
-        return []
+    if not (HAS_JOBSPY and ENABLE_JOBSPY): return []
     out = []
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    # Local Pomorskie queries (Tricity + Starogard Gdanski, radius in miles)
     local_specs = [
         ("R&D OR Photonics OR Optical OR Laser", "Gdansk, Poland", "R&D photonics laser jobs near Gdansk Poland"),
         ("Program Manager OR Hardware Manager OR NPI", "Gdansk, Poland", "R&D Program Manager NPI jobs near Gdansk Poland"),
@@ -2358,38 +2490,24 @@ def fetch_jobspy():
     ]
     for term, loc, g_term in local_specs:
         try:
-            df = scrape_jobs(
-                site_name=["linkedin", "indeed", "google"],
-                search_term=term,
-                google_search_term=g_term,
-                location=loc,
-                distance=RADIUS_MILES,
-                results_wanted=20,
-                hours_old=168,
-                country_indeed="Poland",
-                fetch_description=True,
-                verbose=0,
-            )
+            kwargs = dict(site_name=["linkedin", "indeed", "google"], search_term=term, google_search_term=g_term,
+                          location=loc, distance=RADIUS_MILES, results_wanted=JOBSPY_WANTED,
+                          country_indeed="Poland", fetch_description=True, verbose=0)
+            if JOBSPY_HOURS: kwargs["hours_old"] = JOBSPY_HOURS
+            df = scrape_jobs(**kwargs)
             for row in df.to_dict(orient="records"):
                 url = safe_str(row.get("job_url_direct")) or safe_str(row.get("job_url"))
                 title = safe_str(row.get("title"))
                 if not (url and title): continue
                 site = safe_str(row.get("site") or "jobspy").capitalize()
-                out.append({
-                    "title": title,
-                    "company": safe_str(row.get("company")) or "Confidential",
-                    "url": url,
-                    "source": f"JobSpy ({site})",
-                    "datePosted": safe_str(row.get("date_posted"))[:10] or today,
-                    "location": safe_str(row.get("location")) or loc,
-                    "remote": bool(row.get("is_remote")) if row.get("is_remote") is not None else False,
-                    "description": strip_html(safe_str(row.get("description")))[:1200],
-                })
+                out.append({"title": title, "company": safe_str(row.get("company")) or "Confidential", "url": url,
+                            "source": f"JobSpy ({site})", "datePosted": safe_str(row.get("date_posted"))[:10] or today,
+                            "location": safe_str(row.get("location")) or loc,
+                            "remote": bool(row.get("is_remote")) if row.get("is_remote") is not None else False,
+                            "description": strip_html(safe_str(row.get("description")))[:1200]})
             time.sleep(2)
-        except Exception as ex:
-            print(f"JobSpy local err ({term}):", ex)
+        except Exception as ex: print(f"JobSpy local err ({term}):", ex)
 
-    # Global / EU Remote queries
     remote_specs = [
         ("Photonics OR Laser OR Optical Engineer OR Scientist", "European Union", "Photonics laser optical remote jobs Europe"),
         ("R&D Program Manager OR Hardware Program Manager", "European Union", "R&D Program Manager remote Europe"),
@@ -2397,83 +2515,63 @@ def fetch_jobspy():
     ]
     for term, loc, g_term in remote_specs:
         try:
-            df = scrape_jobs(
-                site_name=["linkedin", "indeed"],
-                search_term=term,
-                google_search_term=g_term,
-                location=loc,
-                is_remote=True,
-                results_wanted=20,
-                hours_old=168,
-                country_indeed="Poland",
-                fetch_description=True,
-                verbose=0,
-            )
+            # Omit hours_old on remote Indeed searches to avoid Indeed filter conflict and include older active postings
+            df = scrape_jobs(site_name=["linkedin", "indeed"], search_term=term, google_search_term=g_term,
+                             location=loc, is_remote=True, results_wanted=JOBSPY_WANTED,
+                             country_indeed="Poland", fetch_description=True, verbose=0)
             for row in df.to_dict(orient="records"):
                 url = safe_str(row.get("job_url_direct")) or safe_str(row.get("job_url"))
                 title = safe_str(row.get("title"))
                 if not (url and title): continue
                 site = safe_str(row.get("site") or "jobspy").capitalize()
-                out.append({
-                    "title": title,
-                    "company": safe_str(row.get("company")) or "Confidential",
-                    "url": url,
-                    "source": f"JobSpy ({site})",
-                    "datePosted": safe_str(row.get("date_posted"))[:10] or today,
-                    "location": safe_str(row.get("location")) or "EU / Global Remote",
-                    "remote": True,
-                    "description": strip_html(safe_str(row.get("description")))[:1200],
-                })
+                out.append({"title": title, "company": safe_str(row.get("company")) or "Confidential", "url": url,
+                            "source": f"JobSpy ({site})", "datePosted": safe_str(row.get("date_posted"))[:10] or today,
+                            "location": safe_str(row.get("location")) or "EU / Global Remote", "remote": True,
+                            "description": strip_html(safe_str(row.get("description")))[:1200]})
             time.sleep(2)
-        except Exception as ex:
-            print(f"JobSpy remote err ({term}):", ex)
-
-    print(f"JobSpy fetched {len(out)} raw offers.")
+        except Exception as ex: print(f"JobSpy remote err ({term}):", ex)
+    print(f"JobSpy fetched {len(out)} raw offers (MAX_AGE_DAYS={MAX_AGE_DAYS}).")
     return out
 
-# =============================================================================
-# UPGRADE 2: SerpApi Google Jobs (250 free searches/mo — indexes Pracuj, OLX, LinkedIn, Universities)
-# =============================================================================
+# 2. SerpApi Google Jobs (Follows next_page_token up to PAGES + date_posted chips)
 def fetch_serpapi():
     api_key = os.getenv("SERPAPI_KEY", "").strip()
     if not api_key: return []
     out = []
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    chips = "date_posted:week" if MAX_AGE_DAYS == 7 else ("date_posted:month" if MAX_AGE_DAYS == 30 else None)
     queries = [
-        {"q": "R&D OR Photonics OR Optical OR Laser OR Program Manager", "location": "Gdansk, Pomeranian Voivodeship, Poland", "gl": "pl", "lrad": int(RADIUS_KM), "remote": False},
-        {"q": "Kierownik R&D OR Kierownik Projektu OR Adiunkt OR NPI", "location": "Gdansk, Pomeranian Voivodeship, Poland", "gl": "pl", "lrad": int(RADIUS_KM), "remote": False},
-        {"q": "R&D OR Inzynier OR Kierownik Projektu", "location": "Starogard Gdanski, Pomeranian Voivodeship, Poland", "gl": "pl", "lrad": int(RADIUS_KM), "remote": False},
-        {"q": "Photonics OR Laser OR Optical R&D Program Manager remote", "location": "Poland", "gl": "pl", "lrad": None, "remote": True},
+        {"q": "R&D OR Photonics OR Optical OR Laser OR Program Manager", "location": "Gdansk, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
+        {"q": "Kierownik R&D OR Kierownik Projektu OR Adiunkt OR NPI", "location": "Gdansk, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
+        {"q": "R&D OR Inzynier OR Kierownik Projektu", "location": "Starogard Gdanski, Pomeranian Voivodeship, Poland", "lrad": int(RADIUS_KM), "remote": False},
+        {"q": "Photonics OR Laser OR Optical R&D Program Manager remote", "location": "Poland", "lrad": None, "remote": True},
     ]
     for cfg in queries:
-        try:
-            params = {"engine": "google_jobs", "q": cfg["q"], "location": cfg["location"], "gl": cfg["gl"], "hl": "en", "api_key": api_key}
-            if cfg["lrad"]: params["lrad"] = cfg["lrad"]
-            r = requests.get("https://serpapi.com/search.json", params=params, timeout=25).json()
-            for j in r.get("jobs_results", []):
-                apply_opts = j.get("apply_options") or []
-                link = (apply_opts[0].get("link") if apply_opts else "") or j.get("share_link") or ""
-                if not link: continue
-                ext = j.get("detected_extensions") or {}
-                via = (j.get("via") or "Google Jobs").replace("via ", "").strip()
-                out.append({
-                    "title": j.get("title", ""),
-                    "company": j.get("company_name", "Confidential"),
-                    "url": link,
-                    "source": f"Google Jobs ({via})",
-                    "datePosted": today,
-                    "location": j.get("location") or cfg["location"],
-                    "remote": bool(ext.get("work_from_home")) or cfg["remote"],
-                    "description": strip_html(j.get("description", ""))[:1200],
-                })
-        except Exception as ex:
-            print("SerpApi err:", ex)
-    print(f"SerpApi fetched {len(out)} raw offers.")
+        next_token = None
+        for _pg in range(PAGES):
+            try:
+                params = {"engine": "google_jobs", "q": cfg["q"], "location": cfg["location"], "gl": "pl", "hl": "en", "api_key": api_key}
+                if cfg["lrad"]: params["lrad"] = cfg["lrad"]
+                if chips: params["chips"] = chips
+                if next_token: params["next_page_token"] = next_token
+                r = requests.get("https://serpapi.com/search.json", params=params, timeout=25).json()
+                for j in r.get("jobs_results", []):
+                    apply_opts = j.get("apply_options") or []
+                    link = (apply_opts[0].get("link") if apply_opts else "") or j.get("share_link") or ""
+                    if not link: continue
+                    ext = j.get("detected_extensions") or {}
+                    via = (j.get("via") or "Google Jobs").replace("via ", "").strip()
+                    out.append({"title": j.get("title",""), "company": j.get("company_name","Confidential"), "url": link,
+                                "source": f"Google Jobs ({via})", "datePosted": today, "location": j.get("location") or cfg["location"],
+                                "remote": bool(ext.get("work_from_home")) or cfg["remote"], "description": strip_html(j.get("description",""))[:1200]})
+                next_token = (r.get("serpapi_pagination") or {}).get("next_page_token")
+                if not next_token: break
+            except Exception as ex:
+                print("SerpApi err:", ex)
+                break
     return out
 
-# =============================================================================
-# UPGRADE 3: JSearch RapidAPI (200 free reqs/mo — Real-time Google for Jobs API)
-# =============================================================================
+# 3. JSearch RapidAPI (Age-Aware date_posted + Multi-Page num_pages)
 def fetch_jsearch():
     api_key = os.getenv("RAPIDAPI_KEY", "").strip()
     if not api_key: return []
@@ -2486,27 +2584,21 @@ def fetch_jsearch():
     ]
     for p in queries:
         try:
-            params = dict(p, page="1", num_pages="1", date_posted="week")
+            params = dict(p, page="1", num_pages=str(PAGES), date_posted=JSEARCH_DATE)
+            if p["remote_jobs_only"] == "false": params["radius"] = str(int(RADIUS_KM))
             r = requests.get("https://jsearch.p.rapidapi.com/search", headers=hdrs, params=params, timeout=25).json()
             for j in r.get("data", []):
                 link = j.get("job_apply_link") or j.get("job_google_link") or ""
                 if not link: continue
                 loc = ", ".join(x for x in (j.get("job_city"), j.get("job_state"), j.get("job_country")) if x)
-                out.append({
-                    "title": j.get("job_title", ""),
-                    "company": j.get("employer_name", "Confidential"),
-                    "url": link,
-                    "source": f"JSearch ({j.get('job_publisher') or 'Google'})",
-                    "datePosted": str(j.get("job_posted_at_datetime_utc") or "")[:10],
-                    "location": loc or ("Remote" if j.get("job_is_remote") else "Poland"),
-                    "lat": j.get("job_latitude"),
-                    "lon": j.get("job_longitude"),
-                    "remote": bool(j.get("job_is_remote")) or p["remote_jobs_only"] == "true",
-                    "description": strip_html(j.get("job_description", ""))[:1200],
-                })
-        except Exception as ex:
-            print("JSearch err:", ex)
-    print(f"JSearch fetched {len(out)} raw offers.")
+                out.append({"title": j.get("job_title",""), "company": j.get("employer_name","Confidential"), "url": link,
+                            "source": f"JSearch ({j.get('job_publisher') or 'Google'})",
+                            "datePosted": str(j.get("job_posted_at_datetime_utc") or "")[:10],
+                            "location": loc or ("Remote" if j.get("job_is_remote") else "Poland"),
+                            "lat": j.get("job_latitude"), "lon": j.get("job_longitude"),
+                            "remote": bool(j.get("job_is_remote")) or p["remote_jobs_only"] == "true",
+                            "description": strip_html(j.get("job_description",""))[:1200]})
+        except Exception as ex: print("JSearch err:", ex)
     return out
 
 def scrape_polish_academia():
@@ -2525,7 +2617,7 @@ def scrape_polish_academia():
             out.append({"title": a.get_text(" ", strip=True) or txt[:90], "company": "NCN Research Project",
                         "url": href, "source": "NCN Baza Ofert", "datePosted": m_date.group(0) if m_date else today,
                         "location": txt[:140], "remote": False, "track": "acad", "description": txt})
-    except Exception as ex: print("NCN err:", ex)
+    except Exception: pass
 
     try:
         html = requests.get("https://pg.edu.pl/bip/oferty-pracy", headers=HEADERS, timeout=20).text
@@ -2537,7 +2629,7 @@ def scrape_polish_academia():
                 out.append({"title": title[:140], "company": "Politechnika Gdańska", "url": href,
                             "source": "PG BIP", "datePosted": today, "location": "Gdańsk, Pomorskie",
                             "scope": "local", "track": "acad", "remote": False, "description": title})
-    except Exception as ex: print("PG BIP err:", ex)
+    except Exception: pass
 
     try:
         html = requests.get("https://bip.ug.edu.pl/ogloszenia_i_komunikaty/praca_na_ug", headers=HEADERS, timeout=20).text
@@ -2545,11 +2637,10 @@ def scrape_polish_academia():
         for a in soup.select("a[href*='ogloszenia']"):
             title = a.get_text(" ", strip=True)
             if len(title) < 10: continue
-            href = urljoin("https://bip.ug.edu.pl", a.get("href", ""))
-            out.append({"title": title[:140], "company": "Uniwersytet Gdański / ICTQT", "url": href,
+            out.append({"title": title[:140], "company": "Uniwersytet Gdański / ICTQT", "url": urljoin("https://bip.ug.edu.pl", a.get("href","")),
                         "source": "UG BIP", "datePosted": today, "location": "Gdańsk / Sopot, Pomorskie",
                         "scope": "local", "track": "acad", "remote": False, "description": title})
-    except Exception as ex: print("UG BIP err:", ex)
+    except Exception: pass
 
     try:
         html = requests.get("https://www.imp.gda.pl/pl/ogloszenia/oferty-pracy", headers=HEADERS, timeout=20).text
@@ -2557,11 +2648,10 @@ def scrape_polish_academia():
         for a in soup.select("a[href]"):
             parent_txt = " ".join((a.find_parent(["li", "p", "div"]) or a).get_text(" ", strip=True).split())
             if re.search(r"202[5-7]", parent_txt) and any(w in norm(parent_txt) for w in ("adiunkt", "profesor", "post-doc", "badawcz", "laser", "fotonic", "konkurs")):
-                href = urljoin("https://www.imp.gda.pl", a.get("href", ""))
-                out.append({"title": parent_txt[:130], "company": "IMP PAN Gdańsk", "url": href,
+                out.append({"title": parent_txt[:130], "company": "IMP PAN Gdańsk", "url": urljoin("https://www.imp.gda.pl", a.get("href","")),
                             "source": "IMP PAN", "datePosted": today, "location": "Gdańsk, Pomorskie",
                             "scope": "local", "track": "acad", "remote": False, "description": parent_txt})
-    except Exception as ex: print("IMP PAN err:", ex)
+    except Exception: pass
 
     try:
         html = requests.get("https://bazaogloszen.nauka.gov.pl/", headers=HEADERS, timeout=20).text
@@ -2569,30 +2659,26 @@ def scrape_polish_academia():
         for a in soup.select("a[href*='/oferta/']"):
             block = a.find_parent(["article", "div", "li"]) or a
             txt = " ".join(block.get_text(" ", strip=True).split())
-            href = urljoin("https://bazaogloszen.nauka.gov.pl/", a.get("href", ""))
             out.append({"title": a.get_text(" ", strip=True) or txt[:100], "company": "Polish Academic Institution",
-                        "url": href, "source": "Nauka.gov.pl", "datePosted": today,
-                        "location": txt[:140], "remote": False, "track": "acad", "description": txt})
-    except Exception as ex: print("Nauka.gov err:", ex)
+                        "url": urljoin("https://bazaogloszen.nauka.gov.pl/", a.get("href","")), "source": "Nauka.gov.pl",
+                        "datePosted": today, "location": txt[:140], "remote": False, "track": "acad", "description": txt})
+    except Exception: pass
 
     try:
         html = requests.get("https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A782", headers=HEADERS, timeout=20).text
         soup = BeautifulSoup(html, "html.parser")
         for a in soup.select("a[href*='/jobs/']"):
-            title = a.get_text(" ", strip=True)
-            href = urljoin("https://euraxess.ec.europa.eu", a.get("href", ""))
+            title, href = a.get_text(" ", strip=True), urljoin("https://euraxess.ec.europa.eu", a.get("href",""))
             if not re.search(r"/jobs/\\d+", href) or len(title) < 8: continue
-            block = a.find_parent(["article", "li", "div"]) or a
-            txt = " ".join(block.get_text(" ", strip=True).split())
+            txt = " ".join((a.find_parent(["article", "li", "div"]) or a).get_text(" ", strip=True).split())
             out.append({"title": title[:140], "company": "EURAXESS Institution", "url": href,
                         "source": "EURAXESS", "datePosted": today, "location": txt[:140],
                         "remote": "remote" in txt.lower(), "track": "acad", "description": txt})
-    except Exception as ex: print("EURAXESS err:", ex)
+    except Exception: pass
 
     for rss_url in RSS_URLS:
         try:
-            xml_txt = requests.get(rss_url, headers=HEADERS, timeout=20).text
-            root = ET.fromstring(xml_txt)
+            root = ET.fromstring(requests.get(rss_url, headers=HEADERS, timeout=20).text)
             for item in root.findall(".//item")[:50]:
                 t, l = (item.findtext("title") or "").strip(), (item.findtext("link") or "").strip()
                 d = strip_html(item.findtext("description") or "")
@@ -2601,7 +2687,7 @@ def scrape_polish_academia():
                     out.append({"title": t, "company": "Academic RSS", "url": l, "source": "Academic RSS",
                                 "datePosted": today, "location": "Remote / Intl Academia" if is_rem else "Academic",
                                 "remote": is_rem, "track": "acad", "description": d[:1200]})
-        except Exception as ex: print("RSS err:", rss_url, ex)
+        except Exception: pass
     return out
 
 def fetch_all():
@@ -2691,8 +2777,7 @@ def fetch_all():
 
     for slug in PS_SLUGS:
         try:
-            xml_txt = requests.get(f"https://{slug}.jobs.personio.de/xml", headers=HEADERS, timeout=20).text
-            root = ET.fromstring(xml_txt)
+            root = ET.fromstring(requests.get(f"https://{slug}.jobs.personio.de/xml", headers=HEADERS, timeout=20).text)
             for pos in root.findall(".//position"):
                 t, pid, loc = (pos.findtext("name") or "").strip(), (pos.findtext("id") or "").strip(), (pos.findtext("office") or "").strip()
                 d = strip_html(" ".join(el.text or "" for el in pos.findall(".//value")))
@@ -2702,21 +2787,23 @@ def fetch_all():
                                 "datePosted": str(pos.findtext("createdAt") or "")[:10], "location": loc, "remote": is_rem, "description": d[:1200]})
         except Exception: pass
 
-    for name, url, base in [
-        ("JustJoin.it", "https://justjoin.it/api/candidate-api/offers?city=gdansk&page=1&itemsCount=100", "https://justjoin.it/job-offer/"),
-        ("RocketJobs.pl", "https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page=1&itemsCount=100", "https://rocketjobs.pl/oferta-pracy/"),
+    for name, tmpl, base in [
+        ("JustJoin.it", "https://justjoin.it/api/candidate-api/offers?city=gdansk&page={p}&itemsCount=100", "https://justjoin.it/job-offer/"),
+        ("RocketJobs.pl", "https://rocketjobs.pl/api/candidate-api/offers?city=trojmiasto&page={p}&itemsCount=100", "https://rocketjobs.pl/oferta-pracy/"),
     ]:
-        try:
-            r = requests.get(url, headers=HEADERS, timeout=20).json()
-            items = r if isinstance(r, list) else (r.get("data") or r.get("offers") or [])
-            for j in items:
-                raw.append({"title": j.get("title",""), "company": j.get("companyName") or j.get("company_name",""),
-                            "url": base + str(j.get("slug") or j.get("id")), "source": name,
-                            "datePosted": str(j.get("publishedAt") or "")[:10], "location": j.get("city",""),
-                            "lat": j.get("latitude"), "lon": j.get("longitude"),
-                            "remote": j.get("workplaceType")=="remote" or bool(j.get("remote")),
-                            "description": ", ".join((s.get("name","") if isinstance(s,dict) else str(s)) for s in (j.get("requiredSkills") or j.get("skills") or []))})
-        except Exception: pass
+        for p in range(1, PAGES + 1):
+            try:
+                r = requests.get(tmpl.format(p=p), headers=HEADERS, timeout=20).json()
+                items = r if isinstance(r, list) else (r.get("data") or r.get("offers") or [])
+                if not items: break
+                for j in items:
+                    raw.append({"title": j.get("title",""), "company": j.get("companyName") or j.get("company_name",""),
+                                "url": base + str(j.get("slug") or j.get("id")), "source": name,
+                                "datePosted": str(j.get("publishedAt") or "")[:10], "location": j.get("city",""),
+                                "lat": j.get("latitude"), "lon": j.get("longitude"),
+                                "remote": j.get("workplaceType")=="remote" or bool(j.get("remote")),
+                                "description": ", ".join((s.get("name","") if isinstance(s,dict) else str(s)) for s in (j.get("requiredSkills") or j.get("skills") or []))})
+            except Exception: break
 
     for q in ("manager", "architect", "hardware", "research", "project"):
         try:
@@ -2731,17 +2818,20 @@ def fetch_all():
 
     for q in SEARCH_QUERIES[:6]:
         try:
-            for j in requests.get(f"https://remotive.com/api/remote-jobs?search={q}&limit=25", headers=HEADERS, timeout=20).json().get("jobs", []):
+            for j in requests.get(f"https://remotive.com/api/remote-jobs?search={q}&limit=50", headers=HEADERS, timeout=20).json().get("jobs", []):
                 raw.append({"title": j["title"], "company": j["company_name"], "url": j["url"], "source": "Remotive",
                             "datePosted": str(j.get("publication_date",""))[:10], "location": j.get("candidate_required_location","Remote"),
                             "remote": True, "description": strip_html(j.get("description",""))[:1200]})
         except Exception: pass
-        try:
-            for j in requests.get(f"https://himalayas.app/jobs/api/search?q={q}&page=1", headers=HEADERS, timeout=20).json().get("jobs", []):
-                raw.append({"title": j["title"], "company": j.get("companyName",""), "url": j.get("applicationLink") or j.get("guid",""), "source": "Himalayas",
-                            "datePosted": datetime.fromtimestamp(j.get("pubDate",0), tz=timezone.utc).strftime("%Y-%m-%d") if j.get("pubDate") else "",
-                            "location": ", ".join(j.get("locationRestrictions") or []) or "Worldwide Remote", "remote": True, "description": strip_html(j.get("excerpt",""))[:1200]})
-        except Exception: pass
+        for p in range(1, PAGES + 1):
+            try:
+                items = requests.get(f"https://himalayas.app/jobs/api/search?q={q}&page={p}", headers=HEADERS, timeout=20).json().get("jobs", [])
+                if not items: break
+                for j in items:
+                    raw.append({"title": j["title"], "company": j.get("companyName",""), "url": j.get("applicationLink") or j.get("guid",""), "source": "Himalayas",
+                                "datePosted": datetime.fromtimestamp(j.get("pubDate",0), tz=timezone.utc).strftime("%Y-%m-%d") if j.get("pubDate") else "",
+                                "location": ", ".join(j.get("locationRestrictions") or []) or "Worldwide Remote", "remote": True, "description": strip_html(j.get("excerpt",""))[:1200]})
+            except Exception: break
 
     try:
         r = requests.get("https://remoteok.com/api", headers=HEADERS, timeout=20).json()
@@ -2758,39 +2848,49 @@ def fetch_all():
                             "datePosted": str(j.get("pubDate",""))[:10], "location": j.get("jobGeo") or "Global Remote", "remote": True, "description": strip_html(j.get("jobExcerpt",""))[:1200]})
         except Exception: pass
 
-    for page in (1, 2, 3, 4):
-        try:
-            for j in requests.get(f"https://www.arbeitnow.com/api/job-board-api?page={page}", headers=HEADERS, timeout=20).json().get("data", []):
-                raw.append({"title": j["title"], "company": j["company_name"], "url": j["url"], "source": "Arbeitnow",
-                            "datePosted": datetime.fromtimestamp(j.get("created_at",0), tz=timezone.utc).strftime("%Y-%m-%d"),
-                            "location": j.get("location",""), "remote": bool(j.get("remote")), "description": strip_html(j.get("description",""))[:1200]})
-        except Exception: pass
+    for host, lbl, max_p in (("https://www.arbeitnow.com", "Arbeitnow EU", ARBEIT_PAGES), ("https://www.arbeitnow.co.uk", "Arbeitnow UK", PAGES)):
+        for page in range(1, max_p + 1):
+            try:
+                items = requests.get(f"{host}/api/job-board-api?page={page}", headers=HEADERS, timeout=20).json().get("data", [])
+                if not items: break
+                for j in items:
+                    raw.append({"title": j["title"], "company": j["company_name"], "url": j["url"], "source": lbl,
+                                "datePosted": datetime.fromtimestamp(j.get("created_at",0), tz=timezone.utc).strftime("%Y-%m-%d"),
+                                "location": j.get("location",""), "remote": bool(j.get("remote")), "description": strip_html(j.get("description",""))[:1200]})
+            except Exception: break
 
     app_id, app_key = os.getenv("ADZUNA_APP_ID",""), os.getenv("ADZUNA_APP_KEY","")
     if app_id and app_key:
+        age_q = f"&max_days_old={MAX_AGE_DAYS}" if MAX_AGE_DAYS > 0 else ""
         for where in ("Gdansk", "Starogard Gdanski"):
             for what in ("R&D", "badawczo", "program manager", "kierownik projektu", "NPI", "adiunkt", "laser optics"):
-                try:
-                    r = requests.get(f"https://api.adzuna.com/v1/api/jobs/pl/search/1?app_id={app_id}&app_key={app_key}&results_per_page=15&what={what}&where={where}&distance={int(RADIUS_KM)}", timeout=20).json()
-                    for j in r.get("results", []):
-                        raw.append({"title": j["title"], "company": j.get("company",{}).get("display_name","Confidential"),
-                                    "url": j["redirect_url"], "source": "Adzuna PL", "datePosted": str(j.get("created",""))[:10],
-                                    "location": j.get("location",{}).get("display_name", where), "lat": j.get("latitude"), "lon": j.get("longitude"),
-                                    "remote": False, "description": strip_html(j.get("description",""))[:1200]})
-                except Exception: pass
+                for p in range(1, PAGES + 1):
+                    try:
+                        r = requests.get(f"https://api.adzuna.com/v1/api/jobs/pl/search/{p}?app_id={app_id}&app_key={app_key}&results_per_page=50&what={what}&where={where}&distance={int(RADIUS_KM)}{age_q}", timeout=20).json()
+                        items = r.get("results", [])
+                        if not items: break
+                        for j in items:
+                            raw.append({"title": j["title"], "company": j.get("company",{}).get("display_name","Confidential"),
+                                        "url": j["redirect_url"], "source": "Adzuna PL", "datePosted": str(j.get("created",""))[:10],
+                                        "location": j.get("location",{}).get("display_name", where), "lat": j.get("latitude"), "lon": j.get("longitude"),
+                                        "remote": False, "description": strip_html(j.get("description",""))[:1200]})
+                    except Exception: break
 
     jkey = os.getenv("JOOBLE_PL_KEY","")
     if jkey:
         jrad = "40" if RADIUS_KM <= 40 else "80"
         for loc in ("Gdańsk", "Starogard Gdański"):
             for kw in ("R&D", "badawczo-rozwojowy", "kierownik projektu", "NPI", "adiunkt", "program manager"):
-                try:
-                    r = requests.post(f"https://pl.jooble.org/api/{jkey}", json={"keywords": kw, "location": loc, "radius": jrad, "page": "1"}, timeout=20).json()
-                    for j in r.get("jobs", []):
-                        raw.append({"title": j.get("title",""), "company": j.get("company","Confidential"), "url": j.get("link",""),
-                                    "source": "Jooble PL", "datePosted": str(j.get("updated",""))[:10], "location": j.get("location", loc),
-                                    "remote": "zdaln" in (j.get("title","")+j.get("location","")).lower(), "description": strip_html(j.get("snippet",""))[:1200]})
-                except Exception: pass
+                for p in range(1, PAGES + 1):
+                    try:
+                        r = requests.post(f"https://pl.jooble.org/api/{jkey}", json={"keywords": kw, "location": loc, "radius": jrad, "page": str(p)}, timeout=20).json()
+                        items = r.get("jobs", [])
+                        if not items: break
+                        for j in items:
+                            raw.append({"title": j.get("title",""), "company": j.get("company","Confidential"), "url": j.get("link",""),
+                                        "source": "Jooble PL", "datePosted": str(j.get("updated",""))[:10], "location": j.get("location", loc),
+                                        "remote": "zdaln" in (j.get("title","")+j.get("location","")).lower(), "description": strip_html(j.get("snippet",""))[:1200]})
+                    except Exception: break
     return raw
 
 def send_email(new_matches):
@@ -2855,6 +2955,7 @@ if __name__ == "__main__":
 
     function populateFormsFromState() {
       const p = state.cfg.profile, en = state.cfg.enabledSources;
+      document.getElementById("maxAgeDays").value = String(state.cfg.maxAgeDays ?? 30);
       document.getElementById("cvFileLink").value = p.cvFileLink || "Dr_Rafal_Cieslak_CV.docx";
       document.getElementById("btnOpenRepoCV").href = "./" + (p.cvFileLink || "Dr_Rafal_Cieslak_CV.docx");
       document.getElementById("cvText").value = p.cvText;
@@ -2917,8 +3018,14 @@ if __name__ == "__main__":
       document.getElementById("btnRunSearch").addEventListener("click", runLiveSearch);
       document.getElementById("btnEmailDigest").addEventListener("click", triggerEmailDigest);
       document.getElementById("btnJumpOptions").addEventListener("click", () => {
-        document.getElementById("drawerAutomation").open = true;
+        document.getElementById("drawerSources").open = true;
         document.getElementById("optionsAnchor").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("maxAgeDays").addEventListener("change", e => {
+        state.cfg.maxAgeDays = Number(e.target.value);
+        saveState();
+        renderAll();
       });
 
       ["filterText", "filterTrack", "filterMinMatch", "filterView", "filterStatus", "filterSource", "sortBy"].forEach(id => {
